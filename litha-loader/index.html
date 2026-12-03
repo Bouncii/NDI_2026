@@ -22,6 +22,7 @@
       text-align: center;
     }
     main { max-width: 440px; }
+    .reglages { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-top: 24px; }
     .boutons { display: grid; gap: 8px; margin: 24px 0 12px; }
     .demo {
       padding: 12px 20px;
@@ -36,12 +37,11 @@
 
     /* Exemple de personnalisation : quelques variables suffisent. */
     body.perso {
-      --litha-fond: #e8f2ec;
-      --litha-texte: #123524;
-      --litha-accent: #2e7d5b;
-      --litha-piste: #cfe3d8;
-      --litha-cafe: #6b3f22;
-      --litha-mousse: #f0d3a5;
+      --litha-fond: #e6eef8;
+      --litha-texte: #10233f;
+      --litha-accent: #1f5fa8;
+      --litha-piste: #c5d6ee;
+      --litha-bordure: #a9bfdd;
     }
   </style>
 </head>
@@ -49,6 +49,17 @@
   <main>
     <h1>Litha Espresso</h1>
     <p>Un loader en fenêtre modale : le verre se remplit pendant que la page charge.</p>
+    <div class="reglages">
+      <label>Boisson
+        <select id="boisson">
+          <option value="cappuccino">Cappuccino</option>
+          <option value="espresso">Espresso</option>
+          <option value="long">Café long</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="humour"> Messages humoristiques</label>
+      <label><input type="checkbox" id="son"> Son</label>
+    </div>
     <div class="boutons">
       <button type="button" class="demo" id="cafe">Progression réelle</button>
       <button type="button" class="demo" id="cafe-inconnu">Durée inconnue</button>

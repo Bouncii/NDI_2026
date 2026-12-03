@@ -4,7 +4,12 @@ const resultat = document.querySelector("#resultat");
 
 function ouvrir(options) {
   resultat.textContent = "";
-  const cafe = LithaLoader.open(options);
+  const cafe = LithaLoader.open({
+    boisson: document.querySelector("#boisson").value,
+    humour: document.querySelector("#humour").checked,
+    son: document.querySelector("#son").checked,
+    ...options,
+  });
   cafe.closed.then((pret) => {
     resultat.textContent = pret ? "Café servi." : "Préparation arrêtée.";
   });

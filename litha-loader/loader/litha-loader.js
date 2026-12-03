@@ -165,6 +165,7 @@
     popup.setAttribute("aria-describedby", "litha-message");
     popup.innerHTML = GABARIT;
     popup.querySelector("h2").textContent = options.titre ?? "Litha Espresso";
+    if (options.titre) popup.classList.add("litha-avec-titre");
     popup.querySelector("[data-litha-badge]").textContent = BOISSONS[boisson];
     popup.querySelector(".litha-scene").innerHTML = window.LithaMachine || DESSIN_PROVISOIRE;
 

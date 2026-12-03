@@ -24,7 +24,7 @@ La variable `LithaLoader` est alors disponible dans la page. Le composant s'util
 
 ## Utiliser
 
-Chargement de durée inconnue : le verre monte lentement, la barre va et vient, aucun pourcentage n'est affiché.
+Chargement de durée inconnue : le verre monte lentement, l'anneau tourne, aucun pourcentage n'est affiché.
 
 ```js
 const cafe = LithaLoader.open();
@@ -64,7 +64,11 @@ cafe.close();
 
 | Option | Par défaut | Effet |
 |---|---|---|
-| `titre` | `"Litha Espresso"` | titre de la fenêtre |
+| `titre` | aucun | titre affiché en haut de la fenêtre ; sans lui, « Litha Espresso » est seulement lu par les lecteurs d'écran |
+| `boisson` | `"cappuccino"` | `"cappuccino"`, `"espresso"` ou `"long"` ; la liste est dans `LithaLoader.BOISSONS` |
+| `humour` | `false` | messages humoristiques pendant le remplissage, ignorés si `messages` est donné |
+| `son` | `false` | ambiance sonore ; un bouton dans la fenêtre l'active ou la coupe |
+| `couleurs` | aucune | `{ vert, fond, texte }`, où `vert` est la couleur d'accent |
 | `messages` | voir ci-dessous | textes affichés ; seuls ceux donnés sont remplacés |
 | `fermable` | `true` | `false` retire la croix et ignore la touche Échap |
 | `delaiFermeture` | `1600` | durée en millisecondes de l'écran « prêt » |
@@ -87,25 +91,24 @@ Des variables CSS, à poser sur `:root` ou sur un parent de la page :
 |---|---|
 | `--litha-fond` | fond de la fenêtre |
 | `--litha-texte` | couleur du texte |
-| `--litha-accent` | barre de progression |
-| `--litha-piste` | fond de la barre |
+| `--litha-accent` | anneau de progression, badge et bouton du son |
+| `--litha-piste` | fond de l'anneau |
+| `--litha-bordure` | liseré de la fenêtre |
 | `--litha-voile` | voile derrière la fenêtre |
 | `--litha-rayon` | arrondi de la fenêtre |
 | `--litha-police` | police |
-| `--litha-cafe` | couleur du café |
-| `--litha-mousse` | couleur de la mousse |
 
 ```css
 :root {
-  --litha-accent: #2e7d5b;
-  --litha-cafe: #6b3f22;
+  --litha-accent: #1f5fa8;
+  --litha-fond: #e6eef8;
 }
 ```
 
 ## Accessibilité
 
 - Fenêtre modale native (`<dialog>`), fermable au clavier avec Échap.
-- Barre de progression annoncée comme telle, sans valeur quand la durée est inconnue.
+- Anneau de progression annoncé comme telle, sans valeur quand la durée est inconnue.
 - Changements de message annoncés aux lecteurs d'écran.
 - `prefers-reduced-motion` : les animations sont coupées, le verre continue de se remplir.
 - La fenêtre s'adapte aux petits écrans.

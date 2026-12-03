@@ -8,312 +8,86 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="gambling.css" />
+  <script src="gambling.js" defer></script>
 </head>
 <body>
   <div class="cadre-general">
     <header class="bandeau-titre">
       <div class="col-cote">
         <span>NDI // ARCHIVE 09</span>
-        <span>ACCÈS VISITEUR</span>
+        <span>SOLDE PLANCHER : 0</span>
       </div>
       <h1>TIRAGES<br><em>DU MUSÉE</em></h1>
       <div class="compteur-brut">
         <span class="etiquette">BON(S) EN CAISSE</span>
-        <span class="chiffre" id="solde">0</span>
+        <span class="chiffre" id="solde">50</span>
+        <button type="button" class="btn-secours" id="btn-secours">+50 BONS D'ARCHIVE</button>
       </div>
     </header>
 
     <main class="grille-double">
-      <!-- POSTE 01 : MACHINE À SYMBOLES -->
+      <!-- POSTE 01 : MACHINE À SYMBOLES GRAVÉS -->
       <section class="poste">
-        <div class="poste-entete">
-          <span class="num">N° 01</span>
-          <h2>PRESSE À RELIQUES</h2>
+        <div>
+          <div class="poste-entete">
+            <span class="num">N° 01</span>
+            <h2>PRESSE À RELIQUES</h2>
+          </div>
+
+          <p class="mention-regles">
+            MISE : <b>10</b> — TRIPLÉ : <b>+90 À +250</b> SELON LA RELIQUE / PAIRE : <b>+25 À +60</b>
+          </p>
+
+          <div class="rouleaux" aria-live="polite">
+            <div class="rouleau" id="r0">
+              <div class="sym-art"></div>
+              <span class="sym-nom">ARCHIVE</span>
+            </div>
+            <div class="rouleau" id="r1">
+              <div class="sym-art"></div>
+              <span class="sym-nom">PRISME</span>
+            </div>
+            <div class="rouleau" id="r2">
+              <div class="sym-art"></div>
+              <span class="sym-nom">SCEAU</span>
+            </div>
+          </div>
+
+          <div class="legende-symboles" id="legende-symboles"></div>
         </div>
 
-        <p class="mention-regles">
-          3 IDENTIQUES = <b>+100</b> / 2 IDENTIQUES = <b>+50</b> / RATÉ = <b>-10</b>
-        </p>
-
-        <div class="rouleaux" aria-live="polite">
-          <div class="rouleau" id="r0">
-            <span class="sym-icone">🖼️</span>
-            <span class="sym-nom">TABLEAU</span>
-          </div>
-          <div class="rouleau" id="r1">
-            <span class="sym-icone">🗿</span>
-            <span class="sym-nom">STATUE</span>
-          </div>
-          <div class="rouleau" id="r2">
-            <span class="sym-icone">🏺</span>
-            <span class="sym-nom">AMPHORE</span>
-          </div>
+        <div>
+          <div class="resultat-poste" id="presse-statut">PRESSE PRÊTE — MISE 10 BONS</div>
+          <button type="button" class="btn-action btn-presse" id="btn-slot">ACTIONNER LA PRESSE (-10)</button>
         </div>
-
-        <div class="legende-symboles" id="legende-symboles"></div>
-        <div class="resultat-poste" id="presse-statut">PRESSE PRÊTE</div>
-
-        <button class="btn-action btn-presse" id="btn-slot">ACTIONNER LA PRESSE</button>
       </section>
 
       <!-- POSTE 02 : ROUE DE LA FORTUNE -->
       <section class="poste">
-        <div class="poste-entete">
-          <span class="num">N° 02</span>
-          <h2>DISQUE DES LOTS</h2>
-        </div>
-
-        <p class="mention-regles">
-          11 SECTEURS RÉPARTIS — CHAQUE CRAN DICTE LE SOLDE OU RELANCE.
-        </p>
-
-        <div class="roue-zone">
-          <div class="roue-wrapper">
-            <div class="roue-pointeur" title="Index de lecture">▼</div>
-            <canvas id="wheel-canvas" width="340" height="340"></canvas>
+        <div>
+          <div class="poste-entete">
+            <span class="num">N° 02</span>
+            <h2>DISQUE DES LOTS</h2>
           </div>
-          <div class="resultat-poste" id="roue-statut">DISQUE AU REPOS</div>
+
+          <p class="mention-regles">
+            MISE DE DÉPART : <b>50 BONS</b> — 1 SEUL SECTEUR <b>+150</b> CONTRE 3 SECTEURS <b>-100</b>.
+          </p>
+
+          <div class="roue-zone">
+            <div class="roue-wrapper">
+              <div class="roue-pointeur" title="Index de lecture">▼</div>
+              <canvas id="wheel-canvas" width="340" height="340"></canvas>
+            </div>
+            <div class="resultat-poste" id="roue-statut">DISQUE AU REPOS — MISE 50 BONS</div>
+          </div>
         </div>
 
-        <button class="btn-action btn-disque" id="btn-wheel">FAIRE TOURNER LE DISQUE</button>
+        <button type="button" class="btn-action btn-disque" id="btn-wheel">MISER 50 & TOURNER</button>
       </section>
     </main>
   </div>
 
-  <script>
-    let money = 0;
-    let busy = false;
-    let currentWheelAngle = 0;
-
-    const SYMBOLES = [
-      { icone: "🖼️", nom: "TABLEAU" },
-      { icone: "🗿", nom: "STATUE" },
-      { icone: "🏺", nom: "AMPHORE" },
-      { icone: "📜", nom: "MANUSCRIT" },
-      { icone: "👑", nom: "COURONNE" },
-      { icone: "⏳", nom: "SABLIER" }
-    ];
-
-    // Valeurs bien alternées autour du disque (0 à 10) pour éviter d'avoir
-    // deux gros gains, deux pertes ou deux relances collés côte à côte
-    const SECTEURS_ROUE = [
-      { roll: 0,  label: "+150",    color: "#e3b23c", textColor: "#111111" },
-      { roll: 1,  label: "-100",    color: "#d92b1e", textColor: "#fff8f5" },
-      { roll: 2,  label: "+20",     color: "#e8e2d5", textColor: "#111111" },
-      { roll: 3,  label: "RELANCE", color: "#263248", textColor: "#f3efe6" },
-      { roll: 4,  label: "+50",     color: "#111111", textColor: "#f3efe6" },
-      { roll: 5,  label: "PERDU",   color: "#d8d1c2", textColor: "#111111" },
-      { roll: 6,  label: "+20",     color: "#dcd5c6", textColor: "#111111" },
-      { roll: 7,  label: "+150",    color: "#cfa02e", textColor: "#111111" },
-      { roll: 8,  label: "-100",    color: "#b82015", textColor: "#fff8f5" },
-      { roll: 9,  label: "+50",     color: "#1c1c1c", textColor: "#f3efe6" },
-      { roll: 10, label: "RELANCE", color: "#1b2436", textColor: "#f3efe6" }
-    ];
-
-    const elSolde = document.getElementById("solde");
-    const elPresseStatut = document.getElementById("presse-statut");
-    const btnSlot = document.getElementById("btn-slot");
-    const btnWheel = document.getElementById("btn-wheel");
-    const rouleaux = [
-      document.getElementById("r0"),
-      document.getElementById("r1"),
-      document.getElementById("r2")
-    ];
-    const wheelCanvas = document.getElementById("wheel-canvas");
-    const elRoueStatut = document.getElementById("roue-statut");
-
-    function generateRandomNumber(minValue, maxValue) {
-      return Math.floor(Math.random() * (maxValue - minValue + 1)) + minValue;
-    }
-
-    function updateUI() {
-      elSolde.textContent = money;
-      btnSlot.disabled = busy;
-      btnWheel.disabled = busy;
-    }
-
-    function initSymboles() {
-      const legende = document.getElementById("legende-symboles");
-      SYMBOLES.forEach((s, idx) => {
-        const span = document.createElement("span");
-        span.className = "badge-sym";
-        span.textContent = `0${idx} ${s.icone} ${s.nom}`;
-        legende.appendChild(span);
-      });
-    }
-
-    function setRouleau(el, symbole) {
-      el.querySelector(".sym-icone").textContent = symbole.icone;
-      el.querySelector(".sym-nom").textContent = symbole.nom;
-    }
-
-    function random3() {
-      return [
-        generateRandomNumber(0, SYMBOLES.length - 1),
-        generateRandomNumber(0, SYMBOLES.length - 1),
-        generateRandomNumber(0, SYMBOLES.length - 1)
-      ];
-    }
-
-    function launchMachine() {
-      if (busy) return;
-      busy = true;
-      updateUI();
-      rouleaux.forEach((r) => r.classList.remove("win"));
-      elPresseStatut.textContent = "FRAPPE EN COURS...";
-
-      const finalIndices = random3();
-      const timer = setInterval(() => {
-        rouleaux.forEach((r) => {
-          const randSym = SYMBOLES[generateRandomNumber(0, SYMBOLES.length - 1)];
-          setRouleau(r, randSym);
-        });
-      }, 65);
-
-      setTimeout(() => {
-        clearInterval(timer);
-        const [a, b, c] = finalIndices;
-        setRouleau(rouleaux[0], SYMBOLES[a]);
-        setRouleau(rouleaux[1], SYMBOLES[b]);
-        setRouleau(rouleaux[2], SYMBOLES[c]);
-
-        let delta = -10;
-        let label = "AUCUN ALIGNEMENT (-10)";
-
-        if (a === b && b === c) {
-          delta = 100;
-          label = "TRIPLÉ COMPLET (+100)";
-          rouleaux.forEach((r) => r.classList.add("win"));
-        } else if (a === b || b === c || a === c) {
-          delta = 50;
-          label = "DOUBLE RELIQUE (+50)";
-          rouleaux.forEach((r) => r.classList.add("win"));
-        }
-
-        money += delta;
-        elPresseStatut.textContent = label;
-        busy = false;
-        updateUI();
-      }, 650);
-    }
-
-    function drawWheel() {
-      const ctx = wheelCanvas.getContext("2d");
-      const size = wheelCanvas.width;
-      const center = size / 2;
-      const radius = center - 6;
-      const count = SECTEURS_ROUE.length;
-      const arc = (2 * Math.PI) / count;
-
-      ctx.clearRect(0, 0, size, size);
-
-      SECTEURS_ROUE.forEach((secteur, i) => {
-        const startAngle = -Math.PI / 2 - arc / 2 + i * arc;
-        const endAngle = startAngle + arc;
-
-        ctx.beginPath();
-        ctx.moveTo(center, center);
-        ctx.arc(center, center, radius, startAngle, endAngle);
-        ctx.closePath();
-        ctx.fillStyle = secteur.color;
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = "#111111";
-        ctx.stroke();
-
-        ctx.save();
-        ctx.translate(center, center);
-        ctx.rotate(startAngle + arc / 2);
-        ctx.textAlign = "right";
-        ctx.fillStyle = secteur.textColor;
-        ctx.font = "700 13px 'Space Mono', monospace";
-        ctx.fillText(secteur.label, radius - 14, 4);
-        ctx.restore();
-      });
-
-      ctx.beginPath();
-      ctx.arc(center, center, 22, 0, Math.PI * 2);
-      ctx.fillStyle = "#e8e2d5";
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = "#111111";
-      ctx.stroke();
-    }
-
-    function fortuneWheel() {
-      return generateRandomNumber(0, SECTEURS_ROUE.length - 1);
-    }
-
-    function applySectorEffect(secteur, currentMoney, depth, resume) {
-      const label = secteur.label;
-
-      if (label === "+150") {
-        money = currentMoney + 150;
-        elRoueStatut.textContent = "CRAN VERROUILLÉ : +150";
-        resume();
-      } else if (label === "+50") {
-        money = currentMoney + 50;
-        elRoueStatut.textContent = "CRAN VERROUILLÉ : +50";
-        resume();
-      } else if (label === "+20") {
-        money = currentMoney + 20;
-        elRoueStatut.textContent = "CRAN VERROUILLÉ : +20";
-        resume();
-      } else if (label === "-100") {
-        money = currentMoney - 100;
-        elRoueStatut.textContent = "CRAN VERROUILLÉ : -100";
-        resume();
-      } else if (label === "RELANCE") {
-        money = currentMoney;
-        elRoueStatut.textContent = "RELANCE IMMÉDIATE...";
-        setTimeout(() => spinWheelStep(depth + 1, resume), 600);
-      } else {
-        money = currentMoney;
-        elRoueStatut.textContent = "CRAN NEUTRE : PERDU (0)";
-        resume();
-      }
-    }
-
-    function spinWheelStep(depth, resume) {
-      if (depth >= 5) {
-        elRoueStatut.textContent = "LIMITE DE 5 RELANCES ATTEINTE";
-        resume();
-        return;
-      }
-
-      const index = fortuneWheel();
-      const secteur = SECTEURS_ROUE[index];
-      const count = SECTEURS_ROUE.length;
-      const sliceDeg = 360 / count;
-
-      const targetAngle = (360 - ((index * sliceDeg) % 360)) % 360;
-      const currentMod = ((currentWheelAngle % 360) + 360) % 360;
-      const deltaAngle = ((targetAngle - currentMod + 360) % 360) + 360 * 5;
-
-      currentWheelAngle += deltaAngle;
-      wheelCanvas.style.transform = `rotate(${currentWheelAngle}deg)`;
-      elRoueStatut.textContent = "ROTATION EN COURS...";
-
-      setTimeout(() => {
-        applySectorEffect(secteur, money, depth, resume);
-      }, 2450);
-    }
-
-    function launchFortuneWheel() {
-      if (busy) return;
-      busy = true;
-      updateUI();
-      spinWheelStep(0, () => {
-        busy = false;
-        updateUI();
-      });
-    }
-
-    initSymboles();
-    drawWheel();
-    btnSlot.addEventListener("click", launchMachine);
-    btnWheel.addEventListener("click", launchFortuneWheel);
-    updateUI();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>

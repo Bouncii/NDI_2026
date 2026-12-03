@@ -29,7 +29,7 @@ body {
 /* --- Bandeau supérieur --- */
 .bandeau-titre {
   display: grid;
-  grid-template-columns: 165px 1fr 220px;
+  grid-template-columns: 165px 1fr 235px;
   border: 2px solid var(--encre);
   background: var(--papier);
   box-shadow: 7px 7px 0 var(--encre);
@@ -67,10 +67,11 @@ body {
   border-left: 2px solid var(--encre);
   background: var(--encre);
   color: var(--papier);
-  padding: 1rem 1.15rem;
+  padding: 0.9rem 1.15rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 0.45rem;
 }
 
 .compteur-brut .etiquette {
@@ -86,6 +87,23 @@ body {
   font-weight: 700;
   line-height: 1;
   text-align: right;
+}
+
+.btn-secours {
+  border: 1px solid var(--ocre);
+  background: transparent;
+  color: var(--ocre);
+  font-family: "Space Mono", monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.32rem 0.5rem;
+  cursor: pointer;
+}
+
+.btn-secours:hover {
+  background: var(--ocre);
+  color: var(--encre);
 }
 
 /* --- Deux postes bien séparés --- */
@@ -143,7 +161,7 @@ body {
   color: var(--encre);
 }
 
-/* --- Rouleaux --- */
+/* --- Rouleaux & Gravures SVG --- */
 .rouleaux {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -154,18 +172,26 @@ body {
 .rouleau {
   background: #f4efe4;
   border: 2px solid var(--encre);
-  height: 118px;
+  height: 124px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0.4rem;
+  padding: 0.5rem;
   transition: transform 0.12s steps(2), background-color 0.15s ease;
 }
 
-.rouleau .sym-icone {
-  font-size: 2.3rem;
-  line-height: 1;
+.rouleau .sym-art {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rouleau .sym-art svg {
+  width: 44px;
+  height: 44px;
 }
 
 .rouleau .sym-nom {
@@ -173,7 +199,7 @@ body {
   font-size: 0.68rem;
   font-weight: 700;
   margin-top: 0.5rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 }
 
 .rouleau.win {
@@ -190,11 +216,33 @@ body {
 }
 
 .badge-sym {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
   font-family: "Space Mono", monospace;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   padding: 0.32rem 0.5rem;
   border: 1px solid rgba(17, 17, 17, 0.35);
   background: var(--papier-fonce);
+}
+
+.badge-sym-gauche {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+.badge-sym-gauche svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.badge-sym-cote {
+  color: var(--vermillon);
+  font-weight: 700;
 }
 
 /* --- Disque --- */
@@ -236,15 +284,16 @@ body {
 
 .resultat-poste {
   margin-top: 0.85rem;
+  margin-bottom: 0.85rem;
   width: 100%;
   font-family: "Space Mono", monospace;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   border: 1px solid var(--encre);
   background: #f4efe4;
   padding: 0.45rem 0.75rem;
-  min-height: 2.1rem;
+  min-height: 2.15rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -286,7 +335,7 @@ body {
 }
 
 .btn-action:disabled {
-  opacity: 0.4;
+  opacity: 0.38;
   cursor: not-allowed;
   box-shadow: none;
 }

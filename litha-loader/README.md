@@ -91,12 +91,13 @@ Des variables CSS, à poser sur `:root` ou sur un parent de la page :
 |---|---|
 | `--litha-fond` | fond de la fenêtre |
 | `--litha-texte` | couleur du texte |
-| `--litha-accent` | anneau de progression, badge et bouton du son |
-| `--litha-piste` | fond de l'anneau |
-| `--litha-bordure` | liseré de la fenêtre |
-| `--litha-voile` | voile derrière la fenêtre |
+| `--litha-accent` | barre de progression, parties colorées de la machine, contour de focus |
+| `--litha-surligne` | badge de la boisson, survol des boutons, métal de la machine |
+| `--litha-piste` | fond de la barre et bandeau du haut |
+| `--litha-bordure` | bordures et ombre de la fenêtre |
+| `--litha-voile` | fond derrière la fenêtre |
 | `--litha-rayon` | arrondi de la fenêtre |
-| `--litha-police` | police |
+| `--litha-police` | police du texte courant |
 
 ```css
 :root {
@@ -105,10 +106,14 @@ Des variables CSS, à poser sur `:root` ou sur un parent de la page :
 }
 ```
 
+L'habillage suit le Musée des réussites 2046 : papier, encre noire, ombres dures.
+Le loader utilise les polices Archivo Black, Space Mono et Inter si la page les
+charge, et des polices de secours sinon. Il ne télécharge rien lui-même.
+
 ## Accessibilité
 
 - Fenêtre modale native (`<dialog>`), fermable au clavier avec Échap.
-- Anneau de progression annoncé comme telle, sans valeur quand la durée est inconnue.
+- Barre de progression annoncée comme telle, sans valeur quand la durée est inconnue.
 - Changements de message annoncés aux lecteurs d'écran.
 - `prefers-reduced-motion` : les animations sont coupées, le verre continue de se remplir.
 - La fenêtre s'adapte aux petits écrans.

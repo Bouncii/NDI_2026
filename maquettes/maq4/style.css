@@ -1,0 +1,72 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0B0F17;
+}
+/* Trame de points façon papier d'archives pour le mode Néo-Brutaliste 2D */
+.paper-dot-grid {
+  background-color: #F4F1EA;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.16) 1.15px, transparent 1.15px);
+  background-size: 20px 20px;
+}
+/* Panneau sombre translucide cohérent avec le rendu architectural 3D */
+.architectural-glass {
+  background: rgba(16, 23, 36, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+/* Animations CSS pour schémas SVG techniques & micro-interactions */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes pulseBeacon {
+  0%, 100% { opacity: 0.35; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes dashFlow {
+  to { stroke-dashoffset: -48; }
+}
+@keyframes brutalShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes screenFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.svg-spin-slow {
+  transform-origin: center;
+  animation: spinSlow 15s linear infinite;
+}
+.svg-pulse {
+  transform-origin: center;
+  animation: pulseBeacon 2.3s ease-in-out infinite;
+}
+.svg-dash-flow {
+  stroke-dasharray: 8 6;
+  animation: dashFlow 2.1s linear infinite;
+}
+.animate-shake {
+  animation: brutalShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+.animate-screen-in {
+  animation: screenFadeIn 0.24s ease-out both;
+}
+/* Scrollbar Néo-Brutaliste */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #E7E2D5;
+  border-left: 2px solid #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #000000;
+}

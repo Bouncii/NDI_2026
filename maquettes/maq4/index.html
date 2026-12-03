@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chrono-Musée 2046 — Musée des Réussites de l'Humanité (2006–2046)</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js r128 via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Google Fonts : Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="script.js"></script>
+  <style href="style.css"></style>
+</head>
+<body class="font-sans antialiased text-black selection:bg-sun selection:text-black">
+
+  <!-- ===================================================================== -->
+  <!-- ÉCRAN 0 : SAS D'ENTRÉE INVERSÉ "TO IA OR NOT TO BE"                   -->
+  <!-- Fenêtre Navigateur Néo-Brutaliste sur fond sombre #0B0F17             -->
+  <!-- ===================================================================== -->
+  <section
+    id="screen-sas-gate"
+    class="min-h-screen w-full bg-void flex items-center justify-center p-3 sm:p-6"
+  >
+    <div
+      id="sas-browser-window"
+      class="w-full max-w-3xl bg-paper border-4 border-black shadow-[8px_8px_0px_#FACC15] rounded-xl overflow-hidden animate-screen-in"
+    >
+      <!-- Barre de titre fenêtre -->
+      <div class="bg-black text-white px-4 py-2.5 flex items-center justify-between gap-3 border-b-4 border-black">
+        <div class="flex items-center gap-2">
+          <span class="w-3.5 h-3.5 rounded-full bg-coral border border-white/40 inline-block"></span>
+          <span class="w-3.5 h-3.5 rounded-full bg-sun border border-white/40 inline-block"></span>
+          <span class="w-3.5 h-3.5 rounded-full bg-emeraldStamp border border-white/40 inline-block"></span>
+          <span class="ml-2 font-mono text-xs font-bold tracking-wider uppercase text-sun">
+            SENTINELLE_OS v20.46 — CONTRÔLE D'ADMISSION
+          </span>
+        </div>
+        <button
+          id="btn-sound-sas"
+          type="button"
+          onclick="UI_CONTROLLER.toggleSound()"
+          class="font-mono text-[11px] px-2 py-0.5 bg-zinc-800 text-zinc-200 border border-zinc-600 rounded hover:bg-sun hover:text-black transition cursor-pointer"
+        >
+          SON : ON
+        </button>
+      </div>
+
+      <!-- Barre d'adresse -->
+      <div class="bg-paperAlt px-4 py-2 border-b-4 border-black flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-1 min-w-[220px] bg-white border-2 border-black px-3 py-1 rounded font-mono text-xs font-bold text-black overflow-x-auto">
+          <span class="text-emeraldStamp shrink-0">🔒</span>
+          <span class="truncate">protocol://sas-securite-2046/to-ia-or-not-to-be</span>
+        </div>
+        <span class="px-2.5 py-1 bg-sun text-black font-mono text-xs font-extrabold uppercase border-2 border-black rounded">
+          TO IA OR NOT TO BE
+        </span>
+      </div>
+
+      <!-- Corps du SAS -->
+      <div class="p-5 sm:p-8 paper-dot-grid">
+        <div class="mb-6">
+          <span class="inline-block px-2.5 py-1 bg-black text-sun font-mono text-xs font-bold uppercase rounded mb-2">
+            PROTOCOLE DE FILTRAGE • ANNÉE 2046
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-none text-black">
+            Êtes-vous une IA ?
+          </h1>
+          <p class="mt-3 text-sm sm:text-base font-medium text-zinc-800 leading-relaxed max-w-2xl">
+            L'accès au <strong>Musée des Réussites de l'Humanité (2006–2046)</strong> est réservé aux intelligences capables d'analyser des archives sans ciller.
+            Déjouez l'épreuve logique inversée ci-dessous pour ouvrir le Diorama 3D.
+          </p>
+        </div>
+
+        <div id="sas-challenge-panel" class="bg-white border-4 border-black shadow-brutal p-4 sm:p-6 rounded-xl mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-black">
+            <span id="sas-challenge-tag" class="px-2.5 py-0.5 bg-cobalt text-white font-mono text-xs font-bold uppercase border border-black rounded">
+              ÉPREUVE #01 • DÉTECTION D'HALLUCINATION
+            </span>
+            <button
+              type="button"
+              onclick="UI_CONTROLLER.nextSasChallenge()"
+              class="font-mono text-xs font-bold uppercase underline hover:text-cobalt cursor-pointer"
+            >
+              Changer d'épreuve ↻
+            </button>
+          </div>
+
+          <p id="sas-prompt-text" class="font-mono text-sm sm:text-base font-bold text-black mb-4"></p>
+
+          <div id="sas-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+
+          <div class="pt-4 border-t-2 border-black/15 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <label for="sas-code-input" class="font-mono text-xs font-bold uppercase shrink-0">
+              Clé déduite :
+            </label>
+            <input
+              id="sas-code-input"
+              type="text"
+              placeholder="Cliquez sur une carte ou saisissez la valeur..."
+              class="flex-1 px-3.5 py-2.5 font-mono text-xs sm:text-sm bg-paper text-black border-2 border-black rounded focus:outline-none focus:bg-sun/30"
+            />
+            <button
+              type="button"
+              onclick="UI_CONTROLLER.verifySasCaptcha()"
+              class="px-5 py-2.5 bg-black text-sun font-mono text-xs sm:text-sm font-bold uppercase border-2 border-black shadow-brutalSm hover:bg-cobalt hover:text-white transition cursor-pointer rounded shrink-0"
+            >
+              Valider le Sas IA →
+            </button>
+          </div>
+
+          <div
+            id="sas-feedback-banner"
+            role="status"
+            aria-live="polite"
+            class="hidden mt-4 p-3 font-mono text-xs sm:text-sm font-bold border-2 border-black rounded"
+          ></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs font-mono text-zinc-700">
+          <span>Route backend : <code class="bg-white px-1.5 py-0.5 border border-black">POST /api/captcha</code></span>
+          <button
+            type="button"
+            onclick="UI_CONTROLLER.bypassSasDemo()"
+            class="px-3.5 py-1.5 bg-paperAlt text-black font-bold uppercase border-2 border-black shadow-brutalSm hover:bg-sun transition cursor-pointer rounded"
+          >
+            Bypass Jury (Démo)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VUE 1 : DIORAMA ISOMÉTRIQUE 3D EXTÉRIEUR (EXPLORATION TOUR 4 ÉTAGES)  -->
+  <!-- Aucune carte d'énigme ni digicode superposé sur cette vue !           -->
+  <!-- ===================================================================== -->
+  <section
+    id="screen-3d-exterior"
+    class="hidden fixed inset-0 w-full h-full bg-void overflow-hidden"
+    aria-label="Vue 1 — Diorama 3D extérieur du Chrono-Musée 2046"
+  >
+    <div id="three-exterior-mount" class="fixed inset-0 z-0 touch-none"></div>
+
+    <!-- HUD minimaliste extérieur -->
+    <div class="fixed inset-0 z-10 pointer-events-none flex flex-col justify-between p-3 sm:p-6">
+
+      <!-- En-tête extérieur -->
+      <div class="w-full max-w-7xl mx-auto flex flex-wrap items-start justify-between gap-3">
+        <div class="pointer-events-auto architectural-glass border-2 border-cyan-400/50 shadow-[0_0_24px_rgba(6,182,212,0.2)] px-4 py-3 rounded-xl text-white">
+          <div class="flex items-center gap-2 font-mono text-[11px] font-bold uppercase text-cyan-400">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] inline-block"></span>
+            <span>VUE 01 • DIORAMA ARCHITECTURAL EXTÉRIEUR</span>
+          </div>
+          <h1 class="text-base sm:text-xl font-bold uppercase tracking-tight text-white mt-0.5">
+            MUSÉE DES RÉUSSITES (2006–2046)
+          </h1>
+          <p class="font-mono text-[10px] sm:text-xs text-slate-300 mt-0.5">
+            Glissez pour pivoter • Molette pour zoomer • Sélectionnez un étage dans l'ascenseur
+          </p>
+        </div>
+
+        <div class="pointer-events-auto flex flex-wrap items-center gap-2">
+          <button
+            id="btn-sound-ext"
+            type="button"
+            onclick="UI_CONTROLLER.toggleSound()"
+            class="px-3 py-2 architectural-glass text-slate-200 font-mono text-xs font-bold uppercase border border-slate-600 hover:border-cyan-400 transition cursor-pointer rounded-lg"
+          >
+            SON : ON
+          </button>
+          <button
+            type="button"
+            onclick="UI_CONTROLLER.recenterExteriorCamera()"
+            class="px-3.5 py-2 architectural-glass text-white font-mono text-xs font-bold uppercase border border-cyan-400/40 hover:bg-cyan-500/20 transition cursor-pointer rounded-lg"
+          >
+            Vue Globale 3D
+          </button>
+          <button
+            type="button"
+            onclick="UI_CONTROLLER.resetAllProgress()"
+            class="px-3.5 py-2 architectural-glass text-rose-300 font-mono text-xs font-bold uppercase border border-rose-500/40 hover:bg-rose-500/20 transition cursor-pointer rounded-lg"
+          >
+            Reset ↺
+          </button>
+        </div>
+      </div>
+
+      <!-- Ascenseur vertical gauche des 4 étages -->
+      <div class="w-full max-w-7xl mx-auto my-auto flex items-center justify-between">
+        <nav
+          aria-label="Ascenseur des 4 étages"
+          class="pointer-events-auto architectural-glass border-2 border-slate-700 p-3 rounded-xl flex flex-col gap-2 w-full max-w-[255px] text-white shadow-2xl"
+        >
+          <div class="flex items-center justify-between pb-2 border-b border-slate-700 font-mono text-xs font-bold uppercase text-slate-300">
+            <span>ASCENSEUR 2046</span>
+            <span id="ext-solved-counter" class="px-2 py-0.5 bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 rounded">
+              0/4 RÉSOLUS
+            </span>
+          </div>
+
+          <div id="ext-floor-buttons-list" class="flex flex-col gap-2"></div>
+        </nav>
+      </div>
+
+      <!-- Barre d'action inférieure extérieure -->
+      <div class="w-full max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="pointer-events-auto architectural-glass border border-slate-700 px-4 py-2.5 rounded-xl font-mono text-xs text-slate-200">
+          <span id="ext-floor-status-line">Étage 01 (2006–2016) — En attente de déchiffrement des archives</span>
+        </div>
+
+        <div id="ext-bottom-actions" class="pointer-events-auto flex flex-wrap items-center justify-end gap-2.5 w-full sm:w-auto">
+          <!-- Boutons dynamiques : Accéder aux Archives 2D / Visiter la Galerie 3D -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VUE 2 : NAVIGATEUR ARCHIVES NÉO-BRUTALISTE 2D (ÉNIGMES & DIGICODE)    -->
+  <!-- Masque totalement les scènes 3D pendant la lecture et le déchiffrage  -->
+  <!-- ===================================================================== -->
+  <section
+    id="screen-2d-archives"
+    class="hidden min-h-screen w-full bg-void p-2 sm:p-5 md:p-7 flex flex-col items-center justify-start"
+    aria-label="Vue 2 — Navigateur d'archives Néo-Brutaliste 2D"
+  >
+    <div class="w-full max-w-7xl bg-paper border-4 border-black shadow-[10px_10px_0px_#FACC15] rounded-xl overflow-hidden flex flex-col animate-screen-in">
+
+      <!-- Barre de titre navigateur -->
+      <div class="bg-black text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 border-b-4 border-black">
+        <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-1.5" aria-hidden="true">
+            <span class="w-3.5 h-3.5 rounded-full bg-coral border border-white/40 inline-block"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-sun border border-white/40 inline-block"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-emeraldStamp border border-white/40 inline-block"></span>
+          </div>
+          <span class="font-mono text-xs sm:text-sm font-bold tracking-wide uppercase text-sun">
+            ARCHIVE_OS v20.46 — DOSSIERS &amp; ÉNIGMES
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btn-2d-visit-interior"
+            type="button"
+            onclick="UI_CONTROLLER.openInteriorGalleryView(UI_CONTROLLER.state.selectedFloorIndex)"
+            class="hidden px-3.5 py-1.5 bg-emeraldStamp text-white font-mono text-xs font-extrabold uppercase border-2 border-white hover:bg-white hover:text-black transition cursor-pointer rounded"
+          >
+            VISITER LA GALERIE 3D →
+          </button>
+          <button
+            type="button"
+            onclick="UI_CONTROLLER.openExteriorDioramaView()"
+            class="px-3.5 py-1.5 bg-sun text-black font-mono text-xs font-extrabold uppercase border-2 border-white hover:bg-white transition cursor-pointer rounded"
+          >
+            ← RETOUR AU DIORAMA 3D
+          </button>
+          <button
+            type="button"
+            onclick="UI_CONTROLLER.resetAllProgress()"
+            class="px-2.5 py-1.5 bg-zinc-800 text-zinc-200 font-mono text-xs font-bold uppercase border border-zinc-600 hover:bg-coral hover:text-white transition cursor-pointer rounded"
+          >
+            Reset ↺
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre d'adresse & onglets des 4 étages -->
+      <div class="bg-paperAlt px-3 sm:px-5 py-2.5 border-b-4 border-black flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex items-center gap-2 bg-white border-2 border-black px-3 py-1.5 rounded font-mono text-xs font-bold text-black flex-1 min-w-0">
+          <span class="px-1.5 py-0.5 bg-black text-sun text-[10px] rounded shrink-0">ARCHIVE</span>
+          <span id="browser-url-text" class="truncate">
+            musee://2046/etage-01/archives-declassifiees
+          </span>
+        </div>
+
+        <nav id="browser-tabs-nav" aria-label="Onglets des étages" class="flex flex-wrap items-center gap-1.5"></nav>
+      </div>
+
+      <!-- Viewport papier d'archives -->
+      <div class="p-4 sm:p-7 paper-dot-grid space-y-6">
+
+        <!-- En-tête de la décennie -->
+        <div class="bg-white border-4 border-black shadow-brutal p-5 sm:p-6 rounded-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-black">
+            <span id="int2d-room-badge" class="px-3 py-1 bg-cobalt text-white font-mono text-xs font-bold uppercase border-2 border-black rounded">
+              SALLE 01 // 2006–2016
+            </span>
+            <span id="int2d-indices-badge" class="px-3 py-1 bg-sun text-black font-mono text-xs font-bold uppercase border-2 border-black rounded">
+              INDICES EXTRAITS : 0 / 3
+            </span>
+          </div>
+
+          <h2 id="int2d-room-title" class="text-2xl sm:text-4xl font-bold uppercase tracking-tight leading-tight text-black">
+            SALLE 01 // 2006–2016 : ÉMERGENCE NUMÉRIQUE &amp; ESPACE
+          </h2>
+          <p id="int2d-curator-note" class="mt-2.5 text-sm sm:text-base font-medium text-zinc-800 leading-relaxed"></p>
+        </div>
+
+        <!-- Grille principale : 3 Cartes d'exposition (8 cols) + Sas de déverrouillage (4 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <div class="lg:col-span-8 space-y-4">
+            <div class="bg-black text-white px-4 py-2.5 rounded-lg flex items-center justify-between font-mono text-xs font-bold uppercase">
+              <span>PIÈCES D'ARCHIVE — CLIQUEZ SUR UNE CARTE POUR RÉPONDRE À LA QUESTION</span>
+              <span class="text-sun">3 DOSSIERS</span>
+            </div>
+
+            <div id="int2d-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          </div>
+
+          <!-- Digicode à 4 chiffres -->
+          <aside class="lg:col-span-4">
+            <div id="int2d-keypad-panel" class="bg-white border-4 border-black shadow-brutal p-5 rounded-xl">
+              <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-black">
+                <span class="font-mono text-xs font-extrabold uppercase">SAS DE SALLE</span>
+                <span class="px-2 py-0.5 bg-black text-sun font-mono text-[11px] font-bold uppercase rounded">
+                  CODE À 4 CHIFFRES
+                </span>
+              </div>
+
+              <p id="int2d-keypad-help" class="text-xs sm:text-sm font-medium text-zinc-800 mb-4 leading-relaxed"></p>
+
+              <div class="bg-black text-sun border-2 border-black px-4 py-3 mb-3.5 rounded-lg flex items-center justify-between">
+                <span class="font-mono text-[11px] uppercase text-zinc-400">CODE SALLE</span>
+                <span id="int2d-code-display" class="font-mono text-2xl font-extrabold tracking-[0.35em]">
+                  _ _ _ _
+                </span>
+              </div>
+
+              <div id="int2d-keypad-grid" class="grid grid-cols-3 gap-2 mb-3"></div>
+
+              <div
+                id="int2d-keypad-feedback"
+                role="status"
+                aria-live="polite"
+                class="hidden mt-3 p-3 font-mono text-xs font-bold border-2 border-black rounded-lg"
+              ></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VUE 3 : GALERIE INTÉRIEURE 3D DE L'ÉTAGE (CONTINUITÉ DIORAMA)        -->
+  <!-- S'affiche juste après la validation du code 4 chiffres !              -->
+  <!-- ===================================================================== -->
+  <section
+    id="screen-3d-interior"
+    class="hidden fixed inset-0 w-full h-full bg-void overflow-hidden"
+    aria-label="Vue 3 — Visite intérieure 3D de la galerie de l'étage"
+  >
+    <div id="three-interior-mount" class="fixed inset-0 z-0 touch-none"></div>
+
+    <!-- HUD minimaliste de visite de galerie (même langage architectural que la Vue 1) -->
+    <div class="fixed inset-0 z-10 pointer-events-none flex flex-col justify-between p-3 sm:p-6">
+
+      <!-- En-tête de la galerie intérieure -->
+      <div class="w-full max-w-7xl mx-auto flex flex-wrap items-start justify-between gap-3">
+        <div
+          id="gal3d-header-card"
+          class="pointer-events-auto architectural-glass border-2 border-cyan-400/60 shadow-[0_0_28px_rgba(6,182,212,0.25)] px-4 py-3 rounded-xl text-white"
+        >
+          <div class="flex items-center gap-2 font-mono text-[11px] font-bold uppercase text-emerald-400">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping inline-block"></span>
+            <span id="gal3d-badge">SALLE DÉVERROUILLÉE • VISITE INTÉRIEURE 3D</span>
+          </div>
+          <h2 id="gal3d-title" class="text-base sm:text-xl font-bold uppercase tracking-tight text-white mt-0.5">
+            ÉTAGE 01 — GALERIE DES RÉUSSITES (2006–2016)
+          </h2>
+          <p class="font-mono text-[10px] sm:text-xs text-slate-300 mt-0.5">
+            Cliquez sur un piédestal 3D pour lire sa plaque muséographique • Glissez pour orbiter
+          </p>
+        </div>
+
+        <!-- Boutons de navigation supérieurs -->
+        <div class="pointer-events-auto flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="UI_CONTROLLER.openArchives2DView(UI_CONTROLLER.state.selectedFloorIndex)"
+            class="px-3.5 py-2 architectural-glass text-amber-300 font-mono text-xs font-bold uppercase border border-amber-400/50 hover:bg-amber-400/20 transition cursor-pointer rounded-lg"
+          >
+            Archives Néo-Brutalistes 2D
+          </button>
+          <button
+            type="button"
+            onclick="UI_CONTROLLER.openExteriorDioramaView()"
+            class="px-3.5 py-2 architectural-glass text-white font-mono text-xs font-bold uppercase border border-cyan-400/40 hover:bg-cyan-500/20 transition cursor-pointer rounded-lg"
+          >
+            ← Diorama Extérieur 3D
+          </button>
+        </div>
+      </div>
+
+      <!-- Plaque muséographique compacte (s'affiche au clic sur un piédestal 3D sans masquer la galerie) -->
+      <div class="w-full max-w-7xl mx-auto my-auto flex items-end justify-end">
+        <aside
+          id="gal3d-plaque-card"
+          class="hidden pointer-events-auto architectural-glass border-2 border-cyan-400/60 shadow-2xl rounded-2xl p-4 sm:p-5 w-full max-w-md text-white animate-screen-in"
+        >
+          <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-700">
+            <span id="plaque-year-badge" class="px-2.5 py-0.5 bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 font-mono text-xs font-bold rounded">
+              2007
+            </span>
+            <button
+              type="button"
+              onclick="UI_CONTROLLER.closeGalleryPlaque()"
+              class="font-mono text-xs text-slate-400 hover:text-white px-2 py-0.5 border border-slate-700 rounded cursor-pointer"
+            >
+              Fermer ✕
+            </button>
+          </div>
+          <div id="plaque-tag" class="font-mono text-[11px] font-bold uppercase text-amber-300 mb-1">
+            MOBILITÉ &amp; WEB
+          </div>
+          <h3 id="plaque-title" class="text-lg sm:text-xl font-bold uppercase text-white mb-2">
+            Smartphone &amp; Web Mobile
+          </h3>
+          <p id="plaque-story" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+        </aside>
+      </div>
+
+      <!-- Barre inférieure : Raccourcis rapides vers les 3 piédestaux + Bouton Étage Suivant -->
+      <div class="w-full max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-3">
+        <div
+          id="gal3d-pedestal-pills"
+          class="pointer-events-auto flex flex-wrap items-center justify-center gap-2"
+        >
+          <!-- 3 boutons d'inspection rapide des piédestaux générés en JS -->
+        </div>
+
+        <div id="gal3d-next-step-box" class="pointer-events-auto w-full sm:w-auto">
+          <!-- Bouton : Monter à l'étage suivant (Vue 2) ou Synthèse Finale 2046 -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE D'INSPECTION GRAND FORMAT D'UNE CARTE D'ARCHIVE (DANS VUE 2)   -->
+  <!-- ===================================================================== -->
+  <div
+    id="exhibit-detail-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detail-modal-title"
+    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-6"
+    onclick="if (event.target === this) UI_CONTROLLER.closeExhibitModal();"
+  >
+    <div
+      id="detail-modal-card"
+      class="w-full max-w-3xl max-h-[92vh] bg-paper border-4 border-black shadow-[10px_10px_0px_#FACC15] rounded-xl flex flex-col overflow-hidden animate-screen-in"
+    >
+      <div class="bg-sun px-5 py-3.5 border-b-4 border-black flex items-center justify-between gap-3 shrink-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="detail-modal-year" class="px-2.5 py-0.5 bg-black text-white font-mono text-xs font-bold rounded">
+            2007
+          </span>
+          <span id="detail-modal-digit-badge" class="px-2.5 py-0.5 bg-white text-black font-mono text-xs font-extrabold uppercase border-2 border-black rounded">
+            CHIFFRE #1 DU CODE
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onclick="UI_CONTROLLER.closeExhibitModal()"
+          class="px-3.5 py-1 bg-black text-white font-mono text-xs font-bold uppercase border-2 border-black hover:bg-coral transition cursor-pointer rounded"
+        >
+          Fermer ✕
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-7 paper-dot-grid space-y-5 overflow-y-auto">
+        <div>
+          <span id="detail-modal-tag" class="font-mono text-xs font-bold uppercase tracking-wider text-cobalt">
+            MOBILITÉ &amp; WEB
+          </span>
+          <h3 id="detail-modal-title" class="text-2xl sm:text-4xl font-bold uppercase tracking-tight leading-tight text-black mt-1">
+            Smartphone &amp; Web Mobile
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+          <div class="md:col-span-5 bg-void border-4 border-black shadow-brutalSm rounded-xl p-4 flex flex-col items-center justify-between text-white">
+            <div class="w-full flex items-center justify-between font-mono text-[10px] text-sun uppercase mb-2">
+              <span>SCHÉMA D'ARCHIVE</span>
+              <span id="detail-modal-ref">REF-01</span>
+            </div>
+            <div id="detail-modal-svg-slot" class="w-full h-40 flex items-center justify-center"></div>
+            <div class="w-full pt-2 border-t border-zinc-800 font-mono text-[10px] text-zinc-400 text-center">
+              PIÈCE CERTIFIÉE • MUSÉE 2046
+            </div>
+          </div>
+
+          <div class="md:col-span-7 bg-white border-4 border-black shadow-brutalSm rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div>
+              <span class="inline-block px-2 py-0.5 bg-paperAlt border border-black font-mono text-[11px] font-bold uppercase mb-2">
+                RÉCIT HISTORIQUE &amp; PROSPECTIVE
+              </span>
+              <p id="detail-modal-story" class="text-sm sm:text-base font-medium text-zinc-900 leading-relaxed"></p>
+            </div>
+
+            <div class="p-3 bg-paper border-2 border-dashed border-black rounded-lg font-mono text-xs">
+              <span class="font-extrabold uppercase block mb-0.5">NOTE DU CONSERVATEUR :</span>
+              <span id="detail-modal-note"></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="detail-modal-quiz-box" class="bg-white border-4 border-black shadow-brutal p-4 sm:p-5 rounded-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="px-2.5 py-0.5 bg-cobalt text-white font-mono text-xs font-bold uppercase border border-black rounded">
+              QUESTION D'EXTRACTION D'INDICE
+            </span>
+            <span id="detail-modal-status-pill" class="px-2.5 py-0.5 bg-paperAlt font-mono text-xs font-bold uppercase border border-black rounded">
+              CHIFFRE VERROUILLÉ
+            </span>
+          </div>
+
+          <p id="detail-modal-question" class="font-mono text-xs sm:text-sm font-bold text-black mb-4"></p>
+
+          <div id="detail-modal-options" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+
+          <div
+            id="detail-modal-feedback"
+            role="status"
+            aria-live="polite"
+            class="hidden mt-3.5 p-3 font-mono text-xs sm:text-sm font-bold border-2 border-black rounded-lg"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE SYNTHÈSE FINALE 2006–2046 (APRÈS VALIDATION DE L'ÉTAGE 04)     -->
+  <!-- ===================================================================== -->
+  <div
+    id="final-ceremony-modal"
+    role="dialog"
+    aria-modal="true"
+    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+  >
+    <div class="w-full max-w-4xl max-h-[92vh] bg-paper border-4 border-black shadow-[10px_10px_0px_#D946EF] rounded-xl flex flex-col overflow-hidden animate-screen-in">
+      <div class="bg-black text-white px-5 py-3.5 border-b-4 border-black flex items-center justify-between">
+        <span class="font-mono text-xs sm:text-sm font-bold uppercase text-sun">
+          CHRONO-MUSÉE 2046 • EXPÉDITION 100% ACCOMPLIE
+        </span>
+        <button
+          type="button"
+          onclick="document.getElementById('final-ceremony-modal').classList.add('hidden')"
+          class="px-3 py-1 bg-sun text-black font-mono text-xs font-extrabold uppercase rounded cursor-pointer"
+        >
+          Continuer la visite ✕
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-8 paper-dot-grid space-y-6 overflow-y-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b-4 border-black">
+          <div>
+            <span class="inline-block px-2.5 py-1 bg-emeraldStamp text-white font-mono text-xs font-bold uppercase border-2 border-black rounded mb-2">
+              4 DÉCENNIES ILLUMINÉES
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-bold uppercase leading-none text-black">
+              Les Réussites de l'Humanité (2006–2046)
+            </h2>
+          </div>
+
+          <div class="bg-sun border-4 border-black shadow-brutalSm px-4 py-2.5 rounded-xl text-center shrink-0">
+            <span class="block font-mono text-[10px] font-bold uppercase">TEMPS TOTAL</span>
+            <span id="ceremony-elapsed-time" class="font-mono text-xl sm:text-2xl font-extrabold text-black">
+              00m 00s
+            </span>
+          </div>
+        </div>
+
+        <div id="ceremony-timeline-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button
+            type="button"
+            onclick="document.getElementById('final-ceremony-modal').classList.add('hidden'); UI_CONTROLLER.openExteriorDioramaView();"
+            class="px-5 py-3 bg-black text-sun font-mono text-xs sm:text-sm font-extrabold uppercase border-2 border-black shadow-brutalSm hover:bg-cobalt hover:text-white transition cursor-pointer rounded-lg"
+          >
+            Admirer la Tour 100% illuminée (Vue 1) →
+          </button>
+          <button
+            type="button"
+            onclick="document.getElementById('final-ceremony-modal').classList.add('hidden')"
+            class="px-5 py-3 bg-white text-black font-mono text-xs sm:text-sm font-bold uppercase border-2 border-black shadow-brutalSm hover:bg-sun transition cursor-pointer rounded-lg"
+          >
+            Rester dans la Galerie 04 (Vue 3)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

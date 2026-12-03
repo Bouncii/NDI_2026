@@ -8,7 +8,7 @@
  * Passer MOCK_MODE à false pour brancher le vrai backend Express.
  */
 
-export const MOCK_MODE = true;
+export const MOCK_MODE = false;
 
 const MOCK_CONFIG = {
   mainSiteUrl: '/',

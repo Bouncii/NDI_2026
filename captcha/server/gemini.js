@@ -4,6 +4,12 @@ import { mockResponse } from './mock.js';
 
 const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 const TIMEOUT_MS = 20_000;
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+
+/** Réflexion minimale pour réduire la latence. Gemini 2.x : thinkingBudget ; Gemini 3+ : thinkingLevel. */
+function thinkingConfigFor(model) {
+  return /^gemini-2\./.test(model) ? { thinkingBudget: 0 } : { thinkingLevel: 'minimal' };
+}
 
 /**
  * @param {object} opts
@@ -23,7 +29,7 @@ export async function callGemini({ system, contents, schema, temperature = 0.9, 
 
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new ApiError(500, 'CONFIG_ERROR', 'GEMINI_API_KEY manquante côté serveur.');
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
 
   const body = {
     systemInstruction: { parts: [{ text: system }] },
@@ -32,7 +38,7 @@ export async function callGemini({ system, contents, schema, temperature = 0.9, 
       temperature,
       responseMimeType: 'application/json',
       responseSchema: schema,
-      thinkingConfig: { thinkingBudget: 0 }, // latence minimale
+      thinkingConfig: thinkingConfigFor(model),
     },
   };
 

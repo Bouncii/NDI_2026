@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Litha Espresso : le loader</title>
+  <link rel="stylesheet" href="loader/popup.css">
+  <link rel="stylesheet" href="loader/machine.css">
+  <style>
+    /* Style de la page de démo seulement, pas du loader. */
+    body {
+      box-sizing: border-box;
+      display: grid;
+      place-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+      background: #f1e7da;
+      color: #2b1d14;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+    }
+    .demo {
+      margin: 4px;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 8px;
+      background: #5a3520;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Litha Espresso</h1>
+    <button type="button" class="demo" id="cafe">Faire un café</button>
+    <button type="button" class="demo" id="cafe-inconnu">Chargement de durée inconnue</button>
+  </main>
+
+  <script src="loader/machine.js"></script>
+  <script src="loader/litha-loader.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

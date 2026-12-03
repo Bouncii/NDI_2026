@@ -1,0 +1,118 @@
+/* La fenêtre du loader. Le dessin et ses animations sont dans machine.css. */
+
+.litha {
+  --progress: 0;
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 20px 24px 24px;
+  border: 0;
+  border-radius: 16px;
+  background: #fbf6ef;
+  color: #2b1d14;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
+}
+
+.litha::backdrop {
+  background: rgb(30 18 10 / 0.65);
+}
+
+.litha[open] {
+  animation: litha-entree 0.25s ease-out;
+}
+
+@keyframes litha-entree {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+.litha-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.litha-entete h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.litha-fermer {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.litha-fermer:hover {
+  background: rgb(43 29 20 / 0.08);
+}
+
+.litha-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 40vh;
+  margin: 12px 0;
+}
+
+.litha-jauge {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e8dccd;
+}
+
+.litha-jauge span {
+  display: block;
+  height: 100%;
+  background: #8a5a35;
+  transform-origin: left;
+  transform: scaleX(var(--progress));
+}
+
+.litha-pourcent {
+  margin: 10px 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.litha-message {
+  min-height: 1.4em;
+  margin: 4px 0 0;
+}
+
+/* Dessin provisoire, utilisé tant que machine.js n'existe pas. */
+.litha .provisoire .cafe {
+  fill: #6f4e37;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transform: scaleY(var(--progress));
+}
+
+.litha .provisoire .filet {
+  fill: #6f4e37;
+  opacity: 0;
+}
+
+.litha[data-etat="extraction"] .provisoire .filet {
+  opacity: 1;
+}
+
+.litha .provisoire .verre {
+  fill: none;
+  stroke: #2b1d14;
+  stroke-width: 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .litha[open] { animation: none; }
+}

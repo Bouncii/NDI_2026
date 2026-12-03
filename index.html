@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Litha Espresso : le loader</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="loader/popup.css">
   <link rel="stylesheet" href="loader/machine.css">
   <style>
@@ -20,8 +21,9 @@
       font-family: system-ui, sans-serif;
       text-align: center;
     }
+    main { max-width: 440px; }
+    .boutons { display: grid; gap: 8px; margin: 24px 0 12px; }
     .demo {
-      margin: 4px;
       padding: 12px 20px;
       border: 0;
       border-radius: 8px;
@@ -30,13 +32,30 @@
       font: inherit;
       cursor: pointer;
     }
+    #resultat { min-height: 1.4em; margin: 0; }
+
+    /* Exemple de personnalisation : quelques variables suffisent. */
+    body.perso {
+      --litha-fond: #e8f2ec;
+      --litha-texte: #123524;
+      --litha-accent: #2e7d5b;
+      --litha-piste: #cfe3d8;
+      --litha-cafe: #6b3f22;
+      --litha-mousse: #f0d3a5;
+    }
   </style>
 </head>
 <body>
   <main>
     <h1>Litha Espresso</h1>
-    <button type="button" class="demo" id="cafe">Faire un café</button>
-    <button type="button" class="demo" id="cafe-inconnu">Chargement de durée inconnue</button>
+    <p>Un loader en fenêtre modale : le verre se remplit pendant que la page charge.</p>
+    <div class="boutons">
+      <button type="button" class="demo" id="cafe">Progression réelle</button>
+      <button type="button" class="demo" id="cafe-inconnu">Durée inconnue</button>
+      <button type="button" class="demo" id="cafe-perso">Version personnalisée</button>
+      <button type="button" class="demo" id="cafe-arret">Arrêt par le code après 3 s</button>
+    </div>
+    <p id="resultat" role="status"></p>
   </main>
 
   <script src="loader/machine.js"></script>

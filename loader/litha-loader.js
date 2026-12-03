@@ -1,18 +1,19 @@
-// Loader « Litha Espresso » : la popup et sa progression.
-// Le dessin (window.LithaMachine) et ses animations vivent dans machine.js et machine.css.
-//
-//   const cafe = LithaLoader.open();
-//   cafe.setProgress(40);          // 0 à 100, facultatif
-//   cafe.finish();                 // remplit le verre puis ferme la popup
-//   cafe.close();                  // ferme tout de suite
-//   cafe.closed.then((pret) => {}) // true si le café était prêt, false si annulé
+
 (function () {
   "use strict";
 
-  const DUREE_CHAUFFE = 1200; // ms
-  const DUREE_PRET = 1600;    // ms d'affichage de « prêt » avant la fermeture
-  const VITESSE_MAX = 55;     // % de verre par seconde, pour éviter les sauts
-  const PLAFOND_AUTO = 90;    // sans nouvelle de la page, le verre s'arrête là
+  const DUREE_CHAUFFE = 1200;
+  const DUREE_PRET = 1600;
+  const VITESSE_MAX = 55;
+  const PLAFOND_AUTO = 90;
+
+  const MESSAGES = {
+    chauffe: "La machine chauffe…",
+    coule: "Le café coule…",
+    remplit: "Le verre se remplit…",
+    presque: "Encore quelques gouttes…",
+    pret: "Votre café est prêt !",
+  };
 
   // Affiché tant que machine.js n'existe pas.
   const DESSIN_PROVISOIRE = `
@@ -24,41 +25,50 @@
 
   const GABARIT = `
     <div class="litha-entete">
-      <h2 id="litha-titre">Litha Espresso</h2>
+      <h2 id="litha-titre"></h2>
       <button type="button" class="litha-fermer" aria-label="Fermer">×</button>
     </div>
     <div class="litha-scene" aria-hidden="true"></div>
     <div class="litha-jauge" role="progressbar" aria-label="Préparation du café"
-         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-    <p class="litha-pourcent" aria-hidden="true">0 %</p>
-    <p class="litha-message" aria-live="polite"></p>`;
+         aria-valuemin="0" aria-valuemax="100"><span></span></div>
+    <p class="litha-pourcent" aria-hidden="true"></p>
+    <p class="litha-message" id="litha-message" aria-live="polite"></p>`;
 
-  let enCours = null; // une seule popup à la fois
+  let enCours = null;
 
-  function messagePour(etat, pourcent) {
-    if (etat === "chauffe") return "La machine chauffe…";
-    if (etat === "pret") return "Votre café est prêt !";
-    if (pourcent < 50) return "Le café coule…";
-    if (pourcent < 90) return "Le verre se remplit…";
-    return "Encore quelques gouttes…";
+  function cleMessage(etat, pourcent) {
+    if (etat !== "extraction") return etat;
+    if (pourcent < 50) return "coule";
+    if (pourcent < 90) return "remplit";
+    return "presque";
   }
 
-  function open() {
+  function open(options = {}) {
     if (enCours) return enCours;
+
+    const messages = { ...MESSAGES, ...options.messages };
+    const fermable = options.fermable !== false;
+    const delaiFermeture = Number.isFinite(options.delaiFermeture)
+      ? Math.max(0, options.delaiFermeture)
+      : DUREE_PRET;
 
     const popup = document.createElement("dialog");
     popup.className = "litha";
     popup.setAttribute("aria-labelledby", "litha-titre");
+    popup.setAttribute("aria-describedby", "litha-message");
     popup.innerHTML = GABARIT;
+    popup.querySelector("h2").textContent = options.titre ?? "Litha Espresso";
     popup.querySelector(".litha-scene").innerHTML = window.LithaMachine || DESSIN_PROVISOIRE;
 
+    const bouton = popup.querySelector(".litha-fermer");
     const jauge = popup.querySelector(".litha-jauge");
     const texte = popup.querySelector(".litha-pourcent");
     const message = popup.querySelector(".litha-message");
 
     let etat = "chauffe";
-    let cible = null; // null tant que la page n'a donné aucune progression
-    let affiche = 0;  // ce que montre le verre, de 0 à 100
+    let mesure = false; // true dès que la page donne une vraie progression
+    let cible = null;
+    let affiche = 0;
     let ferme = false;
     let image = 0;
     let minuterie = 0;
@@ -71,11 +81,13 @@
     function dessiner() {
       const pourcent = Math.floor(affiche);
       popup.dataset.etat = etat;
+      popup.dataset.mode = mesure ? "mesure" : "indetermine";
       popup.style.setProperty("--progress", (affiche / 100).toFixed(4));
-      jauge.setAttribute("aria-valuenow", pourcent);
-      texte.textContent = pourcent + " %";
-      const nouveau = messagePour(etat, pourcent);
-      // On n'écrit que si le texte change, sinon le lecteur d'écran le répète.
+      // Durée inconnue : pas de valeur à annoncer tant que ce n'est pas prêt.
+      if (mesure || etat === "pret") jauge.setAttribute("aria-valuenow", pourcent);
+      else jauge.removeAttribute("aria-valuenow");
+      texte.textContent = mesure ? pourcent + " %" : "";
+      const nouveau = messages[cleMessage(etat, pourcent)];
       if (message.textContent !== nouveau) message.textContent = nouveau;
     }
 
@@ -88,10 +100,8 @@
 
       if (etat === "extraction") {
         if (cible === null) {
-          // Durée inconnue : ça monte de moins en moins vite.
           affiche += (PLAFOND_AUTO - affiche) * 0.35 * dt;
         } else {
-          // Le verre ne se vide jamais, même si la cible recule.
           affiche = Math.max(affiche, Math.min(cible, affiche + VITESSE_MAX * dt));
         }
         if (affiche >= 100) {
@@ -102,18 +112,22 @@
 
       dessiner();
 
-      if (etat === "pret") minuterie = setTimeout(close, DUREE_PRET);
+      if (etat === "pret") minuterie = setTimeout(close, delaiFermeture);
       else image = requestAnimationFrame(avancer);
     }
 
     function setProgress(pourcentage) {
       const valeur = Number(pourcentage);
-      if (!Number.isFinite(valeur)) return;
+      if (!Number.isFinite(valeur) || cible === 100) return;
       cible = Math.min(100, Math.max(0, valeur));
+      if (!mesure) {
+        mesure = true;
+        affiche = Math.min(affiche, cible);
+      }
     }
 
     function finish() {
-      setProgress(100);
+      cible = 100;
     }
 
     function close() {
@@ -127,8 +141,17 @@
       resoudre(etat === "pret");
     }
 
-    popup.querySelector(".litha-fermer").addEventListener("click", close);
-    popup.addEventListener("close", close); // touche Échap
+    if (fermable) {
+      bouton.addEventListener("click", close);
+    } else {
+      bouton.remove();
+      popup.setAttribute("closedby", "none");
+      popup.addEventListener("cancel", (e) => e.preventDefault());
+      popup.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") e.preventDefault();
+      });
+    }
+    popup.addEventListener("close", close);
 
     document.body.append(popup);
     dessiner();

@@ -1,0 +1,21 @@
+{
+    "name": "litha-espresso-loader",
+    "version": "1.0.0",
+    "description": "Loader Litha Espresso : une popup où une machine à café animée remplit un verre",
+    "keywords": ["loader", "spinner", "modal", "coffee", "accessibility"],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Bouncii/NDI_2026.git"
+    },
+    "exports": {
+        ".": "./dist/litha-loader.mjs",
+        "./global": "./dist/litha-loader.js"
+    },
+    "unpkg": "dist/litha-loader.js",
+    "jsdelivr": "dist/litha-loader.js",
+    "files": ["dist"],
+    "scripts": {
+        "prepack": "node build.js"
+    },
+    "license": "MIT"
+}

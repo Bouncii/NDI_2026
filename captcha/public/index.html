@@ -29,19 +29,19 @@
           ← Quitter
         </a>
         <div class="case-meta" aria-live="polite">
-          <span class="case-tag" id="badge-difficulty">MOYEN</span>
           <span class="turn-counter" id="turn-counter">Tour 0 / 8</span>
         </div>
       </div>
 
       <div class="top-bar-right">
+        <span class="case-tag" id="badge-difficulty" aria-live="polite">MOYEN</span>
         <button
           type="button"
           id="btn-change-difficulty"
           class="btn btn-ghost btn-sm"
-          title="Changer de difficulté"
+          title="Changer la difficulté"
         >
-          Difficulté
+          Changer la difficulté
         </button>
         <button
           type="button"
@@ -357,42 +357,24 @@
 
         <button
           type="button"
-          class="difficulty-card is-locked"
+          class="difficulty-card"
           data-difficulty="hard"
           role="radio"
           aria-checked="false"
-          aria-disabled="true"
         >
-          <span class="padlock" id="hard-padlock" aria-hidden="true">
-            <span class="padlock-shackle"></span>
-            <span class="padlock-body"></span>
-          </span>
           <span class="diff-badge">NIVEAU 3</span>
           <strong class="diff-name">Difficile</strong>
           <span class="diff-desc" id="hard-desc">
-            Paranoia totale : clavier, souris, retours arrière et changements d'onglet.
-          </span>
-          <span class="diff-lock-hint" id="hard-lock-hint">
-            Débloqué après une partie en Moyen
+            Paranoïa totale : clavier, souris, retours arrière et changements d'onglet.
           </span>
         </button>
       </div>
 
-      <div class="modal-actions modal-actions-split">
-        <button
-          type="button"
-          id="btn-jury-unlock"
-          class="btn-jury-link"
-          title="Débloquer immédiatement le mode Difficile pour démonstration"
-        >
-          Débloquer (Mode Jury)
+      <div class="modal-actions">
+        <button type="button" id="btn-diff-cancel" class="btn btn-ghost" hidden>Annuler</button>
+        <button type="button" id="btn-start-game" class="btn btn-primary">
+          Entrer dans la salle
         </button>
-        <div class="modal-actions-right">
-          <button type="button" id="btn-diff-cancel" class="btn btn-ghost" hidden>Annuler</button>
-          <button type="button" id="btn-start-game" class="btn btn-primary">
-            Entrer dans la salle
-          </button>
-        </div>
       </div>
     </div>
   </div>
@@ -413,34 +395,30 @@
       </div>
 
       <header class="verdict-header">
-        <div class="verdict-meta">
-          <span class="verdict-case">RAPPORT D'INTERROGATOIRE — INSPECTEUR TURING</span>
-          <span class="verdict-submeta" id="verdict-submeta">Mode Moyen · 6 échanges</span>
-        </div>
+        <h2 class="verdict-headline" id="verdict-headline">Humain. Probablement. Hélas.</h2>
         <div class="verdict-stamp" id="verdict-stamp" aria-label="Verdict">
           <span id="verdict-stamp-text">HUMAIN</span>
         </div>
       </header>
-
-      <h2 class="verdict-headline" id="verdict-headline">Humain. Probablement. Hélas.</h2>
+      <span id="verdict-submeta" hidden></span>
 
       <section class="humanity-meter" aria-label="Indice d'humanité">
+        <h3 class="evidence-title">Indice d'humanité</h3>
         <div class="meter-row">
-          <span class="meter-label">Indice d'humanité estimé</span>
+          <div class="meter-track" role="progressbar" id="verdict-progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="meter-fill" id="verdict-meter-fill"></div>
+            <span class="meter-threshold threshold-low" title="Seuil IA (35%)"></span>
+            <span class="meter-threshold threshold-high" title="Seuil Humain (65%)"></span>
+          </div>
           <strong class="meter-value" id="verdict-percent">0%</strong>
-        </div>
-        <div class="meter-track" role="progressbar" id="verdict-progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="meter-fill" id="verdict-meter-fill"></div>
-          <span class="meter-threshold threshold-low" title="Seuil IA (35%)"></span>
-          <span class="meter-threshold threshold-high" title="Seuil Humain (65%)"></span>
         </div>
         <div class="meter-scale" aria-hidden="true">
           <span>0% — IA</span>
-          <span>Zone grise</span>
           <span>100% — Humain</span>
         </div>
       </section>
 
+      <h3 class="evidence-title">Verdict</h3>
       <blockquote class="verdict-reasoning" id="verdict-reasoning"></blockquote>
 
       <section class="verdict-evidence-section" id="verdict-evidence-section">
@@ -449,16 +427,16 @@
       </section>
 
       <p class="verdict-unlock-banner" id="verdict-unlock-banner" hidden>
-        🔓 Vous avez survécu au mode Moyen : le mode <strong>Difficile</strong> est désormais débloqué !
+        Mode <strong>Difficile</strong> débloqué.
       </p>
 
       <footer class="verdict-actions">
-        <a id="btn-verdict-site" class="btn btn-primary" href="/">
-          Accéder au site →
-        </a>
         <button type="button" id="btn-verdict-replay" class="btn btn-secondary">
-          ↺ Rejouer
+          Rejouer
         </button>
+        <a id="btn-verdict-site" class="btn btn-primary" href="/">
+          Accéder au site
+        </a>
       </footer>
     </article>
   </div>

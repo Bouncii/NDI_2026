@@ -41,7 +41,7 @@ export const state = {
   verdict: null,
   busy: false,
   tutorialSeen: readBool(STORAGE_KEYS.tutorialSeen),
-  hardUnlocked: readBool(STORAGE_KEYS.hardUnlocked),
+  hardUnlocked: true,
   justUnlockedHard: false,
 };
 

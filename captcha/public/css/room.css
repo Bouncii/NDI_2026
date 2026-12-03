@@ -348,15 +348,15 @@
   align-items: center;
   gap: 0.35rem;
   margin-top: 0.5rem;
-  color: var(--ink-secondary);
-  font-size: 0.82rem;
+  color: #2c261c;
+  font-size: 0.84rem;
 }
 
 .bubble-typing span {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--lamp-warm);
+  background: #4a3d28;
   animation: dot-bounce 1.2s infinite ease-in-out;
 }
 

@@ -1,41 +1,36 @@
 /* ============================================================================
- * VERDICT.CSS — Feuille de bloc-notes jaune, barre de %, tampon, preuves
+ * VERDICT.CSS — Feuille de bloc-notes jaune mat (raccord film noir)
  * ========================================================================== */
 
 .verdict-backdrop {
-  background: rgba(4, 5, 8, 0.88);
+  background: rgba(6, 7, 10, 0.86);
 }
 
 .verdict-sheet {
   position: relative;
-  width: min(100%, 660px);
-  padding: 2.4rem 2.1rem 1.75rem 3.1rem;
-  border-radius: 4px 4px 8px 8px;
-  color: var(--notepad-ink);
-  background-color: var(--notepad-yellow);
+  width: min(100%, 640px);
+  padding: 2.3rem 2rem 1.65rem 3rem;
+  border-radius: 2px;
+  color: #1c1a16;
+  background-color: #e9deb2;
   background-image:
-    /* Ligne de marge rouge verticale */
     linear-gradient(
       90deg,
-      transparent 0 2.15rem,
-      var(--notepad-margin) 2.15rem 2.25rem,
-      transparent 2.25rem
+      transparent 0 2.1rem,
+      rgba(168, 56, 56, 0.34) 2.1rem 2.2rem,
+      transparent 2.2rem
     ),
-    /* Lignes horizontales de bloc-notes */
     repeating-linear-gradient(
       180deg,
       transparent 0 27px,
-      var(--notepad-line) 27px 28px
-    ),
-    /* Subtile patine papier */
-    linear-gradient(160deg, rgba(255, 255, 255, 0.25), rgba(185, 146, 48, 0.14));
+      rgba(68, 96, 134, 0.16) 27px 28px
+    );
   box-shadow:
-    0 26px 70px rgba(0, 0, 0, 0.84),
-    0 2px 0 #d5bd5d,
-    0 6px 0 #c6ad4f;
+    0 24px 60px rgba(0, 0, 0, 0.8),
+    0 4px 0 #cfc08e;
   opacity: 0;
-  transform: translateY(22px) rotate(-1.2deg);
-  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+  transform: translateY(18px) rotate(-1deg);
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
 }
 
 .verdict-sheet.is-revealed {
@@ -43,10 +38,10 @@
   transform: translateY(0) rotate(-0.4deg);
 }
 
-/* Spirale métallique en haut du bloc-notes */
+/* Spirale métallique mate en haut du bloc-notes */
 .notepad-spiral {
   position: absolute;
-  top: -11px;
+  top: -10px;
   left: 1.5rem;
   right: 1.5rem;
   display: flex;
@@ -55,12 +50,12 @@
 }
 
 .notepad-spiral span {
-  width: 14px;
-  height: 24px;
-  border-radius: 8px;
-  border: 3px solid #525760;
-  background: linear-gradient(180deg, #1b1e24 0%, #090a0d 100%);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+  width: 13px;
+  height: 22px;
+  border-radius: 7px;
+  border: 3px solid #4c4f57;
+  background: #141519;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
 }
 
 /* En-tête + tampon */
@@ -80,24 +75,24 @@
 
 .verdict-case {
   font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   letter-spacing: 0.14em;
-  color: #4f4634;
+  color: #524735;
 }
 
 .verdict-submeta {
   font-size: 0.78rem;
-  color: #675d49;
+  color: #665b48;
 }
 
 /* Tampon HUMAIN / IA / PAS SÛR */
 .verdict-stamp {
   flex-shrink: 0;
-  padding: 0.35rem 0.85rem;
-  border: 3.5px solid currentColor;
-  border-radius: 5px;
+  padding: 0.32rem 0.8rem;
+  border: 3px solid currentColor;
+  border-radius: 3px;
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -107,41 +102,37 @@
   opacity: 0;
   transform: scale(2.1) rotate(-14deg);
   transition: opacity 120ms ease;
-  box-shadow: inset 0 0 0 1px currentColor;
 }
 
 .verdict-stamp.stamp-human {
-  color: var(--stamp-human);
-  background: rgba(28, 124, 74, 0.08);
+  color: #1c6b40;
 }
 
 .verdict-stamp.stamp-ai {
-  color: var(--stamp-ai);
-  background: rgba(185, 28, 28, 0.09);
+  color: #9e2222;
 }
 
 .verdict-stamp.stamp-unsure {
-  color: var(--stamp-unsure);
-  background: rgba(154, 91, 19, 0.1);
-  font-size: 0.82rem;
+  color: #8a5212;
+  font-size: 0.8rem;
 }
 
 .verdict-stamp.is-stamped {
-  opacity: 0.94;
-  animation: stamp-drop 340ms cubic-bezier(0.2, 0.95, 0.35, 1.15) forwards;
+  opacity: 0.92;
+  animation: stamp-drop 320ms cubic-bezier(0.2, 0.95, 0.35, 1.15) forwards;
 }
 
 @keyframes stamp-drop {
   0% {
     opacity: 0;
-    transform: scale(2.3) rotate(-16deg);
+    transform: scale(2.2) rotate(-16deg);
   }
   70% {
     opacity: 1;
-    transform: scale(0.94) rotate(-6deg);
+    transform: scale(0.95) rotate(-6deg);
   }
   100% {
-    opacity: 0.94;
+    opacity: 0.92;
     transform: scale(1) rotate(-7deg);
   }
 }
@@ -149,7 +140,7 @@
 .verdict-headline {
   margin: 0.25rem 0 1rem;
   font-family: var(--font-typewriter);
-  font-size: 1.48rem;
+  font-size: 1.42rem;
   line-height: 1.25;
   color: #16140f;
 }
@@ -159,61 +150,50 @@
  * ========================================================================== */
 
 .humanity-meter {
-  margin-bottom: 1.1rem;
-  padding: 0.75rem 0.9rem;
-  border-radius: 5px;
-  background: rgba(255, 250, 224, 0.65);
-  border: 1px solid rgba(30, 28, 24, 0.16);
+  margin-bottom: 1rem;
 }
 
 .meter-row {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 0.45rem;
-}
-
-.meter-label {
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #4b4333;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .meter-value {
   font-family: var(--font-typewriter);
-  font-size: 1.35rem;
+  font-size: 1.25rem;
+  min-width: 3.2rem;
+  text-align: right;
   color: #16140f;
 }
 
 .meter-track {
   position: relative;
-  height: 16px;
-  border-radius: 999px;
-  background: rgba(30, 28, 24, 0.16);
+  flex: 1;
+  height: 14px;
+  border-radius: 2px;
+  background: rgba(28, 26, 22, 0.16);
   overflow: hidden;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
 .meter-fill {
   height: 100%;
   width: 0%;
   border-radius: 2px;
-  background: #9a5b13;
+  background: #8a5212;
   transition: background-color 250ms ease;
 }
 
 .meter-fill.is-high {
-  background: #1c7c4a;
+  background: #1c6b40;
 }
 
 .meter-fill.is-low {
-  background: #a52424;
+  background: #9e2222;
 }
 
 .meter-fill.is-mid {
-  background: #9a5b13;
+  background: #8a5212;
 }
 
 .meter-threshold {
@@ -221,7 +201,7 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: rgba(30, 28, 24, 0.4);
+  background: rgba(28, 26, 22, 0.35);
   pointer-events: none;
 }
 
@@ -243,25 +223,25 @@
 
 /* Raisonnement de l'inspecteur */
 .verdict-reasoning {
-  margin: 0 0 1.1rem;
-  padding: 0.65rem 0.9rem;
-  border-left: 3px solid #3c3424;
-  background: rgba(30, 28, 24, 0.05);
+  margin: 0 0 1.05rem;
+  padding: 0.55rem 0.85rem;
+  border-left: 2px dashed rgba(28, 26, 22, 0.45);
+  background: rgba(28, 26, 22, 0.04);
   font-family: var(--font-typewriter);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   line-height: 1.55;
-  color: #211d16;
+  color: #1f1c16;
 }
 
-/* Liste de preuves 💬 / 📡 */
+/* Liste de preuves */
 .verdict-evidence-section {
-  margin-bottom: 1.1rem;
+  margin-bottom: 1.05rem;
 }
 
 .evidence-title {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.5rem;
   font-family: var(--font-display);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #4f4634;
@@ -273,24 +253,26 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .evidence-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.6rem;
-  padding: 0.48rem 0.65rem;
-  border-radius: 4px;
-  background: rgba(255, 252, 232, 0.72);
-  border: 1px solid rgba(30, 28, 24, 0.14);
-  animation: evidence-in 260ms ease both;
+  gap: 0.55rem;
+  padding: 0.42rem 0.55rem;
+  border-bottom: 1px dashed rgba(28, 26, 22, 0.16);
+  animation: evidence-in 240ms ease both;
+}
+
+.evidence-item:last-child {
+  border-bottom: 0;
 }
 
 @keyframes evidence-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -299,7 +281,7 @@
 }
 
 .evidence-icon {
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1.3;
   flex-shrink: 0;
 }
@@ -307,7 +289,7 @@
 .evidence-content {
   display: flex;
   flex-direction: column;
-  gap: 0.08rem;
+  gap: 0.06rem;
 }
 
 .evidence-source {
@@ -315,28 +297,27 @@
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #6a5d42;
+  color: #62563f;
 }
 
 .evidence-item.is-telemetry .evidence-source {
-  color: #9a3412;
+  color: #8a3414;
 }
 
 .evidence-text {
   font-size: 0.86rem;
-  color: #1f1b14;
+  color: #1c1a16;
   line-height: 1.4;
 }
 
 /* Bannière de déblocage du mode Difficile */
 .verdict-unlock-banner {
   margin: 0 0 1rem;
-  padding: 0.55rem 0.8rem;
-  border-radius: 4px;
-  background: rgba(28, 124, 74, 0.14);
-  border: 1px dashed rgba(28, 124, 74, 0.55);
-  color: #14532d;
-  font-size: 0.85rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 2px;
+  background: rgba(28, 107, 64, 0.12);
+  color: #164e2f;
+  font-size: 0.84rem;
 }
 
 /* Actions verdict */
@@ -346,19 +327,26 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-top: 0.9rem;
-  border-top: 1px dashed rgba(30, 28, 24, 0.28);
+  padding-top: 0.85rem;
+  border-top: 1px dashed rgba(28, 26, 22, 0.28);
+}
+
+.verdict-actions .btn-primary {
+  background: #1c1a16;
+  color: #efe6d2;
+}
+
+.verdict-actions .btn-primary:hover:not(:disabled) {
+  background: #2f2b24;
 }
 
 .verdict-actions .btn-secondary {
-  color: #1e1c18;
-  border-color: rgba(30, 28, 24, 0.36);
-  background: rgba(30, 28, 24, 0.06);
+  color: #1c1a16;
+  background: rgba(28, 26, 22, 0.09);
 }
 
 .verdict-actions .btn-secondary:hover:not(:disabled) {
-  background: rgba(30, 28, 24, 0.14);
-  border-color: #1e1c18;
+  background: rgba(28, 26, 22, 0.17);
 }
 
 @media (max-width: 600px) {
@@ -393,7 +381,7 @@
   }
 
   .verdict-stamp.is-stamped {
-    opacity: 0.94;
+    opacity: 0.92;
     transform: rotate(-5deg);
   }
 }

@@ -145,23 +145,21 @@ body {
 }
 
 .case-tag {
-  padding: 0.16rem 0.5rem;
-  border-radius: 2px;
-  font-family: var(--font-display);
-  letter-spacing: 0.12em;
-  font-size: 0.74rem;
-  background: rgba(230, 215, 184, 0.12);
-  color: #e6d7b8;
+  padding: 0.35rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #d8ba7c;
+  background: transparent;
 }
 
 .case-tag[data-level='easy'] {
-  color: #b7d8b5;
-  background: rgba(183, 216, 181, 0.12);
+  color: var(--ink-secondary);
 }
 
 .case-tag[data-level='hard'] {
-  color: #e0a3a3;
-  background: rgba(180, 62, 62, 0.2);
+  color: #d99b9b;
 }
 
 .turn-counter {

@@ -126,19 +126,11 @@ export function createVerdictModal({ roomUI, onReplay }) {
       icon.setAttribute('aria-hidden', 'true');
       icon.textContent = item.source === 'telemetry' ? '📡' : '💬';
 
-      const textWrap = document.createElement('div');
-      textWrap.className = 'evidence-content';
-
-      const sourceTag = document.createElement('span');
-      sourceTag.className = 'evidence-source';
-      sourceTag.textContent = item.source === 'telemetry' ? 'Télémétrie' : 'Conversation';
-
       const text = document.createElement('span');
       text.className = 'evidence-text';
       text.textContent = item.text;
 
-      textWrap.append(sourceTag, text);
-      li.append(icon, textWrap);
+      li.append(icon, text);
       evidenceList.appendChild(li);
     });
   }

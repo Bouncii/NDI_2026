@@ -48,9 +48,9 @@ window.LithaMachine = `
   <path d="M150 88 V138" stroke="#e8d5bc" stroke-width="2.5" stroke-linecap="round" />
   <rect x="146" y="126" width="8" height="15" rx="2.5" fill="#faefe0" stroke="#241410" stroke-width="2.2" />
 
-  <!-- Tête / Bandeau de commande + liseré vert Litha #165C2E -->
+  <!-- Tête / Bandeau de commande + liseré vert Litha -->
   <rect x="76" y="38" width="94" height="50" rx="10" fill="#faefe0" stroke="#241410" stroke-width="2.5" />
-  <rect x="77.5" y="81" width="91" height="5.5" rx="2" fill="#165C2E" />
+  <rect x="77.5" y="81" width="91" height="5.5" rx="2" fill="var(--litha-accent, #165C2E)" />
 
   <!-- Écran digital -->
   <rect x="108" y="47" width="30" height="16" rx="3" fill="#3b312d" stroke="#241410" stroke-width="2.2" />
@@ -62,7 +62,7 @@ window.LithaMachine = `
   <polygon points="91,49.5 88.5,53.5 93.5,53.5" fill="#241410" />
   <circle cx="91" cy="69" r="5" fill="#e5c799" stroke="#241410" stroke-width="2" />
   <polygon points="91,71.5 88.5,67.5 93.5,67.5" fill="#241410" />
-  <circle cx="154" cy="52" r="5" fill="#165C2E" stroke="#241410" stroke-width="2" />
+  <circle cx="154" cy="52" r="5" fill="var(--litha-accent, #165C2E)" stroke="#241410" stroke-width="2" />
   <circle cx="154" cy="69" r="5" fill="#e5c799" stroke="#241410" stroke-width="2" />
 
   <!-- 3 voyants sous l'écran -->
@@ -110,6 +110,6 @@ window.LithaMachine = `
   <!-- Base / Bac d'égouttage avec touche verte Litha -->
   <rect x="68" y="186" width="126" height="8" rx="3" fill="#2e1712" stroke="#241410" stroke-width="2.5" />
   <rect x="68" y="178" width="96" height="8" rx="2" fill="#cfa978" stroke="#241410" stroke-width="2.5" />
-  <rect x="172" y="188.5" width="14" height="3" rx="1.5" fill="#165C2E" />
+  <rect x="172" y="188.5" width="14" height="3" rx="1.5" fill="var(--litha-accent, #165C2E)" />
 </svg>
 `;

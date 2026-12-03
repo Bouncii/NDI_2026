@@ -5,7 +5,8 @@
     "keywords": ["loader", "spinner", "modal", "coffee", "accessibility"],
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/Bouncii/NDI_2026.git"
+        "url": "git+https://github.com/Bouncii/NDI_2026.git",
+        "directory": "litha-loader"
     },
     "exports": {
         ".": "./dist/litha-loader.mjs",

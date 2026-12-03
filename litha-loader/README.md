@@ -7,17 +7,17 @@ JavaScript, SVG et CSS, sans dépendance ni framework.
 ## Installer
 
 ```
-npm install litha-espresso-loader
+npm install @xiwawell/litha-espresso-loader
 ```
 
 ```js
-import LithaLoader from "litha-espresso-loader";
+import LithaLoader from "@xiwawell/litha-espresso-loader";
 ```
 
 Sans outil de build, avec une simple balise (le style et le dessin sont inclus) :
 
 ```html
-<script src="https://unpkg.com/litha-espresso-loader"></script>
+<script src="https://unpkg.com/@xiwawell/litha-espresso-loader"></script>
 ```
 
 La variable `LithaLoader` est alors disponible dans la page. Le composant s'utilise dans un navigateur : importé côté serveur, il ne fait rien.

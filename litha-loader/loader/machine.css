@@ -17,11 +17,11 @@
 
 .litha[data-etat="extraction"] .litha-machine .voyant-1,
 .litha[data-etat="extraction"] .litha-machine .voyant-2 {
-  fill: #165C2E;
+  fill: var(--litha-accent, #165C2E);
 }
 
 .litha[data-etat="pret"] .litha-machine .voyant {
-  fill: #165C2E;
+  fill: var(--litha-accent, #165C2E);
 }
 
 /* Filet d'écoulement */

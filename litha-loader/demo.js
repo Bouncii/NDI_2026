@@ -2,9 +2,20 @@
 
 const resultat = document.querySelector("#resultat");
 
-function ouvrir(options) {
+function optionsBase() {
+  return {
+    boisson: document.querySelector("#boisson").value,
+    humour: document.querySelector("#humour").checked,
+    son: document.querySelector("#son").checked,
+    couleurs: {
+      vert: document.querySelector("#couleurVert").value,
+    },
+  };
+}
+
+function ouvrir(options = {}) {
   resultat.textContent = "";
-  const cafe = LithaLoader.open(options);
+  const cafe = LithaLoader.open({ ...optionsBase(), ...options });
   cafe.closed.then((pret) => {
     resultat.textContent = pret ? "Café servi." : "Préparation arrêtée.";
   });
@@ -38,6 +49,7 @@ document.querySelector("#cafe-perso").addEventListener("click", () => {
     titre: "Votre noisette",
     messages: { pret: "Servez-vous !" },
     delaiFermeture: 2500,
+    couleurs: null,
   });
   simulerProgression(cafe);
   cafe.closed.then(() => document.body.classList.remove("perso"));

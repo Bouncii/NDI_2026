@@ -63,8 +63,10 @@
 
   function creerMoteurAudio() {
     let ctx = null;
-    let source = null;
-    let gainNoeud = null;
+    let actif = false;
+    let etatCourant = "chauffe";
+    let noeuds = [];
+    let goutteTimer = 0;
 
     function assurerContexte() {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -74,69 +76,156 @@
       return ctx;
     }
 
-    function demarrer() {
+    function nettoyerNoeuds() {
+      clearInterval(goutteTimer);
+      goutteTimer = 0;
+      noeuds.forEach((n) => {
+        try { n.stop(); } catch (_) {}
+        try { n.disconnect(); } catch (_) {}
+      });
+      noeuds = [];
+    }
+
+    function jouerGoutte() {
+      if (!ctx || !actif || etatCourant !== "extraction") return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const freq = 950 + Math.random() * 850;
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.45, now + 0.045);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.012, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.065);
+    }
+
+    function lancerChauffe() {
       const audio = assurerContexte();
-      if (!audio || source) return;
+      if (!audio) return;
+      nettoyerNoeuds();
+
+      // Léger bourdonnement de chauffe
+      const osc = audio.createOscillator();
+      const gain = audio.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = 108;
+      gain.gain.setValueAtTime(0.0001, audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.014, audio.currentTime + 0.25);
+      osc.connect(gain);
+      gain.connect(audio.destination);
+      osc.start();
+      noeuds.push(osc, gain);
+    }
+
+    function lancerEcoulement() {
+      const audio = assurerContexte();
+      if (!audio) return;
+      nettoyerNoeuds();
+
+      // 1. Pompe espresso (ronronnement doux ~92 Hz)
+      const pompe = audio.createOscillator();
+      const pompeGain = audio.createGain();
+      pompe.type = "sawtooth";
+      pompe.frequency.value = 92;
+      const pompeFiltre = audio.createBiquadFilter();
+      pompeFiltre.type = "lowpass";
+      pompeFiltre.frequency.value = 180;
+      pompeGain.gain.setValueAtTime(0.0001, audio.currentTime);
+      pompeGain.gain.exponentialRampToValueAtTime(0.016, audio.currentTime + 0.2);
+      pompe.connect(pompeFiltre);
+      pompeFiltre.connect(pompeGain);
+      pompeGain.connect(audio.destination);
+      pompe.start();
+
+      // 2. Jet de café qui coule (bruit filtré + modulation liquide)
       const taille = audio.sampleRate * 2;
       const buffer = audio.createBuffer(1, taille, audio.sampleRate);
       const data = buffer.getChannelData(0);
       let dernier = 0;
       for (let i = 0; i < taille; i++) {
         const blanc = Math.random() * 2 - 1;
-        data[i] = (dernier + 0.04 * blanc) / 1.04;
+        data[i] = (dernier + 0.08 * blanc) / 1.08;
         dernier = data[i];
       }
-      source = audio.createBufferSource();
-      source.buffer = buffer;
-      source.loop = true;
+      const bruit = audio.createBufferSource();
+      bruit.buffer = buffer;
+      bruit.loop = true;
 
-      const filtre = audio.createBiquadFilter();
-      filtre.type = "bandpass";
-      filtre.frequency.value = 620;
-      filtre.Q.value = 0.9;
+      const filtreJet = audio.createBiquadFilter();
+      filtreJet.type = "bandpass";
+      filtreJet.frequency.value = 1050;
+      filtreJet.Q.value = 0.75;
 
-      gainNoeud = audio.createGain();
-      gainNoeud.gain.setValueAtTime(0.001, audio.currentTime);
-      gainNoeud.gain.exponentialRampToValueAtTime(0.05, audio.currentTime + 0.3);
+      const lfo = audio.createOscillator();
+      const lfoGain = audio.createGain();
+      lfo.frequency.value = 7.5;
+      lfoGain.gain.value = 240;
+      lfo.connect(lfoGain);
+      lfoGain.connect(filtreJet.frequency);
+      lfo.start();
 
-      source.connect(filtre);
-      filtre.connect(gainNoeud);
-      gainNoeud.connect(audio.destination);
-      source.start();
+      const jetGain = audio.createGain();
+      jetGain.gain.setValueAtTime(0.0001, audio.currentTime);
+      jetGain.gain.exponentialRampToValueAtTime(0.065, audio.currentTime + 0.25);
+
+      bruit.connect(filtreJet);
+      filtreJet.connect(jetGain);
+      jetGain.connect(audio.destination);
+      bruit.start();
+
+      noeuds.push(pompe, pompeFiltre, pompeGain, bruit, filtreJet, lfo, lfoGain, jetGain);
+
+      // 3. Petites bulles / gouttes dans le verre
+      goutteTimer = setInterval(() => {
+        if (Math.random() < 0.65) jouerGoutte();
+      }, 170);
     }
 
-    function arreter(avecDing) {
-      if (source && ctx && gainNoeud) {
-        try {
-          const now = ctx.currentTime;
-          gainNoeud.gain.cancelScheduledValues(now);
-          gainNoeud.gain.setValueAtTime(Math.max(gainNoeud.gain.value, 0.001), now);
-          gainNoeud.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
-          const s = source;
-          setTimeout(() => { try { s.stop(); } catch (_) {} }, 180);
-        } catch (_) {}
-      }
-      source = null;
-      gainNoeud = null;
-
-      if (avecDing) {
-        const audio = assurerContexte();
-        if (!audio) return;
+    function jouerDing() {
+      const audio = assurerContexte();
+      if (!audio) return;
+      const now = audio.currentTime;
+      [880, 1318.5].forEach((freq, idx) => {
         const osc = audio.createOscillator();
         const g = audio.createGain();
         osc.type = "sine";
-        osc.frequency.setValueAtTime(880, audio.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(1174.66, audio.currentTime + 0.12);
-        g.gain.setValueAtTime(0.045, audio.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.42);
+        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+        g.gain.setValueAtTime(0.04, now + idx * 0.08);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.45);
         osc.connect(g);
         g.connect(audio.destination);
-        osc.start();
-        osc.stop(audio.currentTime + 0.44);
+        osc.start(now + idx * 0.08);
+        osc.stop(now + idx * 0.08 + 0.46);
+      });
+    }
+
+    function setEtat(etat) {
+      etatCourant = etat;
+      if (!actif) return;
+      if (etat === "chauffe") lancerChauffe();
+      else if (etat === "extraction") lancerEcoulement();
+      else if (etat === "pret") {
+        nettoyerNoeuds();
+        jouerDing();
       }
     }
 
-    return { demarrer, arreter };
+    function demarrer(etat) {
+      actif = true;
+      setEtat(etat || etatCourant);
+    }
+
+    function arreter() {
+      actif = false;
+      nettoyerNoeuds();
+    }
+
+    return { demarrer, arreter, setEtat };
   }
 
   function cleMessage(etat, pourcent) {
@@ -190,8 +279,8 @@
     btnSon.addEventListener("click", () => {
       sonActif = !sonActif;
       majBoutonSon();
-      if (sonActif && !ferme) audio.demarrer();
-      else audio.arreter(false);
+      if (sonActif && !ferme) audio.demarrer(etat);
+      else audio.arreter();
     });
 
     let etat = "chauffe";
@@ -231,7 +320,10 @@
       const dt = Math.min((maintenant - precedent) / 1000, 0.1);
       precedent = maintenant;
 
-      if (etat === "chauffe" && maintenant - debut >= DUREE_CHAUFFE) etat = "extraction";
+      if (etat === "chauffe" && maintenant - debut >= DUREE_CHAUFFE) {
+        etat = "extraction";
+        audio.setEtat("extraction");
+      }
 
       if (etat === "extraction") {
         if (cible === null) {
@@ -242,7 +334,7 @@
         if (affiche >= 100) {
           affiche = 100;
           etat = "pret";
-          if (sonActif) audio.arreter(true);
+          audio.setEtat("pret");
         }
       }
 
@@ -271,7 +363,7 @@
       ferme = true;
       cancelAnimationFrame(image);
       clearTimeout(minuterie);
-      audio.arreter(false);
+      audio.arreter();
       if (popup.open) popup.close();
       popup.remove();
       enCours = null;
@@ -293,7 +385,7 @@
     document.body.append(popup);
     dessiner(debut);
     popup.showModal();
-    if (sonActif) audio.demarrer();
+    if (sonActif) audio.demarrer(etat);
     image = requestAnimationFrame(avancer);
 
     enCours = { setProgress, finish, close, closed };

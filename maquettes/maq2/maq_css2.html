@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUSÉE DES RÉUSSITES 2046 — Archives Néo-Brutalistes</title>
+  <!-- Chargement de Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Polices éditoriales et techniques contrastées -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <script src="script.js"></script>
+  <style href="style.css"></style>
+</head>
+<body class="min-h-screen archive-grid-bg text-black font-sans antialiased selection:bg-stampAmber selection:text-black">
+  <!-- ===================================================================== -->
+  <!-- 1. EN-TÊTE SUPÉRIEUR DU MUSÉE (TITRE, SAS IA, SALLES, RESET)          -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-paper border-b-4 border-black">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+
+      <!-- Identité principale & statut SAS IA -->
+      <div class="flex flex-wrap items-center justify-between sm:justify-start gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center px-2.5 py-1 bg-black text-stampAmber font-mono font-bold text-xs border-2 border-black">
+            ARCH. 2006–2046
+          </span>
+          <a
+            href="#top"
+            onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;"
+            class="font-display text-lg sm:text-2xl uppercase tracking-tight text-black hover:underline"
+          >
+            MUSÉE DES RÉUSSITES 2046
+          </a>
+        </div>
+
+        <!-- Badge statut SAS IA -->
+        <span
+          id="header-sas-badge"
+          class="px-3 py-1 font-mono text-xs font-bold uppercase border-2 border-black bg-stampRed text-white shadow-brutalSm transition-colors"
+        >
+          SAS IA : VERROUILLÉ
+        </span>
+      </div>
+
+      <!-- Suivi des 4 salles chronologiques + bouton Reset -->
+      <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2">
+        <nav
+          id="header-rooms-tracker"
+          aria-label="Progression dans les 4 salles chronologiques"
+          class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full sm:w-auto"
+        >
+          <!-- Rempli dynamiquement par le renderer de progression -->
+        </nav>
+
+        <button
+          id="btn-reset-progression"
+          type="button"
+          onclick="AppController.resetProgression()"
+          class="w-full sm:w-auto px-3.5 py-2 font-mono text-xs font-bold uppercase bg-white text-black border-2 border-black shadow-brutalSm hover:bg-stampAmber active:translate-x-[1px] active:translate-y-[1px] transition cursor-pointer"
+        >
+          Réinitialiser ↺
+        </button>
+      </div>
+    </div>
+  </header>
+    <!-- ===================================================================== -->
+  <!-- CONTENU PRINCIPAL : SAS "TO IA OR NOT TO BE" OU PARCOURS ESCAPE GAME   -->
+  <!-- ===================================================================== -->
+  <main id="top" class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-10">
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 2. SAS D'ENTRÉE INTERACTIF "TO IA OR NOT TO BE" (CAPTCHA INVERSÉ)   -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="sas-ia-section" class="max-w-4xl mx-auto anim-sharp">
+      <div class="bg-white border-4 border-black shadow-brutalLg p-5 sm:p-8">
+
+        <!-- Bandeau dossier d'admission -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b-2 border-black">
+          <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <rect x="4" y="6" width="16" height="12" rx="1" />
+              <path d="M9 11h.01M15 11h.01M12 2v4M8 21h8" />
+            </svg>
+            <span>SAS DE CONTRÔLE • TO IA OR NOT TO BE</span>
+          </div>
+          <span class="px-2.5 py-0.5 font-mono text-xs font-bold uppercase bg-stampAmber text-black border-2 border-black">
+            ÉTAPE 0 / 4 • ACCÈS MUSÉE
+          </span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl uppercase leading-none tracking-tight mb-3">
+          Prouvez votre nature algorithmique
+        </h1>
+        <p class="text-sm sm:text-base font-medium text-zinc-800 mb-6 max-w-2xl">
+          En 2046, l'entrée des galeries d'archives est protégée par un CAPTCHA inversé.
+          Repérez l'anomalie statistique ou logique ci-dessous pour déverrouiller les quatre salles du musée (2006–2046).
+        </p>
+
+        <!-- Bloc d'énigme IA -->
+        <div id="captcha-box" class="bg-paper border-2 border-black shadow-brutalSm p-4 sm:p-6 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span id="captcha-challenge-code" class="font-mono text-xs font-bold uppercase px-2 py-0.5 bg-black text-white">
+              TEST #01 • DÉTECTION D'ANOMALIE
+            </span>
+            <button
+              type="button"
+              onclick="AppController.nextCaptchaChallenge()"
+              class="font-mono text-xs font-bold uppercase underline hover:text-stampRed cursor-pointer"
+            >
+              Autre épreuve IA ↻
+            </button>
+          </div>
+
+          <p id="captcha-question-text" class="font-mono text-sm sm:text-base font-bold text-black mb-4"></p>
+
+          <!-- Choix multiples -->
+          <div id="captcha-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+
+          <!-- Validation manuelle ou via option sélectionnée -->
+          <div class="pt-4 border-t-2 border-black/20 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <label for="captcha-answer-input" class="font-mono text-xs font-bold uppercase shrink-0">
+              Signature / Réponse :
+            </label>
+            <input
+              id="captcha-answer-input"
+              type="text"
+              placeholder="Sélectionnez une carte ou saisissez la valeur..."
+              class="flex-1 px-3.5 py-2.5 font-mono text-xs sm:text-sm bg-white text-black border-2 border-black focus:outline-none focus:bg-stampAmber/30"
+            />
+            <button
+              id="btn-verify-sas"
+              type="button"
+              onclick="AppController.verifySasCaptcha()"
+              class="px-5 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase bg-black text-stampAmber border-2 border-black shadow-brutalSm hover:bg-zinc-900 active:translate-x-[1px] active:translate-y-[1px] transition cursor-pointer shrink-0"
+            >
+              Valider le Sas IA →
+            </button>
+          </div>
+
+          <!-- Retour d'état du CAPTCHA -->
+          <div
+            id="captcha-feedback"
+            role="status"
+            aria-live="polite"
+            class="hidden mt-4 p-3.5 font-mono text-xs sm:text-sm font-bold border-2 border-black"
+          ></div>
+        </div>
+
+        <!-- Barre d'aide de test rapide pour jury / développement -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs font-mono text-zinc-700">
+          <span>Mode hackathon : testez la validation ou utilisez l'ouverture directe pour inspecter les salles.</span>
+          <button
+            type="button"
+            onclick="AppController.bypassSasForTest()"
+            class="px-3 py-1.5 bg-paperDark text-black font-bold uppercase border-2 border-black hover:bg-stampAmber transition cursor-pointer"
+          >
+            Ouvrir le Sas (Test)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 3. PARCOURS MUSÉAL & ESCAPE GAME (SALLES 01 À 04)                   -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="museum-escape-section" class="hidden space-y-6 anim-sharp">
+
+      <!-- En-tête de la salle courante + sélecteur de salle débloquée -->
+      <div class="bg-white border-4 border-black shadow-brutal p-5 sm:p-7">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 mb-5 border-b-2 border-black">
+          <div>
+            <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase px-2.5 py-0.5 bg-stampAmber border-2 border-black mb-2">
+              <span id="room-era-badge">PÉRIODE 2006–2016</span>
+              <span>•</span>
+              <span id="room-status-label">EN COURS</span>
+            </div>
+            <h1 id="room-main-title" class="font-display text-2xl sm:text-4xl lg:text-5xl uppercase tracking-tight leading-none">
+              Salle 01 : L'Éveil Connecté &amp; Génétique
+            </h1>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="btn-toggle-clues"
+              type="button"
+              onclick="AppController.toggleCluesHighlight()"
+              class="px-3.5 py-2 font-mono text-xs font-bold uppercase bg-paper text-black border-2 border-black shadow-brutalSm hover:bg-stampAmber transition cursor-pointer"
+            >
+              Surligner les indices d'archive
+            </button>
+            <span id="room-progress-counter" class="px-3 py-2 font-mono text-xs font-bold uppercase bg-black text-white border-2 border-black">
+              SALLES DÉBLOQUÉES : 1 / 4
+            </span>
+          </div>
+        </div>
+
+        <p id="room-curatorial-note" class="text-sm sm:text-base font-medium text-zinc-800 max-w-4xl"></p>
+      </div>
+
+      <!-- Grille principale : Fiches d'inventions (8 cols) + Digicode Escape Game (4 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Colonne gauche : Fiches d'archives 2006–2046 -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex items-center justify-between bg-paperDark border-2 border-black px-4 py-2.5">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider">
+              DOSSIERS D'INVENTIONS &amp; RÉUSSITES (INDICES INTÉGRÉS)
+            </span>
+            <span id="room-archive-count" class="font-mono text-xs font-bold uppercase">
+              4 FICHES
+            </span>
+          </div>
+
+          <div id="inventions-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            <!-- Cartes générées dynamiquement -->
+          </div>
+        </div>
+
+        <!-- Colonne droite : Panneau Escape Game & Clavier numérique 4 chiffres -->
+        <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+          <div id="keypad-panel" class="bg-white border-4 border-black shadow-brutal p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-black">
+              <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <rect x="3" y="11" width="18" height="11" rx="1" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span id="keypad-room-tag">SAS SALLE 01 → 02</span>
+              </div>
+              <span class="px-2 py-0.5 font-mono text-[11px] font-bold uppercase bg-black text-stampAmber">
+                4 CHIFFRES
+              </span>
+            </div>
+
+            <h2 class="font-display text-lg sm:text-xl uppercase mb-2">
+              Énigme d'Extraction
+            </h2>
+            <p id="room-puzzle-prompt" class="text-xs sm:text-sm font-medium text-zinc-800 leading-relaxed mb-4"></p>
+
+            <!-- Écran d'affichage du code à 4 chiffres -->
+            <div class="bg-black text-stampAmber border-2 border-black p-3.5 mb-4 flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase text-zinc-400">CODE</span>
+              <span id="keypad-screen-value" class="font-mono text-2xl font-bold tracking-[0.35em]">
+                _ _ _ _
+              </span>
+            </div>
+
+            <!-- Pavé numérique tactile 'CLAVIER' -->
+            <div aria-label="Clavier numérique à 4 chiffres" class="mb-4">
+              <div class="font-mono text-[11px] font-bold uppercase tracking-wider mb-2 text-zinc-700">
+                CLAVIER MÉCANIQUE
+              </div>
+              <div id="mechanical-keypad-grid" class="grid grid-cols-3 gap-2">
+                <!-- Touches générées dynamiquement -->
+              </div>
+            </div>
+
+            <!-- Boutons Valider & Indice -->
+            <div class="space-y-2.5">
+              <button
+                id="btn-validate-room-code"
+                type="button"
+                onclick="AppController.validateRoomCode()"
+                class="w-full py-3 font-mono text-xs sm:text-sm font-bold uppercase bg-black text-white border-2 border-black shadow-brutalSm hover:bg-stampRed transition cursor-pointer"
+              >
+                Déverrouiller la salle suivante →
+              </button>
+
+              <button
+                type="button"
+                onclick="AppController.togglePuzzleHint()"
+                class="w-full py-2 font-mono text-xs font-bold uppercase bg-paper text-black border-2 border-black hover:bg-stampAmber transition cursor-pointer"
+              >
+                Afficher / Masquer l'indice
+              </button>
+            </div>
+
+            <div
+              id="puzzle-hint-box"
+              class="hidden mt-3 p-3 font-mono text-xs bg-stampAmber/30 border-2 border-dashed border-black text-black"
+            ></div>
+
+            <div
+              id="keypad-feedback"
+              role="status"
+              aria-live="polite"
+              class="hidden mt-3 p-3 font-mono text-xs font-bold border-2 border-black"
+            ></div>
+          </div>
+
+          <!-- Barre de progression globale -->
+          <div class="bg-paper border-2 border-black shadow-brutalSm p-4 font-mono text-xs space-y-2">
+            <div class="flex items-center justify-between font-bold uppercase">
+              <span>Progression Expédition</span>
+              <span id="expedition-percent-label">25%</span>
+            </div>
+            <div class="w-full h-3.5 bg-white border-2 border-black overflow-hidden">
+              <div id="expedition-progress-bar" class="h-full bg-stampGreen transition-all duration-300" style="width: 25%"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ----------------------------------------------------------------- -->
+      <!-- ÉCRAN FINAL : GRANDE ARCHIVE 2046 (QUAND LES 4 SALLES SONT OUVERTES) -->
+      <!-- ----------------------------------------------------------------- -->
+      <section id="grand-archive-2046" class="hidden bg-stampAmber border-4 border-black shadow-brutalLg p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <span class="inline-block px-3 py-1 font-mono text-xs font-bold uppercase bg-black text-stampAmber border-2 border-black">
+              GRANDE ARCHIVE 2046 • PARCOURS COMPLÉTÉ
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl uppercase leading-tight text-black">
+              Toutes les salles (2006–2046) sont déverrouillées !
+            </h2>
+            <p class="text-sm sm:text-base font-medium text-black">
+              Vous avez franchi le sas « To IA or not to BE » et résolu les quatre énigmes chronologiques du Musée des Réussites de l'Humanité.
+              Vous pouvez rejouer chaque salle ou réinitialiser l'expérience pour une nouvelle démonstration.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onclick="AppController.selectRoom(0)"
+              class="px-4 py-3 font-mono text-xs sm:text-sm font-bold uppercase bg-white text-black border-2 border-black shadow-brutalSm hover:bg-paperDark transition cursor-pointer"
+            >
+              Revoir Salle 01 (2006)
+            </button>
+            <button
+              type="button"
+              onclick="AppController.resetProgression()"
+              class="px-4 py-3 font-mono text-xs sm:text-sm font-bold uppercase bg-black text-white border-2 border-black shadow-brutalSm hover:bg-zinc-800 transition cursor-pointer"
+            >
+              Nouvelle session
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

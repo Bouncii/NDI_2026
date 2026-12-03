@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chrono-Musée 2046 — Diorama Isométrique 3D</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Polices futuristes & techniques -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="script.js"></script>
+  <style href="style.css"></style>
+</head>
+<body class="text-slate-100 font-sans antialiased select-none">
+
+  <!-- ===================================================================== -->
+  <!-- CANEVAS WEBGL THREE.JS PLEIN ÉCRAN (DIORAMA ISOMÉTRIQUE 4 ÉTAGES)     -->
+  <!-- ===================================================================== -->
+  <div id="three-canvas-container" aria-label="Maquette 3D isométrique du Chrono-Musée 2046"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. EN-TÊTE HUD MINIMALISTE SUPERPOSÉ                                  -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-30 pointer-events-none p-3 sm:p-5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Titre & statut -->
+      <div class="hud-glass pointer-events-auto rounded-2xl px-4 py-2.5 flex items-center gap-3">
+        <div class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#38bdf8]"></div>
+        <div>
+          <h1 class="font-display text-sm sm:text-lg font-bold tracking-wider uppercase text-white">
+            CHRONO-MUSÉE <span class="text-cyan-400">2046</span>
+          </h1>
+          <p class="font-mono text-[10px] sm:text-xs text-slate-400">
+            DIORAMA EN COUPE • GLISSEZ POUR ORBITER • CLIQUEZ SUR UN ÉTAGE
+          </p>
+        </div>
+      </div>
+
+      <!-- Sélecteur rapide des 4 étages + Reset -->
+      <div class="hud-glass pointer-events-auto rounded-2xl p-1.5 flex flex-wrap items-center gap-1.5">
+        <nav id="floor-nav-pills" class="flex items-center gap-1" aria-label="Sélecteur rapide d'étage">
+          <!-- Généré dynamiquement -->
+        </nav>
+
+        <button
+          type="button"
+          onclick="DioramaApp.resetCameraView()"
+          title="Recentrer la vue isométrique"
+          class="px-2.5 py-1.5 rounded-xl font-mono text-xs text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer"
+        >
+          Vue 3D
+        </button>
+
+        <button
+          type="button"
+          onclick="DioramaApp.resetExperience()"
+          class="px-3 py-1.5 rounded-xl font-mono text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30 hover:bg-rose-500/30 transition cursor-pointer"
+        >
+          Réinitialiser
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ===================================================================== -->
+  <!-- 2. MODALE SAS D'ENTRÉE "TO IA OR NOT TO BE" (GLASSMORPHISM)            -->
+  <!-- ===================================================================== -->
+  <div
+    id="sas-modal-overlay"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-void/75 backdrop-blur-md transition-opacity duration-300"
+  >
+    <div id="sas-modal-card" class="hud-glass w-full max-w-xl rounded-3xl p-6 sm:p-8 border border-cyan-400/40">
+      <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-white/10">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-cyan-400">
+          SAS DE SÉCURITÉ • 2046
+        </span>
+        <span class="px-2.5 py-0.5 rounded-full font-mono text-[11px] bg-amber-400/20 text-amber-300 border border-amber-400/30">
+          TO IA OR NOT TO BE
+        </span>
+      </div>
+
+      <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white mb-2">
+        Vérification Cognitive IA
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+        L'accès au bâtiment isométrique du Chrono-Musée est filtré par une sentinelle algorithmique.
+        Résolvez cette micro-épreuve logique pour prouver votre nature synthétique.
+      </p>
+
+      <!-- Énigme inversée -->
+      <div class="rounded-2xl bg-slate-950/70 border border-white/10 p-4 sm:p-5 mb-5">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="font-mono text-[11px] uppercase text-cyan-300">TEST LOGIQUE INVERSÉ</span>
+          <button
+            type="button"
+            onclick="DioramaApp.cycleSasChallenge()"
+            class="font-mono text-[11px] text-slate-400 hover:text-cyan-300 underline cursor-pointer"
+          >
+            Autre test ↻
+          </button>
+        </div>
+
+        <p id="sas-prompt-text" class="font-mono text-xs sm:text-sm font-bold text-white mb-4"></p>
+
+        <div id="sas-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+        <div id="sas-feedback-msg" class="hidden mt-3 p-2.5 rounded-xl font-mono text-xs font-bold"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="DioramaApp.bypassSasDemo()"
+          class="px-3.5 py-2 rounded-xl font-mono text-xs text-slate-300 bg-white/5 hover:bg-white/10 border border-white/10 transition cursor-pointer"
+        >
+          Validation rapide (Démo Jury)
+        </button>
+
+        <button
+          type="button"
+          onclick="DioramaApp.submitSasVerification()"
+          class="px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold uppercase tracking-wider bg-cyan-400 text-slate-950 hover:bg-cyan-300 shadow-[0_0_20px_rgba(34,211,238,0.4)] transition cursor-pointer"
+        >
+          Entrer dans le Musée →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. PANNEAU LATÉRAL GAUCHE : FICHES DES RÉUSSITES DE L'ÉTAGE (2006-2046) -->
+  <!-- ===================================================================== -->
+  <aside
+    id="left-archive-drawer"
+    class="fixed top-20 sm:top-24 bottom-4 left-3 sm:left-5 z-20 w-[calc(100vw-1.5rem)] sm:w-96 pointer-events-none flex flex-col justify-between gap-3"
+  >
+    <div class="hud-glass pointer-events-auto rounded-3xl p-4 sm:p-5 flex flex-col max-h-[54vh] sm:max-h-[calc(100vh-7.5rem)] overflow-hidden">
+      <!-- En-tête de l'étage actif -->
+      <div class="pb-3 mb-3 border-b border-white/10 shrink-0">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span id="drawer-floor-badge" class="font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40">
+            ÉTAGE 01 • 2006–2016
+          </span>
+          <button
+            id="btn-toggle-clues"
+            type="button"
+            onclick="DioramaApp.toggleClues()"
+            class="font-mono text-[11px] px-2.5 py-0.5 rounded-lg bg-white/10 hover:bg-cyan-400/20 text-cyan-300 border border-cyan-400/30 transition cursor-pointer"
+          >
+            Indices : OFF
+          </button>
+        </div>
+        <h2 id="drawer-floor-title" class="font-display text-base sm:text-lg font-bold text-white">
+          Étage 1 : L'Éveil Numérique &amp; Génétique
+        </h2>
+        <p id="drawer-floor-subtitle" class="text-xs text-slate-300 mt-1"></p>
+      </div>
+
+      <!-- Liste des fiches d'inventions -->
+      <div id="drawer-inventions-list" class="space-y-3 overflow-y-auto custom-scroll pr-1">
+        <!-- Rempli dynamiquement -->
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- 4. WIDGET EN BAS À DROITE : "CODE SALLE" À 4 CHIFFRES                 -->
+  <!-- ===================================================================== -->
+  <aside
+    id="right-keypad-widget"
+    class="fixed bottom-3 sm:bottom-5 right-3 sm:right-5 z-20 w-[calc(100vw-1.5rem)] sm:w-80 pointer-events-none"
+  >
+    <div id="keypad-card" class="hud-glass pointer-events-auto rounded-3xl p-4 sm:p-5">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="font-display text-xs sm:text-sm font-bold tracking-wider uppercase text-white">
+          CODE SALLE
+        </span>
+        <span id="keypad-target-badge" class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-cyan-400/20 text-cyan-300 border border-cyan-400/30">
+          ÉTAGE 01 → 02
+        </span>
+      </div>
+
+      <p id="keypad-riddle-hint" class="text-[11px] sm:text-xs text-slate-300 leading-relaxed mb-3"></p>
+
+      <!-- 4 cases digitales du code -->
+      <div id="code-slots-row" class="grid grid-cols-4 gap-2 mb-3">
+        <div class="code-slot h-11 rounded-xl bg-slate-950/90 border border-cyan-400/40 flex items-center justify-center font-mono text-xl font-bold text-cyan-300">_</div>
+        <div class="code-slot h-11 rounded-xl bg-slate-950/90 border border-cyan-400/40 flex items-center justify-center font-mono text-xl font-bold text-cyan-300">_</div>
+        <div class="code-slot h-11 rounded-xl bg-slate-950/90 border border-cyan-400/40 flex items-center justify-center font-mono text-xl font-bold text-cyan-300">_</div>
+        <div class="code-slot h-11 rounded-xl bg-slate-950/90 border border-cyan-400/40 flex items-center justify-center font-mono text-xl font-bold text-cyan-300">_</div>
+      </div>
+
+      <!-- Pavé tactile 0-9 + Effacer + Valider -->
+      <div id="touch-keypad-grid" class="grid grid-cols-3 gap-1.5 mb-2.5">
+        <!-- Généré en JS -->
+      </div>
+
+      <button
+        id="btn-unlock-floor"
+        type="button"
+        onclick="DioramaApp.submitRoomCode()"
+        class="w-full py-2.5 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 hover:opacity-95 shadow-[0_0_16px_rgba(56,189,248,0.35)] transition cursor-pointer"
+      >
+        Déverrouiller l'étage →
+      </button>
+
+      <div id="keypad-status-msg" class="hidden mt-2.5 p-2 rounded-xl font-mono text-[11px] font-bold text-center"></div>
+    </div>
+  </aside>
+  <script src="main.js"></script>
+  </body>
+  </html>

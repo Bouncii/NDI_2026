@@ -144,11 +144,14 @@
 
 /* Accessibilité : réduction des animations */
 @media (prefers-reduced-motion: reduce) {
-  .litha-machine .voyant,
-  .litha-machine .filet-jet,
-  .litha-machine .filet-reflet,
-  .litha-machine .vapeur-brin,
-  .litha-machine .grain {
+  .litha-machine,
+  .litha-machine * {
     animation: none !important;
+    transition: none !important;
+  }
+
+  .litha-machine .filet-jet,
+  .litha-machine .filet-reflet {
+    stroke-dasharray: none;
   }
 }

@@ -1,0 +1,35 @@
+/* Trame de feuille d'archive en pur CSS */
+.archive-grid-bg {
+  background-color: #F4F1EA;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Vibration mécanique en cas de mauvais code */
+@keyframes mechanicalShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes slideUpSharp {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.shake-error {
+  animation: mechanicalShake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.anim-sharp {
+  animation: slideUpSharp 0.22s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shake-error,
+  .anim-sharp { animation: none; }
+}

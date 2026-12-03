@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salle | Musée des Réussites 2046</title>
+  <link rel="icon" href="data:,">
+
+  <!-- Même pile que les maquettes : Tailwind par CDN et polices d'exposition -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen archive-grid-bg text-black font-sans antialiased selection:bg-stampAmber selection:text-black">
+
+  <!-- En-tête du musée -->
+  <header class="md:sticky md:top-0 z-40 bg-paper border-b-4 border-black">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a href="index.html" class="px-3 py-1.5 font-mono text-xs font-bold uppercase bg-white border-2 border-black shadow-brutalSm hover:bg-stampAmber transition">← Accueil</a>
+        <span class="px-2.5 py-1 bg-black text-stampAmber font-mono font-bold text-xs border-2 border-black">ARCH. 2006–2046</span>
+        <span class="font-display text-lg sm:text-2xl uppercase tracking-tight">Musée des Réussites 2046</span>
+      </div>
+      <nav id="nav-salles" aria-label="Les 5 salles" class="grid grid-cols-5 gap-1.5 font-mono text-[11px] font-bold uppercase text-center"></nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-6 anim-sharp">
+
+    <!-- En-tête de salle -->
+    <div class="bg-white border-4 border-black shadow-brutal p-5 sm:p-7">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 mb-5 border-b-2 border-black">
+        <div>
+          <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase px-2.5 py-0.5 bg-stampAmber border-2 border-black mb-2">
+            <span id="room-era-badge"></span>
+            <span>•</span>
+            <span id="room-status-label"></span>
+          </div>
+          <h1 id="room-main-title" class="font-display text-2xl sm:text-4xl lg:text-5xl uppercase tracking-tight leading-none"></h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btn-toggle-clues" aria-pressed="false"></button>
+          <span id="room-progress-counter" class="px-3 py-2 font-mono text-xs font-bold uppercase bg-black text-white border-2 border-black"></span>
+          <span class="px-3 py-2 font-mono text-xs font-bold uppercase bg-white border-2 border-black">Chrono <span id="chrono"></span></span>
+        </div>
+      </div>
+      <p id="room-curatorial-note" class="text-sm sm:text-base font-medium text-zinc-800 max-w-4xl"></p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Fiches -->
+      <div class="lg:col-span-8 space-y-4">
+        <div class="flex items-center justify-between bg-paperDark border-2 border-black px-4 py-2.5">
+          <span id="room-archive-title" class="font-mono text-xs font-bold uppercase tracking-wider"></span>
+          <span id="room-archive-count" class="font-mono text-xs font-bold uppercase"></span>
+        </div>
+        <div id="inventions-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+      </div>
+
+      <!-- Digicode -->
+      <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+        <div id="keypad-panel" class="bg-white border-4 border-black shadow-brutal p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-black">
+            <span id="keypad-room-tag" class="font-mono text-xs font-bold uppercase"></span>
+            <span class="px-2 py-0.5 font-mono text-[11px] font-bold uppercase bg-black text-stampAmber">4 chiffres</span>
+          </div>
+
+          <h2 class="font-display text-lg sm:text-xl uppercase mb-2">Énigme d'Extraction</h2>
+          <p id="room-puzzle-prompt" class="text-xs sm:text-sm font-medium text-zinc-800 leading-relaxed mb-4"></p>
+
+          <div class="bg-black text-stampAmber border-2 border-black p-3.5 mb-4 flex items-center justify-between">
+            <span class="font-mono text-[11px] uppercase text-zinc-400">Code</span>
+            <span id="keypad-screen-value" class="font-mono text-2xl font-bold tracking-[0.35em]" aria-live="polite"></span>
+          </div>
+
+          <div class="mb-4">
+            <div class="font-mono text-[11px] font-bold uppercase tracking-wider mb-2 text-zinc-700">Clavier mécanique</div>
+            <div id="mechanical-keypad-grid" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <div class="space-y-2.5">
+            <button type="button" id="btn-validate" class="w-full py-3 font-mono text-xs sm:text-sm font-bold uppercase bg-black text-white border-2 border-black shadow-brutalSm hover:bg-stampRed transition cursor-pointer disabled:cursor-default disabled:hover:bg-black"></button>
+            <button type="button" id="btn-hint" class="w-full py-2 font-mono text-xs font-bold uppercase bg-paper border-2 border-black hover:bg-stampAmber transition cursor-pointer">Afficher / Masquer l'indice</button>
+          </div>
+
+          <div id="puzzle-hint-box" class="hidden mt-3 p-3 font-mono text-xs bg-stampAmber/30 border-2 border-dashed border-black"></div>
+          <div id="keypad-feedback" role="status" aria-live="polite" class="hidden"></div>
+        </div>
+
+        <div class="bg-paper border-2 border-black shadow-brutalSm p-4 font-mono text-xs space-y-2">
+          <div class="flex items-center justify-between font-bold uppercase">
+            <span>Progression Expédition</span>
+            <span id="expedition-percent-label"></span>
+          </div>
+          <div class="w-full h-3.5 bg-white border-2 border-black overflow-hidden">
+            <div id="expedition-progress-bar" class="h-full bg-stampGreen transition-all duration-300"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Salle résolue : retour à l'accueil -->
+    <section id="salle-resolue" class="hidden bg-stampAmber border-4 border-black shadow-brutalLg p-6 sm:p-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-3xl">
+          <span id="resolue-badge" class="inline-block px-3 py-1 font-mono text-xs font-bold uppercase bg-black text-stampAmber border-2 border-black"></span>
+          <h2 id="resolue-titre" class="font-display text-2xl sm:text-4xl uppercase leading-tight"></h2>
+          <p id="resolue-texte" class="text-sm sm:text-base font-medium"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a href="index.html" class="px-5 py-3 font-mono text-xs sm:text-sm font-bold uppercase bg-black text-white border-2 border-black shadow-brutalSm hover:bg-zinc-800 transition">Retour à l'accueil →</a>
+          <button type="button" id="btn-replay" class="px-4 py-3 font-mono text-xs sm:text-sm font-bold uppercase bg-white border-2 border-black shadow-brutalSm hover:bg-paperDark transition cursor-pointer">Rejouer cette salle</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/salles.js"></script>
+  <script src="js/progression.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

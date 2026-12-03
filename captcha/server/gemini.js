@@ -6,9 +6,13 @@ const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 const TIMEOUT_MS = 20_000;
 const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 
-/** Réflexion minimale pour réduire la latence. Gemini 2.x : thinkingBudget ; Gemini 3+ : thinkingLevel. */
-function thinkingConfigFor(model) {
-  return /^gemini-2\./.test(model) ? { thinkingBudget: 0 } : { thinkingLevel: 'minimal' };
+/**
+ * Niveau de réflexion : 'minimal' pour les questions (latence), 'low' pour le verdict (jugement).
+ * Gemini 2.x : thinkingBudget ; Gemini 3+ : thinkingLevel.
+ */
+const BUDGETS = { minimal: 0, low: 1024 };
+function thinkingConfigFor(model, level) {
+  return /^gemini-2\./.test(model) ? { thinkingBudget: BUDGETS[level] ?? 0 } : { thinkingLevel: level };
 }
 
 /**
@@ -17,11 +21,12 @@ function thinkingConfigFor(model) {
  * @param {Array}  opts.contents      contents Gemini (rôles user/model)
  * @param {object} opts.schema        responseSchema (format OpenAPI Gemini)
  * @param {number} [opts.temperature]
+ * @param {'minimal'|'low'} [opts.thinking]  niveau de réflexion du modèle
  * @param {string} opts.mockKind      réponse factice à utiliser si GEMINI_MOCK=1
  * @param {object} [opts.mockCtx]
  * @returns {Promise<object>} objet JSON parsé
  */
-export async function callGemini({ system, contents, schema, temperature = 0.9, mockKind, mockCtx = {} }) {
+export async function callGemini({ system, contents, schema, temperature = 0.9, thinking = 'minimal', mockKind, mockCtx = {} }) {
   if (process.env.GEMINI_MOCK === '1') {
     await new Promise((r) => setTimeout(r, 600)); // latence simulée
     return mockResponse(mockKind, mockCtx);
@@ -38,12 +43,14 @@ export async function callGemini({ system, contents, schema, temperature = 0.9, 
       temperature,
       responseMimeType: 'application/json',
       responseSchema: schema,
-      thinkingConfig: thinkingConfigFor(model),
+      thinkingConfig: thinkingConfigFor(model, thinking),
     },
   };
 
+  // Jusqu'à 3 tentatives, avec une petite attente croissante (Gemini renvoie parfois 503 en cas de surcharge).
   let lastError;
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, 600 * attempt));
     try {
       return await requestOnce(`${BASE}/${model}:generateContent`, key, body);
     } catch (err) {

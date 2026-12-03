@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { parseInterrogate } from '../validate.js';
 import { countSuspectTurns, verdictPhase, labelFor, MOODS, MAX_TURNS } from '../rules.js';
 import { telemetryBrief } from '../telemetry.js';
+import { stylometryBrief } from '../stylometry.js';
 import { toGeminiContents } from '../conversation.js';
 import { callGemini } from '../gemini.js';
 import { buildInspectorSystem, QUESTION_SCHEMA, MIXED_SCHEMA, VERDICT_SCHEMA } from '../prompts/inspector.js';
@@ -22,6 +23,7 @@ interrogateRouter.post('/interrogate', async (req, res) => {
     turn,
     phase,
     telemetryText,
+    styleText: stylometryBrief(input.history),
     forceVerdict: input.forceVerdict,
   });
   const contents = toGeminiContents(input.history, {
@@ -29,8 +31,8 @@ interrogateRouter.post('/interrogate', async (req, res) => {
     opening: OPENING,
     closing: input.forceVerdict ? FORCE_NOTE : null,
   });
-  const ask = (schema, mockKind) =>
-    callGemini({ system, contents, schema, mockKind, mockCtx: { turn } });
+  const ask = (schema, mockKind, thinking = 'minimal') =>
+    callGemini({ system, contents, schema, thinking, mockKind, mockCtx: { turn } });
 
   if (phase === 'forbidden') {
     return res.json(toQuestion(await ask(QUESTION_SCHEMA, 'question'), turn));
@@ -39,11 +41,10 @@ interrogateRouter.post('/interrogate', async (req, res) => {
   if (phase === 'allowed') {
     const out = await ask(MIXED_SCHEMA, 'mixed');
     if (out.type !== 'verdict') return res.json(toQuestion(out, turn));
-    if (isCompleteVerdict(out)) return res.json(toVerdict(out));
-    // Verdict incomplet : on redemande avec le schéma strict.
+    // L'inspecteur veut conclure : le verdict est rédigé par un appel dédié, plus réfléchi.
   }
 
-  res.json(toVerdict(await ask(VERDICT_SCHEMA, 'verdict')));
+  res.json(toVerdict(await ask(VERDICT_SCHEMA, 'verdict', 'low')));
 });
 
 function toQuestion(out, turn) {
@@ -54,10 +55,6 @@ function toQuestion(out, turn) {
     turn,
     maxTurns: MAX_TURNS,
   };
-}
-
-function isCompleteVerdict(out) {
-  return Number.isFinite(Number(out.humanity)) && out.headline && out.reasoning && Array.isArray(out.evidence);
 }
 
 function toVerdict(out) {

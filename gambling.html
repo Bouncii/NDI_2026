@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INVENTAIRE // SALLE DES TIRAGES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="gambling.css" />
+  <script src="gambling.js" defer></script>
+</head>
+<body>
+  <div class="cadre-general">
+    <header class="bandeau-titre">
+      <div class="col-cote">
+        <span>NDI // ARCHIVE 09</span>
+        <span>SOLDE PLANCHER : 0</span>
+      </div>
+      <h1>TIRAGES<br><em>DU MUSÉE</em></h1>
+      <div class="compteur-brut">
+        <span class="etiquette">BON(S) EN CAISSE</span>
+        <span class="chiffre" id="solde">50</span>
+        <button type="button" class="btn-secours" id="btn-secours">+50 BONS D'ARCHIVE</button>
+      </div>
+    </header>
+
+    <main class="grille-double">
+      <!-- POSTE 01 : MACHINE À SYMBOLES GRAVÉS -->
+      <section class="poste">
+        <div>
+          <div class="poste-entete">
+            <span class="num">N° 01</span>
+            <h2>PRESSE À RELIQUES</h2>
+          </div>
+
+          <p class="mention-regles">
+            MISE : <b>10</b> — TRIPLÉ : <b>+90 À +250</b> SELON LA RELIQUE / PAIRE : <b>+25 À +60</b>
+          </p>
+
+          <div class="rouleaux" aria-live="polite">
+            <div class="rouleau" id="r0">
+              <div class="sym-art"></div>
+              <span class="sym-nom">ARCHIVE</span>
+            </div>
+            <div class="rouleau" id="r1">
+              <div class="sym-art"></div>
+              <span class="sym-nom">PRISME</span>
+            </div>
+            <div class="rouleau" id="r2">
+              <div class="sym-art"></div>
+              <span class="sym-nom">SCEAU</span>
+            </div>
+          </div>
+
+          <div class="legende-symboles" id="legende-symboles"></div>
+        </div>
+
+        <div>
+          <div class="resultat-poste" id="presse-statut">PRESSE PRÊTE — MISE 10 BONS</div>
+          <button type="button" class="btn-action btn-presse" id="btn-slot">ACTIONNER LA PRESSE (-10)</button>
+        </div>
+      </section>
+
+      <!-- POSTE 02 : ROUE DE LA FORTUNE -->
+      <section class="poste">
+        <div>
+          <div class="poste-entete">
+            <span class="num">N° 02</span>
+            <h2>DISQUE DES LOTS</h2>
+          </div>
+
+          <p class="mention-regles">
+            MISE DE DÉPART : <b>50 BONS</b> — 1 SEUL SECTEUR <b>+150</b> CONTRE 3 SECTEURS <b>-100</b>.
+          </p>
+
+          <div class="roue-zone">
+            <div class="roue-wrapper">
+              <div class="roue-pointeur" title="Index de lecture">▼</div>
+              <canvas id="wheel-canvas" width="340" height="340"></canvas>
+            </div>
+            <div class="resultat-poste" id="roue-statut">DISQUE AU REPOS — MISE 50 BONS</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-action btn-disque" id="btn-wheel">MISER 50 & TOURNER</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

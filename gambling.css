@@ -1,0 +1,357 @@
+:root {
+  --papier: #e8e2d5;
+  --papier-fonce: #dcd4c3;
+  --encre: #111111;
+  --encre-douce: #46433c;
+  --vermillon: #d92b1e;
+  --ocre: #e3b23c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1.75rem 1rem 3rem;
+  background-color: var(--papier);
+  background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1px, transparent 0);
+  background-size: 16px 16px;
+  color: var(--encre);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+
+.cadre-general {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* --- Bandeau supérieur --- */
+.bandeau-titre {
+  display: grid;
+  grid-template-columns: 165px 1fr 235px;
+  border: 2px solid var(--encre);
+  background: var(--papier);
+  box-shadow: 7px 7px 0 var(--encre);
+  margin-bottom: 2rem;
+}
+
+.col-cote {
+  border-right: 2px solid var(--encre);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.bandeau-titre h1 {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5.5vw, 4.1rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.bandeau-titre h1 em {
+  font-style: italic;
+  color: var(--vermillon);
+}
+
+.compteur-brut {
+  border-left: 2px solid var(--encre);
+  background: var(--encre);
+  color: var(--papier);
+  padding: 0.9rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.compteur-brut .etiquette {
+  font-family: "Space Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--ocre);
+}
+
+.compteur-brut .chiffre {
+  font-family: "Space Mono", monospace;
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: right;
+}
+
+.btn-secours {
+  border: 1px solid var(--ocre);
+  background: transparent;
+  color: var(--ocre);
+  font-family: "Space Mono", monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.32rem 0.5rem;
+  cursor: pointer;
+}
+
+.btn-secours:hover {
+  background: var(--ocre);
+  color: var(--encre);
+}
+
+/* --- Deux postes bien séparés --- */
+.grille-double {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 2.25rem;
+  align-items: stretch;
+}
+
+.poste {
+  border: 2px solid var(--encre);
+  background: var(--papier);
+  box-shadow: 7px 7px 0 var(--encre);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.poste-entete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--encre);
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.poste-entete .num {
+  font-family: "Space Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--vermillon);
+  color: #fff8f5;
+  padding: 0.2rem 0.5rem;
+}
+
+.poste-entete h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.mention-regles {
+  margin: 0 0 1.25rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--encre-douce);
+}
+
+.mention-regles b {
+  color: var(--encre);
+}
+
+/* --- Rouleaux & Gravures SVG --- */
+.rouleaux {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+  margin-bottom: 1.1rem;
+}
+
+.rouleau {
+  background: #f4efe4;
+  border: 2px solid var(--encre);
+  height: 124px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  transition: transform 0.12s steps(2), background-color 0.15s ease;
+}
+
+.rouleau .sym-art {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rouleau .sym-art svg {
+  width: 44px;
+  height: 44px;
+}
+
+.rouleau .sym-nom {
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  letter-spacing: 0.06em;
+}
+
+.rouleau.win {
+  background: var(--ocre);
+  transform: translate(-3px, -3px);
+  box-shadow: 3px 3px 0 var(--encre);
+}
+
+.legende-symboles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem;
+  margin-bottom: 1.15rem;
+}
+
+.badge-sym {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.66rem;
+  padding: 0.32rem 0.5rem;
+  border: 1px solid rgba(17, 17, 17, 0.35);
+  background: var(--papier-fonce);
+}
+
+.badge-sym-gauche {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+.badge-sym-gauche svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.badge-sym-cote {
+  color: var(--vermillon);
+  font-weight: 700;
+}
+
+/* --- Disque --- */
+.roue-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.15rem;
+}
+
+.roue-wrapper {
+  position: relative;
+  width: 276px;
+  height: 276px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roue-pointeur {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--vermillon);
+  text-shadow: 0 2px 0 var(--encre);
+}
+
+#wheel-canvas {
+  width: 276px;
+  height: 276px;
+  border-radius: 50%;
+  border: 3px solid var(--encre);
+  transition: transform 2.4s cubic-bezier(0.14, 0.88, 0.22, 1);
+}
+
+.resultat-poste {
+  margin-top: 0.85rem;
+  margin-bottom: 0.85rem;
+  width: 100%;
+  font-family: "Space Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--encre);
+  background: #f4efe4;
+  padding: 0.45rem 0.75rem;
+  min-height: 2.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* --- Boutons --- */
+.btn-action {
+  width: 100%;
+  border: 2px solid var(--encre);
+  padding: 0.9rem 1rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--encre);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn-action:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--encre);
+}
+
+.btn-action:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--encre);
+}
+
+.btn-presse {
+  background: var(--vermillon);
+  color: #fff8f5;
+}
+
+.btn-disque {
+  background: var(--ocre);
+  color: var(--encre);
+}
+
+.btn-action:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+@media (max-width: 760px) {
+  .bandeau-titre {
+    grid-template-columns: 1fr;
+  }
+  .col-cote,
+  .compteur-brut {
+    border: none;
+    border-top: 2px solid var(--encre);
+  }
+  .col-cote {
+    border-top: none;
+    border-bottom: 2px solid var(--encre);
+    flex-direction: row;
+  }
+}

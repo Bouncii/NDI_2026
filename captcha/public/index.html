@@ -34,10 +34,6 @@
         </div>
       </div>
 
-      <div class="top-bar-center">
-        <span class="brand-title">INSPECTEUR TURING</span>
-      </div>
-
       <div class="top-bar-right">
         <button
           type="button"
@@ -59,7 +55,7 @@
       </div>
     </header>
 
-    <!-- Scène principale : salle d'interrogatoire -->
+    <!-- Scène principale : salle d'interrogatoire plein écran -->
     <main class="stage-wrapper" id="main-stage">
       <section
         class="room-stage"
@@ -67,38 +63,47 @@
         data-mood="neutral"
         aria-label="Salle d'interrogatoire"
       >
-        <!-- Fond illustré (avec repli film noir CSS si absent) -->
-        <div class="room-fallback" aria-hidden="true">
-          <div class="fallback-wall"></div>
-          <div class="fallback-lamp-cord"></div>
-          <div class="fallback-lamp-shade"></div>
-          <div class="fallback-silhouette"></div>
-          <div class="fallback-table"></div>
-          <div class="fallback-recorder">
-            <span class="reel reel-left"></span>
-            <span class="reel reel-right"></span>
+        <!-- Scène parallaxe (fond, inspecteur, bureau) + lampe/lumière qui vacillent -->
+        <div class="parallax-scene" id="parallax-scene" aria-hidden="true">
+          <img
+            class="parallax-layer layer-bg"
+            data-depth="0.25"
+            src="assets/background.png"
+            alt=""
+            draggable="false"
+          />
+          <img
+            class="parallax-layer layer-inspector"
+            data-depth="0.6"
+            src="assets/inspecteur.png"
+            alt=""
+            draggable="false"
+          />
+          <img
+            class="parallax-layer layer-desk"
+            data-depth="1.0"
+            src="assets/bureau.png"
+            alt=""
+            draggable="false"
+          />
+          <div class="lamp-rig">
+            <img
+              class="lamp-piece layer-light"
+              src="assets/lumiere.png"
+              alt=""
+              draggable="false"
+            />
+            <img
+              class="lamp-piece layer-lamp"
+              src="assets/lampe.png"
+              alt=""
+              draggable="false"
+            />
           </div>
         </div>
-        <img
-          id="room-bg-img"
-          class="room-bg"
-          src="assets/room.webp"
-          alt=""
-          aria-hidden="true"
-        />
 
         <!-- Grain & vignette film noir -->
         <div class="room-vignette" aria-hidden="true"></div>
-
-        <!-- Overlay 1 : Halo de lampe au plafond -->
-        <div class="lamp-halo" aria-hidden="true"></div>
-        <div class="lamp-cone" aria-hidden="true"></div>
-
-        <!-- Overlay 2 : Voyant REC clignotant sur le magnétophone à droite -->
-        <div class="rec-indicator" aria-label="Enregistrement en cours">
-          <span class="rec-dot" aria-hidden="true"></span>
-          <span class="rec-label">REC</span>
-        </div>
 
         <!-- Bandeau MODE SPECTATEUR (mode Avocat IA vs IA) -->
         <div
@@ -109,7 +114,8 @@
           hidden
         >
           <span class="spectator-dot" aria-hidden="true"></span>
-          <span class="spectator-text">MODE SPECTATEUR — VOTRE AVOCAT IA PLAIDE POUR VOUS</span>
+          <span class="spectator-text">MODE SPECTATEUR</span>
+          <span class="spectator-sub">Votre avocat IA plaide votre humanité.</span>
           <span class="spectator-sub" id="spectator-status">En attente…</span>
         </div>
 
@@ -171,8 +177,8 @@
         </div>
       </section>
 
-      <!-- Zone de saisie & contrôles toujours accessibles -->
-      <section class="controls-dock" aria-label="Réponse et actions">
+      <!-- Zone de saisie en bas -->
+      <section class="controls-dock" aria-label="Votre réponse">
         <form id="answer-form" class="answer-form" novalidate>
           <div class="input-row">
             <label for="suspect-input" class="sr-only">Votre réponse à l'inspecteur</label>
@@ -181,7 +187,7 @@
               class="suspect-input"
               rows="2"
               maxlength="500"
-              placeholder="Répondez à l'inspecteur… (Entrée pour envoyer, Maj+Entrée pour une ligne)"
+              placeholder="Répondez à l'inspecteur..."
               autocomplete="off"
               spellcheck="true"
             ></textarea>
@@ -196,7 +202,10 @@
             <span id="char-counter" class="char-counter">0 / 500</span>
           </div>
         </form>
+      </section>
 
+      <!-- Actions & transcription à droite -->
+      <aside class="side-actions" aria-label="Actions de l'interrogatoire">
         <div class="action-bar">
           <button
             type="button"
@@ -204,7 +213,7 @@
             class="btn btn-secondary"
             title="Laisser une IA avocat répondre à votre place"
           >
-            ⚖️ Faire appel à mon avocat
+            Faire appel à mon avocat (IA)
           </button>
 
           <button
@@ -213,7 +222,7 @@
             class="btn btn-danger"
             title="Exiger le verdict immédiatement"
           >
-            ⚖ Passer au verdict
+            Passer au verdict
           </button>
 
           <button
@@ -223,23 +232,23 @@
             aria-expanded="false"
             aria-controls="transcript-drawer"
           >
-            📼 Transcription (<span id="transcript-count">0</span>)
+            Transcription (<span id="transcript-count">0</span>)
           </button>
         </div>
 
         <!-- Tiroir de transcription repliable -->
-        <aside id="transcript-drawer" class="transcript-drawer" hidden>
+        <div id="transcript-drawer" class="transcript-drawer" hidden>
           <div class="transcript-header">
-            <span>Bande magnétique — Historique de l'interrogatoire</span>
+            <span>Bande magnétique</span>
             <button type="button" id="btn-close-transcript" class="btn btn-ghost btn-sm">Fermer</button>
           </div>
           <ol id="transcript-list" class="transcript-list"></ol>
-        </aside>
-      </section>
+        </div>
+      </aside>
     </main>
   </div>
 
-  <!-- MODALE TUTORIEL (slides au 1er lancement + bouton ?) -->
+  <!-- MODALE TUTORIEL (feuilles de dossier / post-it au 1er lancement + bouton ?) -->
   <div
     id="modal-tutorial"
     class="modal-backdrop"
@@ -248,11 +257,14 @@
     aria-labelledby="tutorial-title"
     hidden
   >
-    <div class="modal-card modal-tutorial">
-      <div class="modal-tape" aria-hidden="true">DOSSIER N° 42-T — BRIEFING</div>
+    <div class="modal-card modal-tutorial paper-stack">
+      <div class="paper-sheet-back sheet-back-1" aria-hidden="true"></div>
+      <div class="paper-sheet-back sheet-back-2" aria-hidden="true"></div>
+      <div class="paper-pin" aria-hidden="true"></div>
+      <div class="modal-tape" aria-hidden="true">NOTE DE SERVICE — DOSSIER 42-T</div>
       <div class="tutorial-slides" id="tutorial-slides">
         <article class="tutorial-slide is-active" data-slide="0">
-          <div class="slide-icon" aria-hidden="true">🕵️‍♂️</div>
+          <span class="postit-tag">NOTE 01 / 03</span>
           <h2 id="tutorial-title">Bienvenue en salle d'interrogatoire</h2>
           <p>
             Pour accéder au site, vous devez convaincre l'<strong>Inspecteur Turing</strong> que
@@ -263,8 +275,8 @@
           </p>
         </article>
 
-        <article class="tutorial-slide" data-slide="1">
-          <div class="slide-icon" aria-hidden="true">📡</div>
+        <article class="tutorial-slide" data-slide="1" hidden>
+          <span class="postit-tag">NOTE 02 / 03</span>
           <h2>Pas seulement vos mots…</h2>
           <p>
             Selon la difficulté, l'inspecteur observe aussi <strong>comment</strong> vous écrivez :
@@ -275,12 +287,12 @@
           </p>
         </article>
 
-        <article class="tutorial-slide" data-slide="2">
-          <div class="slide-icon" aria-hidden="true">⚖️</div>
+        <article class="tutorial-slide" data-slide="2" hidden>
+          <span class="postit-tag">NOTE 03 / 03</span>
           <h2>Pressé… ou joueur ?</h2>
           <p>
             Vous pouvez cliquer sur <strong>« Passer au verdict »</strong> dès le 1er tour, ou
-            <strong>« Faire appel à mon avocat »</strong> pour regarder une IA plaider votre humanité à votre place.
+            <strong>« Faire appel à mon avocat (IA) »</strong> pour regarder une IA plaider votre humanité à votre place.
           </p>
           <p class="slide-note">
             Vous pouvez aussi quitter la salle à tout moment via le bouton en haut à gauche.
@@ -289,14 +301,14 @@
       </div>
 
       <div class="tutorial-dots" id="tutorial-dots" role="tablist" aria-label="Étapes du tutoriel">
-        <button type="button" class="dot is-active" data-goto="0" aria-label="Slide 1"></button>
-        <button type="button" class="dot" data-goto="1" aria-label="Slide 2"></button>
-        <button type="button" class="dot" data-goto="2" aria-label="Slide 3"></button>
+        <button type="button" class="dot is-active" data-goto="0" aria-label="Note 1"></button>
+        <button type="button" class="dot" data-goto="1" aria-label="Note 2"></button>
+        <button type="button" class="dot" data-goto="2" aria-label="Note 3"></button>
       </div>
 
       <div class="modal-actions">
-        <button type="button" id="btn-tuto-prev" class="btn btn-ghost">Précédent</button>
-        <button type="button" id="btn-tuto-skip" class="btn btn-ghost">Passer</button>
+        <button type="button" id="btn-tuto-prev" class="btn btn-paper-ghost">Précédent</button>
+        <button type="button" id="btn-tuto-skip" class="btn btn-paper-ghost">Passer</button>
         <button type="button" id="btn-tuto-next" class="btn btn-primary">Suivant</button>
       </div>
     </div>
@@ -373,7 +385,7 @@
           class="btn-jury-link"
           title="Débloquer immédiatement le mode Difficile pour démonstration"
         >
-          🔓 Débloquer (Mode Jury)
+          Débloquer (Mode Jury)
         </button>
         <div class="modal-actions-right">
           <button type="button" id="btn-diff-cancel" class="btn btn-ghost" hidden>Annuler</button>

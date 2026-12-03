@@ -25,7 +25,7 @@ const prefersReducedMotion = () =>
 export function createRoomUI() {
   const els = {
     stage: document.getElementById('room-stage'),
-    roomBgImg: document.getElementById('room-bg-img'),
+    parallaxScene: document.getElementById('parallax-scene'),
     badgeDifficulty: document.getElementById('badge-difficulty'),
     turnCounter: document.getElementById('turn-counter'),
     bubble: document.getElementById('inspector-bubble'),
@@ -58,16 +58,64 @@ export function createRoomUI() {
   let typewriterTimer = null;
   let whisperTimer = null;
 
-  // Fallback propre si assets/room.webp n'est pas encore déposé
-  if (els.roomBgImg) {
-    els.roomBgImg.addEventListener('error', () => {
-      els.roomBgImg.hidden = true;
-      els.stage.classList.add('is-fallback-room');
+  // Parallaxe subtil à la souris (fond, inspecteur, bureau uniquement ; pas la lampe/lumière)
+  const parallaxLayers = els.parallaxScene
+    ? Array.from(els.parallaxScene.querySelectorAll('.parallax-layer[data-depth]'))
+    : [];
+
+  if (parallaxLayers.length > 0) {
+    const MAX_X = 32;
+    const MAX_Y = 16;
+    const LERP = 0.08;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let rafId = null;
+
+    const renderParallax = () => {
+      currentX += (targetX - currentX) * LERP;
+      currentY += (targetY - currentY) * LERP;
+
+      for (const layer of parallaxLayers) {
+        const depth = Number(layer.dataset.depth) || 0.5;
+        const dx = (-currentX * MAX_X * depth).toFixed(2);
+        const dy = (-currentY * MAX_Y * depth).toFixed(2);
+        layer.style.setProperty('--px', `${dx}px`);
+        layer.style.setProperty('--py', `${dy}px`);
+      }
+
+      if (Math.abs(targetX - currentX) > 0.002 || Math.abs(targetY - currentY) > 0.002) {
+        rafId = requestAnimationFrame(renderParallax);
+      } else {
+        rafId = null;
+      }
+    };
+
+    const scheduleParallax = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(renderParallax);
+      }
+    };
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType === 'touch') return;
+        const nx = (e.clientX / window.innerWidth) * 2 - 1;
+        const ny = (e.clientY / window.innerHeight) * 2 - 1;
+        targetX = Math.max(-1, Math.min(1, nx));
+        targetY = Math.max(-1, Math.min(1, ny));
+        scheduleParallax();
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('mouseleave', () => {
+      targetX = 0;
+      targetY = 0;
+      scheduleParallax();
     });
-    if (els.roomBgImg.complete && els.roomBgImg.naturalWidth === 0) {
-      els.roomBgImg.hidden = true;
-      els.stage.classList.add('is-fallback-room');
-    }
   }
 
   // Compteur de caractères
@@ -175,8 +223,8 @@ export function createRoomUI() {
     els.btnLawyer.disabled = !canLawyer;
     els.btnLawyer.classList.toggle('is-active', lawyerActive);
     els.btnLawyer.textContent = lawyerActive
-      ? '⚖️ Avocat en train de plaider…'
-      : '⚖️ Faire appel à mon avocat';
+      ? 'Avocat en train de plaider…'
+      : 'Faire appel à mon avocat (IA)';
     els.btnForceVerdict.disabled = !canForceVerdict;
   }
 

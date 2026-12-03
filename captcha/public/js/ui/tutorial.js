@@ -28,7 +28,7 @@ export function createTutorialModal({ onClose } = {}) {
     });
 
     btnPrev.disabled = index === 0;
-    btnNext.textContent = index === slides.length - 1 ? 'C’est compris' : 'Suivant';
+    btnNext.textContent = index === slides.length - 1 ? 'Commencer' : 'Suivant';
   }
 
   function open(customOnClose) {

@@ -199,21 +199,21 @@
 .meter-fill {
   height: 100%;
   width: 0%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #b45309 0%, #d97706 100%);
-  transition: background 250ms ease;
+  border-radius: 2px;
+  background: #9a5b13;
+  transition: background-color 250ms ease;
 }
 
 .meter-fill.is-high {
-  background: linear-gradient(90deg, #15803d 0%, #22c55e 100%);
+  background: #1c7c4a;
 }
 
 .meter-fill.is-low {
-  background: linear-gradient(90deg, #991b1b 0%, #ef4444 100%);
+  background: #a52424;
 }
 
 .meter-fill.is-mid {
-  background: linear-gradient(90deg, #9a5b13 0%, #eab308 100%);
+  background: #9a5b13;
 }
 
 .meter-threshold {

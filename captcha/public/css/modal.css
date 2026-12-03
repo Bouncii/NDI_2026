@@ -18,10 +18,9 @@
   position: relative;
   width: min(100%, 660px);
   padding: 2rem 1.75rem 1.5rem;
-  border-radius: var(--radius-md);
-  background: linear-gradient(180deg, #171a22 0%, #101217 100%);
-  border: 1px solid rgba(245, 196, 105, 0.36);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82);
+  border-radius: 3px;
+  background: #17181c;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
   animation: modal-enter 220ms ease-out;
 }
 
@@ -68,15 +67,89 @@
 }
 
 /* ============================================================================
- * TUTORIEL SLIDES
+ * TUTORIEL SLIDES — PILE DE POST-IT (MAT, RACCORD FILM NOIR)
  * ========================================================================== */
 
-.modal-tutorial {
-  max-width: 560px;
+.modal-tutorial.paper-stack {
+  max-width: 410px;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.25rem 1.75rem 1.35rem;
+  color: #1c1a16;
+  background: #e9deb2;
+  border: 0;
+  border-radius: 2px;
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.72);
+  transform: rotate(-1deg);
+  overflow: visible;
+}
+
+.modal-tutorial.paper-stack::after {
+  content: none;
+}
+
+.paper-sheet-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.sheet-back-1 {
+  background: #ded1a2;
+  transform: rotate(2.8deg) translate(7px, 5px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+.sheet-back-2 {
+  background: #cfc08e;
+  transform: rotate(-3deg) translate(-7px, 7px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.56);
+}
+
+/* Punaise matte en haut à droite */
+.paper-pin {
+  position: absolute;
+  top: -8px;
+  right: 1.4rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #8a2c2c;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.48);
+}
+
+/* Bande de ruban adhésif mat en haut au centre */
+.modal-tutorial.paper-stack .modal-tape {
+  background: #d9cca0;
+  border: 0;
+  color: #3d3524;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.modal-tutorial.paper-stack h2 {
+  color: #1c1a16;
+  font-size: 1.22rem;
+  margin: 0.3rem 0 0.6rem;
+}
+
+.postit-tag {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding: 0.12rem 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: #5c4b2c;
+  border-bottom: 1px dashed rgba(92, 75, 44, 0.45);
 }
 
 .tutorial-slides {
-  min-height: 220px;
+  flex: 1;
+  min-height: 205px;
   display: flex;
   align-items: center;
 }
@@ -84,33 +157,33 @@
 .tutorial-slide {
   width: 100%;
   text-align: center;
-  animation: slide-fade 220ms ease;
+  animation: paper-turn 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes slide-fade {
+@keyframes paper-turn {
   from {
     opacity: 0;
-    transform: translateX(8px);
+    transform: translateX(16px) rotate(1.6deg);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateX(0) rotate(0deg);
   }
 }
 
 .slide-icon {
-  font-size: 2.35rem;
-  margin-bottom: 0.45rem;
+  font-size: 2.25rem;
+  margin-bottom: 0.35rem;
 }
 
 .tutorial-slide p {
   margin: 0.45rem 0;
-  color: var(--ink-primary);
+  color: #231e15;
   font-size: 0.94rem;
 }
 
 .slide-note {
-  color: var(--ink-secondary) !important;
+  color: #544936 !important;
   font-size: 0.84rem !important;
   font-style: italic;
 }
@@ -119,7 +192,7 @@
   display: flex;
   justify-content: center;
   gap: 0.55rem;
-  margin: 1.1rem 0 1.25rem;
+  margin: 1rem 0 1.15rem;
 }
 
 .tutorial-dots .dot {
@@ -128,14 +201,38 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(242, 233, 216, 0.25);
+  background: rgba(33, 29, 21, 0.22);
   cursor: pointer;
   transition: transform var(--transition-fast), background-color var(--transition-fast);
 }
 
 .tutorial-dots .dot.is-active {
-  background: var(--lamp-warm);
+  background: #8a5210;
   transform: scale(1.25);
+}
+
+.modal-tutorial.paper-stack .modal-actions {
+  border-top: 1px dashed rgba(33, 29, 21, 0.28);
+}
+
+.btn-paper-ghost {
+  background: transparent;
+  border: 0;
+  color: #4a402e;
+}
+
+.btn-paper-ghost:hover:not(:disabled) {
+  background: rgba(28, 26, 22, 0.08);
+  color: #1c1a16;
+}
+
+.modal-tutorial.paper-stack .btn-primary {
+  background: #1c1a16;
+  color: #efe6d2;
+}
+
+.modal-tutorial.paper-stack .btn-primary:hover:not(:disabled) {
+  background: #2f2b24;
 }
 
 .modal-actions {
@@ -174,36 +271,29 @@
   gap: 0.4rem;
   padding: 1rem 0.95rem;
   text-align: left;
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1.5px solid rgba(242, 233, 216, 0.16);
+  border-radius: 2px;
+  background: #202227;
+  border: 0;
   color: var(--ink-primary);
   font-family: var(--font-mono);
   cursor: pointer;
-  transition:
-    border-color var(--transition-fast),
-    background-color var(--transition-fast),
-    transform var(--transition-fast),
-    box-shadow var(--transition-fast);
+  transition: background-color var(--transition-fast);
 }
 
 .difficulty-card:hover:not(.is-locked) {
-  border-color: rgba(245, 196, 105, 0.55);
-  background: rgba(245, 196, 105, 0.07);
-  transform: translateY(-2px);
+  background: #282b32;
 }
 
 .difficulty-card.is-selected {
-  border-color: var(--lamp-warm);
-  background: rgba(245, 196, 105, 0.13);
-  box-shadow: 0 0 0 2px rgba(245, 196, 105, 0.25);
+  background: #2c2922;
+  outline: 2px dashed #d8ba7c;
+  outline-offset: -2px;
 }
 
 .difficulty-card.is-locked {
-  opacity: 0.65;
+  opacity: 0.58;
   cursor: not-allowed;
-  background: rgba(255, 255, 255, 0.015);
-  border-style: dashed;
+  background: #1a1b1f;
 }
 
 .difficulty-card.is-shaking {

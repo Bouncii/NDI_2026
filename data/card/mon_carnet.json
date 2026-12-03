@@ -6,8 +6,15 @@
             "annee": 1450,
             "inventeur": "Johannes Gutenberg",
             "description": "Invention révolutionnaire permettant de reproduire des livres en grande quantité et de diffuser le savoir à travers l'Europe.",
-            "pointatk": 0,
-            "pointdef": 0
+            "quantite": 5
+        },
+        {
+            "id": 2,
+            "titre": "La Machine à vapeur",
+            "annee": 1769,
+            "inventeur": "James Watt",
+            "description": "Moteur thermique qui transforme l'énergie de la vapeur d'eau en mouvement mécanique, déclenchant la révolution industrielle.",
+            "quantite": 6
         }
     ]
 }

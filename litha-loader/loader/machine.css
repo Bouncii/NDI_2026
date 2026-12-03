@@ -1,27 +1,27 @@
-/* Animations et styles du dessin SVG Litha Espresso (machine.js). */
+/* Animations et styles du dessin SVG Litha Espresso (DA Crème, Espresso & Vert #165C2E). */
 
 .litha-machine {
   overflow: visible;
-  filter: drop-shadow(0 8px 16px rgb(43 29 20 / 0.18));
 }
 
-/* Voyant d'état */
+/* Voyants d'état */
 .litha-machine .voyant {
-  fill: #e09f3e;
+  fill: #e5c799;
   transition: fill 0.25s ease;
 }
 
-.litha[data-etat="chauffe"] .litha-machine .voyant {
-  fill: #e09f3e;
+.litha[data-etat="chauffe"] .litha-machine .voyant-1 {
+  fill: #e08e36;
   animation: litha-voyant-clignote 0.7s ease-in-out infinite alternate;
 }
 
-.litha[data-etat="extraction"] .litha-machine .voyant {
-  fill: #3ea377;
+.litha[data-etat="extraction"] .litha-machine .voyant-1,
+.litha[data-etat="extraction"] .litha-machine .voyant-2 {
+  fill: #165C2E;
 }
 
 .litha[data-etat="pret"] .litha-machine .voyant {
-  fill: #5ce0a0;
+  fill: #165C2E;
 }
 
 /* Filet d'écoulement */
@@ -36,31 +36,50 @@
 
 .litha-machine .filet-jet {
   stroke: #4b2816;
-  stroke-width: 3.5;
+  stroke-width: 3.4;
   stroke-linecap: round;
   stroke-dasharray: 8 5;
   animation: litha-ecoulement 0.45s linear infinite;
 }
 
 .litha-machine .filet-reflet {
-  stroke: #d49b54;
-  stroke-width: 1.4;
+  stroke: #cfa978;
+  stroke-width: 1.3;
   stroke-linecap: round;
   stroke-dasharray: 6 6;
   animation: litha-ecoulement 0.35s linear infinite;
 }
 
-/* Remplissage progressif du verre selon --progress (0 à 1) */
+/* Remplissage progressif du verre selon --progress (0 à 1) et la boisson */
 .litha-machine .liquide {
-  transform: translateY(calc((1 - var(--progress)) * 54px));
+  transform: translateY(calc((1 - var(--progress)) * 58px));
 }
 
-.litha-machine .cafe {
+.litha[data-boisson="espresso"] .litha-machine .liquide {
+  transform: translateY(calc(16px + (1 - var(--progress)) * 42px));
+}
+
+.litha[data-boisson="espresso"] .litha-machine .cafe,
+.litha[data-boisson="espresso"] .litha-machine .cafe-mid,
+.litha[data-boisson="espresso"] .litha-machine .cafe-top {
   fill: #3b1f12;
 }
 
-.litha-machine .mousse {
+.litha[data-boisson="espresso"] .litha-machine .mousse path {
   fill: #d49b54;
+}
+
+.litha[data-boisson="long"] .litha-machine .cafe,
+.litha[data-boisson="long"] .litha-machine .cafe-mid,
+.litha[data-boisson="long"] .litha-machine .cafe-top {
+  fill: #5a311e;
+}
+
+.litha[data-boisson="long"] .litha-machine .mousse path {
+  fill: #cfa978;
+}
+
+.litha-machine .mousse {
   opacity: 0;
   transition: opacity 0.25s ease;
 }
@@ -68,6 +87,16 @@
 .litha[data-etat="extraction"] .litha-machine .mousse,
 .litha[data-etat="pret"] .litha-machine .mousse {
   opacity: 1;
+}
+
+/* Grains de café */
+.litha-machine .grain {
+  opacity: 0.78;
+  animation: litha-grain-flotte 3.6s ease-in-out infinite;
+}
+
+.litha-machine .grain-2 {
+  animation-delay: 1.5s;
 }
 
 /* Vapeur */
@@ -83,29 +112,15 @@
 
 .litha-machine .vapeur-brin {
   fill: none;
-  stroke: rgb(138 90 53 / 0.55);
-  stroke-width: 2;
+  stroke: #cbb59b;
+  stroke-width: 2.6;
   stroke-linecap: round;
-  animation: litha-vapeur-monte 2.2s ease-in-out infinite;
+  animation: litha-vapeur-monte 2.6s ease-in-out infinite;
 }
 
 .litha-machine .vapeur-2 {
-  animation-delay: 0.65s;
-}
-
-.litha-machine .vapeur-3 {
-  animation-delay: 1.3s;
-}
-
-/* Grains décoratifs */
-.litha-machine .grain {
-  fill: #8a5a35;
-  opacity: 0.35;
-  animation: litha-grain-flotte 3.6s ease-in-out infinite;
-}
-
-.litha-machine .grain-2 {
-  animation-delay: 1.4s;
+  stroke-width: 1.8;
+  animation-delay: 0.9s;
 }
 
 /* Animations */
@@ -122,23 +137,23 @@
 @keyframes litha-vapeur-monte {
   0% {
     opacity: 0;
-    transform: translateY(5px);
+    transform: translateY(6px);
   }
   45% {
-    opacity: 0.85;
+    opacity: 0.9;
   }
   100% {
     opacity: 0;
-    transform: translateY(-12px);
+    transform: translateY(-10px);
   }
 }
 
 @keyframes litha-grain-flotte {
   0%, 100% {
-    transform: translateY(0);
+    opacity: 0.78;
   }
   50% {
-    transform: translateY(-5px);
+    opacity: 0.45;
   }
 }
 

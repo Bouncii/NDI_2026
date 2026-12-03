@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inspecteur Turing — To IA or not to BE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;700&family=Special+Elite&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/room.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+  <link rel="stylesheet" href="css/verdict.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barre supérieure persistante -->
+    <header class="top-bar" role="banner">
+      <div class="top-bar-left">
+        <a
+          id="btn-quit"
+          class="btn btn-ghost btn-sm"
+          href="/"
+          title="Quitter l'interrogatoire et retourner au site"
+        >
+          ← Quitter
+        </a>
+        <div class="case-meta" aria-live="polite">
+          <span class="case-tag" id="badge-difficulty">MOYEN</span>
+          <span class="turn-counter" id="turn-counter">Tour 0 / 8</span>
+        </div>
+      </div>
+
+      <div class="top-bar-center">
+        <span class="brand-title">INSPECTEUR TURING</span>
+      </div>
+
+      <div class="top-bar-right">
+        <button
+          type="button"
+          id="btn-change-difficulty"
+          class="btn btn-ghost btn-sm"
+          title="Changer de difficulté"
+        >
+          Difficulté
+        </button>
+        <button
+          type="button"
+          id="btn-help"
+          class="btn btn-icon"
+          aria-label="Afficher le tutoriel"
+          title="Comment jouer ?"
+        >
+          ?
+        </button>
+      </div>
+    </header>
+
+    <!-- Scène principale : salle d'interrogatoire -->
+    <main class="stage-wrapper" id="main-stage">
+      <section
+        class="room-stage"
+        id="room-stage"
+        data-mood="neutral"
+        aria-label="Salle d'interrogatoire"
+      >
+        <!-- Fond illustré (avec repli film noir CSS si absent) -->
+        <div class="room-fallback" aria-hidden="true">
+          <div class="fallback-wall"></div>
+          <div class="fallback-lamp-cord"></div>
+          <div class="fallback-lamp-shade"></div>
+          <div class="fallback-silhouette"></div>
+          <div class="fallback-table"></div>
+          <div class="fallback-recorder">
+            <span class="reel reel-left"></span>
+            <span class="reel reel-right"></span>
+          </div>
+        </div>
+        <img
+          id="room-bg-img"
+          class="room-bg"
+          src="assets/room.webp"
+          alt=""
+          aria-hidden="true"
+        />
+
+        <!-- Grain & vignette film noir -->
+        <div class="room-vignette" aria-hidden="true"></div>
+
+        <!-- Overlay 1 : Halo de lampe au plafond -->
+        <div class="lamp-halo" aria-hidden="true"></div>
+        <div class="lamp-cone" aria-hidden="true"></div>
+
+        <!-- Overlay 2 : Voyant REC clignotant sur le magnétophone à droite -->
+        <div class="rec-indicator" aria-label="Enregistrement en cours">
+          <span class="rec-dot" aria-hidden="true"></span>
+          <span class="rec-label">REC</span>
+        </div>
+
+        <!-- Bandeau MODE SPECTATEUR (mode Avocat IA vs IA) -->
+        <div
+          id="spectator-banner"
+          class="spectator-banner"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <span class="spectator-dot" aria-hidden="true"></span>
+          <span class="spectator-text">MODE SPECTATEUR — VOTRE AVOCAT IA PLAIDE POUR VOUS</span>
+          <span class="spectator-sub" id="spectator-status">En attente…</span>
+        </div>
+
+        <!-- Overlay 3 : Bulle de dialogue de l'Inspecteur -->
+        <div class="inspector-bubble-wrap">
+          <article
+            id="inspector-bubble"
+            class="inspector-bubble"
+            aria-live="polite"
+            aria-atomic="false"
+          >
+            <header class="bubble-header">
+              <span class="bubble-speaker">INSPECTEUR TURING</span>
+              <span class="bubble-mood" id="inspector-mood-label">Neutre</span>
+            </header>
+            <p class="bubble-text" id="inspector-text"></p>
+            <div class="bubble-typing" id="inspector-thinking" hidden>
+              <span></span><span></span><span></span>
+              <em id="inspector-thinking-label">L'inspecteur vous dévisage…</em>
+            </div>
+          </article>
+        </div>
+
+        <!-- Aparté / chuchotement de l'avocat IA -->
+        <aside
+          id="lawyer-whisper"
+          class="lawyer-whisper"
+          aria-live="polite"
+          hidden
+        >
+          <span class="whisper-badge">Me. GPT — aparté</span>
+          <p class="whisper-text" id="lawyer-whisper-text"></p>
+        </aside>
+
+        <!-- Dernière réponse du suspect (rappel compact + mode spectateur) -->
+        <div
+          id="suspect-echo"
+          class="suspect-echo"
+          aria-live="polite"
+          hidden
+        >
+          <span class="suspect-echo-role" id="suspect-echo-role">VOUS</span>
+          <p class="suspect-echo-text" id="suspect-echo-text"></p>
+        </div>
+
+        <!-- Overlay de réflexion avant le verdict (~2s) -->
+        <div
+          id="verdict-thinking-overlay"
+          class="verdict-thinking-overlay"
+          role="status"
+          aria-live="assertive"
+          hidden
+        >
+          <div class="thinking-card">
+            <div class="thinking-reel" aria-hidden="true"></div>
+            <p class="thinking-title">L'inspecteur referme votre dossier…</p>
+            <p class="thinking-sub">Analyse des réponses et des indices en cours</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Zone de saisie & contrôles toujours accessibles -->
+      <section class="controls-dock" aria-label="Réponse et actions">
+        <form id="answer-form" class="answer-form" novalidate>
+          <div class="input-row">
+            <label for="suspect-input" class="sr-only">Votre réponse à l'inspecteur</label>
+            <textarea
+              id="suspect-input"
+              class="suspect-input"
+              rows="2"
+              maxlength="500"
+              placeholder="Répondez à l'inspecteur… (Entrée pour envoyer, Maj+Entrée pour une ligne)"
+              autocomplete="off"
+              spellcheck="true"
+            ></textarea>
+            <button type="submit" id="btn-send" class="btn btn-primary btn-send">
+              Répondre
+            </button>
+          </div>
+          <div class="input-meta">
+            <span id="status-hint" class="status-hint">
+              Répondez naturellement. Le magnétophone enregistre.
+            </span>
+            <span id="char-counter" class="char-counter">0 / 500</span>
+          </div>
+        </form>
+
+        <div class="action-bar">
+          <button
+            type="button"
+            id="btn-lawyer"
+            class="btn btn-secondary"
+            title="Laisser une IA avocat répondre à votre place"
+          >
+            ⚖️ Faire appel à mon avocat
+          </button>
+
+          <button
+            type="button"
+            id="btn-force-verdict"
+            class="btn btn-danger"
+            title="Exiger le verdict immédiatement"
+          >
+            ⚖ Passer au verdict
+          </button>
+
+          <button
+            type="button"
+            id="btn-transcript"
+            class="btn btn-ghost btn-sm"
+            aria-expanded="false"
+            aria-controls="transcript-drawer"
+          >
+            📼 Transcription (<span id="transcript-count">0</span>)
+          </button>
+        </div>
+
+        <!-- Tiroir de transcription repliable -->
+        <aside id="transcript-drawer" class="transcript-drawer" hidden>
+          <div class="transcript-header">
+            <span>Bande magnétique — Historique de l'interrogatoire</span>
+            <button type="button" id="btn-close-transcript" class="btn btn-ghost btn-sm">Fermer</button>
+          </div>
+          <ol id="transcript-list" class="transcript-list"></ol>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODALE TUTORIEL (slides au 1er lancement + bouton ?) -->
+  <div
+    id="modal-tutorial"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tutorial-title"
+    hidden
+  >
+    <div class="modal-card modal-tutorial">
+      <div class="modal-tape" aria-hidden="true">DOSSIER N° 42-T — BRIEFING</div>
+      <div class="tutorial-slides" id="tutorial-slides">
+        <article class="tutorial-slide is-active" data-slide="0">
+          <div class="slide-icon" aria-hidden="true">🕵️‍♂️</div>
+          <h2 id="tutorial-title">Bienvenue en salle d'interrogatoire</h2>
+          <p>
+            Pour accéder au site, vous devez convaincre l'<strong>Inspecteur Turing</strong> que
+            vous êtes bien un être humain — et non une IA déguisée.
+          </p>
+          <p class="slide-note">
+            En 5 à 8 échanges, il scrute vos mots, vos hésitations et vos contradictions.
+          </p>
+        </article>
+
+        <article class="tutorial-slide" data-slide="1">
+          <div class="slide-icon" aria-hidden="true">📡</div>
+          <h2>Pas seulement vos mots…</h2>
+          <p>
+            Selon la difficulté, l'inspecteur observe aussi <strong>comment</strong> vous écrivez :
+            temps de réflexion, vitesse de frappe, copier-coller, retours arrière, changements d'onglet…
+          </p>
+          <p class="slide-note">
+            En mode Facile, seuls vos mots comptent. En Difficile, rien ne lui échappe.
+          </p>
+        </article>
+
+        <article class="tutorial-slide" data-slide="2">
+          <div class="slide-icon" aria-hidden="true">⚖️</div>
+          <h2>Pressé… ou joueur ?</h2>
+          <p>
+            Vous pouvez cliquer sur <strong>« Passer au verdict »</strong> dès le 1er tour, ou
+            <strong>« Faire appel à mon avocat »</strong> pour regarder une IA plaider votre humanité à votre place.
+          </p>
+          <p class="slide-note">
+            Vous pouvez aussi quitter la salle à tout moment via le bouton en haut à gauche.
+          </p>
+        </article>
+      </div>
+
+      <div class="tutorial-dots" id="tutorial-dots" role="tablist" aria-label="Étapes du tutoriel">
+        <button type="button" class="dot is-active" data-goto="0" aria-label="Slide 1"></button>
+        <button type="button" class="dot" data-goto="1" aria-label="Slide 2"></button>
+        <button type="button" class="dot" data-goto="2" aria-label="Slide 3"></button>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-tuto-prev" class="btn btn-ghost">Précédent</button>
+        <button type="button" id="btn-tuto-skip" class="btn btn-ghost">Passer</button>
+        <button type="button" id="btn-tuto-next" class="btn btn-primary">Suivant</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE SÉLECTION DE DIFFICULTÉ -->
+  <div
+    id="modal-difficulty"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="difficulty-title"
+    hidden
+  >
+    <div class="modal-card modal-difficulty">
+      <div class="modal-tape" aria-hidden="true">PROTOCOLE D'INTERROGATOIRE</div>
+      <h2 id="difficulty-title">Choisissez le niveau de méfiance</h2>
+      <p class="modal-intro">
+        Plus le niveau est élevé, plus l'Inspecteur Turing surveille vos moindres gestes.
+      </p>
+
+      <div class="difficulty-grid" id="difficulty-grid" role="radiogroup" aria-label="Difficulté">
+        <button
+          type="button"
+          class="difficulty-card"
+          data-difficulty="easy"
+          role="radio"
+          aria-checked="false"
+        >
+          <span class="diff-badge">NIVEAU 1</span>
+          <strong class="diff-name">Facile</strong>
+          <span class="diff-desc">L'inspecteur écoute uniquement vos réponses. Aucune télémétrie.</span>
+        </button>
+
+        <button
+          type="button"
+          class="difficulty-card is-selected"
+          data-difficulty="medium"
+          role="radio"
+          aria-checked="true"
+        >
+          <span class="diff-badge">RECOMMANDÉ</span>
+          <strong class="diff-name">Moyen</strong>
+          <span class="diff-desc">Paroles + temps de frappe, pauses et copier-coller surveillés.</span>
+        </button>
+
+        <button
+          type="button"
+          class="difficulty-card is-locked"
+          data-difficulty="hard"
+          role="radio"
+          aria-checked="false"
+          aria-disabled="true"
+        >
+          <span class="padlock" id="hard-padlock" aria-hidden="true">
+            <span class="padlock-shackle"></span>
+            <span class="padlock-body"></span>
+          </span>
+          <span class="diff-badge">NIVEAU 3</span>
+          <strong class="diff-name">Difficile</strong>
+          <span class="diff-desc" id="hard-desc">
+            Paranoia totale : clavier, souris, retours arrière et changements d'onglet.
+          </span>
+          <span class="diff-lock-hint" id="hard-lock-hint">
+            Débloqué après une partie en Moyen
+          </span>
+        </button>
+      </div>
+
+      <div class="modal-actions modal-actions-split">
+        <button
+          type="button"
+          id="btn-jury-unlock"
+          class="btn-jury-link"
+          title="Débloquer immédiatement le mode Difficile pour démonstration"
+        >
+          🔓 Débloquer (Mode Jury)
+        </button>
+        <div class="modal-actions-right">
+          <button type="button" id="btn-diff-cancel" class="btn btn-ghost" hidden>Annuler</button>
+          <button type="button" id="btn-start-game" class="btn btn-primary">
+            Entrer dans la salle
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉCRAN DE VERDICT (feuille de bloc-notes jaune) -->
+  <div
+    id="modal-verdict"
+    class="modal-backdrop verdict-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="verdict-headline"
+    hidden
+  >
+    <article class="verdict-sheet" id="verdict-sheet">
+      <div class="notepad-spiral" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <header class="verdict-header">
+        <div class="verdict-meta">
+          <span class="verdict-case">RAPPORT D'INTERROGATOIRE — INSPECTEUR TURING</span>
+          <span class="verdict-submeta" id="verdict-submeta">Mode Moyen · 6 échanges</span>
+        </div>
+        <div class="verdict-stamp" id="verdict-stamp" aria-label="Verdict">
+          <span id="verdict-stamp-text">HUMAIN</span>
+        </div>
+      </header>
+
+      <h2 class="verdict-headline" id="verdict-headline">Humain. Probablement. Hélas.</h2>
+
+      <section class="humanity-meter" aria-label="Indice d'humanité">
+        <div class="meter-row">
+          <span class="meter-label">Indice d'humanité estimé</span>
+          <strong class="meter-value" id="verdict-percent">0%</strong>
+        </div>
+        <div class="meter-track" role="progressbar" id="verdict-progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="meter-fill" id="verdict-meter-fill"></div>
+          <span class="meter-threshold threshold-low" title="Seuil IA (35%)"></span>
+          <span class="meter-threshold threshold-high" title="Seuil Humain (65%)"></span>
+        </div>
+        <div class="meter-scale" aria-hidden="true">
+          <span>0% — IA</span>
+          <span>Zone grise</span>
+          <span>100% — Humain</span>
+        </div>
+      </section>
+
+      <blockquote class="verdict-reasoning" id="verdict-reasoning"></blockquote>
+
+      <section class="verdict-evidence-section" id="verdict-evidence-section">
+        <h3 class="evidence-title">Pièces à conviction</h3>
+        <ul class="evidence-list" id="verdict-evidence-list"></ul>
+      </section>
+
+      <p class="verdict-unlock-banner" id="verdict-unlock-banner" hidden>
+        🔓 Vous avez survécu au mode Moyen : le mode <strong>Difficile</strong> est désormais débloqué !
+      </p>
+
+      <footer class="verdict-actions">
+        <a id="btn-verdict-site" class="btn btn-primary" href="/">
+          Accéder au site →
+        </a>
+        <button type="button" id="btn-verdict-replay" class="btn btn-secondary">
+          ↺ Rejouer
+        </button>
+      </footer>
+    </article>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

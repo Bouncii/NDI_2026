@@ -1,0 +1,369 @@
+/* ============================================================================
+ * MODAL.CSS — Tutoriel par slides + Sélection de difficulté + Cadenas animé
+ * ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(5, 6, 9, 0.82);
+  backdrop-filter: blur(6px);
+  overflow-y: auto;
+}
+
+.modal-card {
+  position: relative;
+  width: min(100%, 660px);
+  padding: 2rem 1.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #171a22 0%, #101217 100%);
+  border: 1px solid rgba(245, 196, 105, 0.36);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82);
+  animation: modal-enter 220ms ease-out;
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+  padding: 0.22rem 0.9rem;
+  background: #e5d29f;
+  color: #1f1b13;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+.modal-card h2 {
+  margin: 0.35rem 0 0.65rem;
+  font-family: var(--font-typewriter);
+  font-size: 1.4rem;
+  color: var(--lamp-warm);
+  text-align: center;
+}
+
+.modal-intro {
+  margin: 0 0 1.25rem;
+  text-align: center;
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+}
+
+/* ============================================================================
+ * TUTORIEL SLIDES
+ * ========================================================================== */
+
+.modal-tutorial {
+  max-width: 560px;
+}
+
+.tutorial-slides {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+}
+
+.tutorial-slide {
+  width: 100%;
+  text-align: center;
+  animation: slide-fade 220ms ease;
+}
+
+@keyframes slide-fade {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-icon {
+  font-size: 2.35rem;
+  margin-bottom: 0.45rem;
+}
+
+.tutorial-slide p {
+  margin: 0.45rem 0;
+  color: var(--ink-primary);
+  font-size: 0.94rem;
+}
+
+.slide-note {
+  color: var(--ink-secondary) !important;
+  font-size: 0.84rem !important;
+  font-style: italic;
+}
+
+.tutorial-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 1.1rem 0 1.25rem;
+}
+
+.tutorial-dots .dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(242, 233, 216, 0.25);
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.tutorial-dots .dot.is-active {
+  background: var(--lamp-warm);
+  transform: scale(1.25);
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.modal-actions #btn-tuto-prev {
+  margin-right: auto;
+}
+
+/* ============================================================================
+ * SÉLECTION DE DIFFICULTÉ + CADENAS ANIMÉ
+ * ========================================================================== */
+
+.modal-difficulty {
+  max-width: 720px;
+}
+
+.difficulty-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.2rem;
+}
+
+.difficulty-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 1rem 0.95rem;
+  text-align: left;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px solid rgba(242, 233, 216, 0.16);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.difficulty-card:hover:not(.is-locked) {
+  border-color: rgba(245, 196, 105, 0.55);
+  background: rgba(245, 196, 105, 0.07);
+  transform: translateY(-2px);
+}
+
+.difficulty-card.is-selected {
+  border-color: var(--lamp-warm);
+  background: rgba(245, 196, 105, 0.13);
+  box-shadow: 0 0 0 2px rgba(245, 196, 105, 0.25);
+}
+
+.difficulty-card.is-locked {
+  opacity: 0.65;
+  cursor: not-allowed;
+  background: rgba(255, 255, 255, 0.015);
+  border-style: dashed;
+}
+
+.difficulty-card.is-shaking {
+  animation: padlock-shake 420ms ease;
+}
+
+@keyframes padlock-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.diff-badge {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--lamp-warm);
+  padding: 0.12rem 0.42rem;
+  border-radius: 3px;
+  background: rgba(245, 196, 105, 0.14);
+}
+
+.diff-name {
+  font-family: var(--font-typewriter);
+  font-size: 1.15rem;
+  color: var(--ink-primary);
+}
+
+.diff-desc {
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+.diff-lock-hint {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-size: 0.72rem;
+  color: #fca5a5;
+  font-style: italic;
+}
+
+.difficulty-card:not(.is-locked) .diff-lock-hint {
+  color: #86efac;
+}
+
+/* Cadenas CSS animé sur la carte Difficile */
+.padlock {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.8rem;
+  width: 22px;
+  height: 26px;
+  display: inline-block;
+}
+
+.padlock-shackle {
+  position: absolute;
+  top: 0;
+  left: 4px;
+  width: 14px;
+  height: 12px;
+  border: 2.5px solid #d4c6a8;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  transform-origin: 12px 11px;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease;
+}
+
+.padlock-body {
+  position: absolute;
+  bottom: 0;
+  left: 2px;
+  width: 18px;
+  height: 14px;
+  border-radius: 3px;
+  background: #b89f6d;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+  transition: background-color 300ms ease;
+}
+
+.padlock-body::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 4px;
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: #1a1610;
+}
+
+.padlock.is-unlocking .padlock-shackle,
+.padlock.is-unlocked .padlock-shackle {
+  transform: translateY(-4px) rotate(32deg);
+  border-color: #86efac;
+}
+
+.padlock.is-unlocking .padlock-body,
+.padlock.is-unlocked .padlock-body {
+  background: #4ade80;
+}
+
+.padlock.is-unlocking {
+  animation: padlock-pop 520ms ease;
+}
+
+@keyframes padlock-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+.modal-actions-split {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.modal-actions-right {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+/* Bouton discret Mode Jury */
+.btn-jury-link {
+  background: transparent;
+  border: 0;
+  padding: 0.3rem 0.2rem;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.btn-jury-link:hover {
+  color: var(--lamp-warm);
+}
+
+@media (max-width: 680px) {
+  .difficulty-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-card {
+    padding: 1.75rem 1.15rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-card,
+  .tutorial-slide,
+  .difficulty-card.is-shaking,
+  .padlock.is-unlocking {
+    animation: none !important;
+  }
+}

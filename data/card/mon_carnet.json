@@ -1,0 +1,13 @@
+{
+    "carnet": [
+        {
+            "id": 1,
+            "titre": "L'Imprimerie à caractères mobiles",
+            "annee": 1450,
+            "inventeur": "Johannes Gutenberg",
+            "description": "Invention révolutionnaire permettant de reproduire des livres en grande quantité et de diffuser le savoir à travers l'Europe.",
+            "pointatk": 0,
+            "pointdef": 0
+        }
+    ]
+}

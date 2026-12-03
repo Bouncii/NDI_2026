@@ -3,7 +3,6 @@
         {
             "id": 1,
             "titre": "L'Imprimerie à caractères mobiles",
-            "salle": "s1",
             "annee": 1450,
             "inventeur": "Johannes Gutenberg",
             "description": "Invention révolutionnaire permettant de reproduire des livres en grande quantité et de diffuser le savoir à travers l'Europe."
@@ -11,7 +10,6 @@
         {
             "id": 2,
             "titre": "La Machine à vapeur",
-            "salle": "s1",
             "annee": 1769,
             "inventeur": "James Watt",
             "description": "Moteur thermique qui transforme l'énergie de la vapeur d'eau en mouvement mécanique, déclenchant la révolution industrielle."
@@ -19,7 +17,6 @@
         {
             "id": 3,
             "titre": "Le Téléphone",
-            "salle": "s1",
             "annee": 1876,  
             "inventeur": "Alexander Graham Bell",
             "description": "Appareil permettant de transmettre la voix humaine à distance grâce à des signaux électriques."
@@ -27,7 +24,6 @@
         {
             "id": 4,
             "titre": "L'Ampoule électrique",
-            "salle": "s1",
             "annee": 1879,
             "inventeur": "Thomas Edison",
             "description": "Dispositif produisant de la lumière grâce à un filament chauffé à blanc par un courant électrique."

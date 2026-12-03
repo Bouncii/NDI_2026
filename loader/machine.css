@@ -1,0 +1,154 @@
+/* Animations et styles du dessin SVG Litha Espresso (machine.js). */
+
+.litha-machine {
+  overflow: visible;
+  filter: drop-shadow(0 8px 16px rgb(43 29 20 / 0.18));
+}
+
+/* Voyant d'état */
+.litha-machine .voyant {
+  fill: #e09f3e;
+  transition: fill 0.25s ease;
+}
+
+.litha[data-etat="chauffe"] .litha-machine .voyant {
+  fill: #e09f3e;
+  animation: litha-voyant-clignote 0.7s ease-in-out infinite alternate;
+}
+
+.litha[data-etat="extraction"] .litha-machine .voyant {
+  fill: #3ea377;
+}
+
+.litha[data-etat="pret"] .litha-machine .voyant {
+  fill: #5ce0a0;
+}
+
+/* Filet d'écoulement */
+.litha-machine .filet {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.litha[data-etat="extraction"] .litha-machine .filet {
+  opacity: 1;
+}
+
+.litha-machine .filet-jet {
+  stroke: #4b2816;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 8 5;
+  animation: litha-ecoulement 0.45s linear infinite;
+}
+
+.litha-machine .filet-reflet {
+  stroke: #d49b54;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 6 6;
+  animation: litha-ecoulement 0.35s linear infinite;
+}
+
+/* Remplissage progressif du verre selon --progress (0 à 1) */
+.litha-machine .liquide {
+  transform: translateY(calc((1 - var(--progress)) * 54px));
+}
+
+.litha-machine .cafe {
+  fill: #3b1f12;
+}
+
+.litha-machine .mousse {
+  fill: #d49b54;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.litha[data-etat="extraction"] .litha-machine .mousse,
+.litha[data-etat="pret"] .litha-machine .mousse {
+  opacity: 1;
+}
+
+/* Vapeur */
+.litha-machine .vapeur {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.litha[data-etat="extraction"] .litha-machine .vapeur,
+.litha[data-etat="pret"] .litha-machine .vapeur {
+  opacity: 1;
+}
+
+.litha-machine .vapeur-brin {
+  fill: none;
+  stroke: rgb(138 90 53 / 0.55);
+  stroke-width: 2;
+  stroke-linecap: round;
+  animation: litha-vapeur-monte 2.2s ease-in-out infinite;
+}
+
+.litha-machine .vapeur-2 {
+  animation-delay: 0.65s;
+}
+
+.litha-machine .vapeur-3 {
+  animation-delay: 1.3s;
+}
+
+/* Grains décoratifs */
+.litha-machine .grain {
+  fill: #8a5a35;
+  opacity: 0.35;
+  animation: litha-grain-flotte 3.6s ease-in-out infinite;
+}
+
+.litha-machine .grain-2 {
+  animation-delay: 1.4s;
+}
+
+/* Animations */
+@keyframes litha-voyant-clignote {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+@keyframes litha-ecoulement {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -26; }
+}
+
+@keyframes litha-vapeur-monte {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  45% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes litha-grain-flotte {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Accessibilité : réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+  .litha-machine .voyant,
+  .litha-machine .filet-jet,
+  .litha-machine .filet-reflet,
+  .litha-machine .vapeur-brin,
+  .litha-machine .grain {
+    animation: none !important;
+  }
+}

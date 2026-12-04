@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Litha Espresso Loader — Choix 2D / 3D</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px 16px;
+      background: radial-gradient(circle at 50% 25%, #162238 0%, #0B0F17 75%);
+      color: #000000;
+      font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .fenetre {
+      width: min(760px, 100%);
+      background-color: #F4F1EA;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.16) 1.15px, transparent 1.15px);
+      background-size: 20px 20px;
+      border: 4px solid #000000;
+      border-radius: 12px;
+      box-shadow: 8px 8px 0 #FACC15;
+      overflow: hidden;
+    }
+
+    .barre {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: #000000;
+      color: #ffffff;
+      border-bottom: 4px solid #000000;
+      font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .points {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .point {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .point--rouge { background: #EF4444; }
+    .point--jaune { background: #FACC15; }
+    .point--vert { background: #16A34A; }
+
+    .titre-os {
+      color: #FACC15;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .contenu {
+      padding: 28px 24px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+      background: #000000;
+      color: #FACC15;
+      border-radius: 4px;
+      font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .sous-titre {
+      margin: 0 0 24px;
+      color: #27272a;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .grille {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .carte {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px;
+      background: #ffffff;
+      border: 3px solid #000000;
+      border-radius: 10px;
+      box-shadow: 5px 5px 0 #000000;
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 9px;
+      border: 2px solid #000000;
+      border-radius: 4px;
+      background: #FACC15;
+      font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .badge--3d {
+      background: #06B6D4;
+      color: #000000;
+    }
+
+    .carte h2 {
+      margin: 8px 0 6px;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+    }
+
+    .carte p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #3f3f46;
+    }
+
+    .bouton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      border: 2px solid #000000;
+      border-radius: 6px;
+      background: #000000;
+      color: #FACC15;
+      font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 3px 3px 0 #000000;
+      transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bouton:hover {
+      background: #FACC15;
+      color: #000000;
+    }
+
+    .bouton--vert {
+      background: #165C2E;
+      color: #ffffff;
+    }
+
+    .bouton--vert:hover {
+      background: #FACC15;
+      color: #000000;
+    }
+
+    .bouton:active {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 #000000;
+    }
+  </style>
+</head>
+<body>
+  <main class="fenetre">
+    <div class="barre">
+      <div class="points" aria-hidden="true">
+        <span class="point point--rouge"></span>
+        <span class="point point--jaune"></span>
+        <span class="point point--vert"></span>
+      </div>
+      <span class="titre-os">LITHA_ESPRESSO // SÉLECTEUR 2D / 3D</span>
+    </div>
+
+    <div class="contenu">
+      <span class="tag">NDI 2026 • BRANCHE EXPRESSO</span>
+      <h1>Choisissez votre animation</h1>
+      <p class="sous-titre">
+        Comparez la version originale en SVG 2D (fenêtre modale) et la version temps réel en WebGL 3D (plein écran).
+      </p>
+
+      <div class="grille">
+        <article class="carte">
+          <div>
+            <span class="badge">2D • SVG + CSS</span>
+            <h2>Litha Loader 2D</h2>
+            <p>
+              Fenêtre modale néo-brutaliste avec dessin SVG animé, remplissage progressif et ambiance sonore Web Audio.
+            </p>
+          </div>
+          <a class="bouton" href="./litha-loader/index.html">Ouvrir la version 2D →</a>
+        </article>
+
+        <article class="carte">
+          <div>
+            <span class="badge badge--3d">3D • WEBGL NATIF</span>
+            <h2>Litha Loader 3D</h2>
+            <p>
+              Scène 3D plein écran sans dépendance (Z-buffer matériel, verre Fresnel, caméra interactive au glisser).
+            </p>
+          </div>
+          <a class="bouton bouton--vert" href="./litha-loader-3d/index.html">Ouvrir la version 3D →</a>
+        </article>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

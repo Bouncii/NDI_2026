@@ -23,6 +23,9 @@
         <a id="lien-accueil" href="index.html" class="px-3 py-1.5 font-mono text-xs font-bold uppercase bg-white border-2 border-black shadow-brutalSm hover:bg-stampAmber transition">← Accueil</a>
         <span class="px-2.5 py-1 bg-black text-stampAmber font-mono font-bold text-xs border-2 border-black">ARCH. 2006–2046</span>
         <span class="font-display text-lg sm:text-2xl uppercase tracking-tight">Musée des Réussites 2046</span>
+        <div data-compte hidden>
+          <button type="button" data-deconnexion class="px-3 py-1.5 font-mono text-xs font-bold uppercase bg-white border-2 border-black shadow-brutalSm hover:bg-stampAmber transition cursor-pointer">Déconnexion · <span data-pseudo></span></button>
+        </div>
       </div>
       <nav id="nav-salles" aria-label="Les 5 salles" class="grid grid-cols-5 gap-1.5 font-mono text-[11px] font-bold uppercase text-center"></nav>
     </div>
@@ -156,6 +159,7 @@
   <script src="js/services/stockage.js"></script>
   <script src="js/services/api.js"></script>
   <script src="js/services/joueur.js"></script>
+  <script src="js/services/compte.js"></script>
   <script src="js/progression.js"></script>
   <script src="js/services/navigation.js"></script>
   <script src="js/services/wrapped.js"></script>

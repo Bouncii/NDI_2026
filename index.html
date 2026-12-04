@@ -35,6 +35,9 @@
           <div id="liens-tour" class="flex flex-col sm:flex-row items-end gap-2">
             <a href="#tableau" class="px-3 py-2 font-mono text-xs font-bold uppercase bg-white border-2 border-black shadow-brutalSm hover:bg-stampAmber transition">Tableau de bord ↓</a>
             <button type="button" id="btn-reset" class="px-3 py-2 font-mono text-xs font-bold uppercase bg-white border-2 border-black shadow-brutalSm hover:bg-stampAmber transition cursor-pointer">Réinitialiser ↺</button>
+            <div data-compte hidden>
+              <button type="button" data-deconnexion class="px-3 py-2 font-mono text-xs font-bold uppercase bg-white border-2 border-black shadow-brutalSm hover:bg-stampAmber transition cursor-pointer">Déconnexion · <span data-pseudo></span></button>
+            </div>
           </div>
         </div>
       </div>
@@ -125,6 +128,7 @@
   <script src="js/services/stockage.js"></script>
   <script src="js/services/api.js"></script>
   <script src="js/services/joueur.js"></script>
+  <script src="js/services/compte.js"></script>
   <script src="js/progression.js"></script>
   <script src="js/services/navigation.js"></script>
   <script src="js/services/wrapped.js"></script>

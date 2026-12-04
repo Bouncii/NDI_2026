@@ -9,13 +9,43 @@ export const userController = {
     }
   },
 
-  async create(req, res, next) {
+  async getOne(req, res, next) {
     try {
-      const user = await userService.createUser(req.body);
-      res.status(201).json(user);
+      res.json(await userService.getUser(Number(req.params.id)));
     } catch (err) {
       next(err);
     }
+  },
+
+  // Inscription : renvoie { user, token } (le jeton se passe ensuite en « Authorization: Bearer »).
+  async create(req, res, next) {
+    try {
+      const session = await userService.createUser(req.body);
+      res.status(201).json(session);
+    } catch (err) {
+      next(err);
+    }
+  },
+
+  async login(req, res, next) {
+    try {
+      res.json(await userService.login(req.body));
+    } catch (err) {
+      next(err);
+    }
+  },
+
+  async logout(req, res, next) {
+    try {
+      await userService.logout(req.token);
+      res.status(204).send();
+    } catch (err) {
+      next(err);
+    }
+  },
+
+  async me(req, res) {
+    res.json(req.user);
   },
 
   async getCards(req, res, next) {

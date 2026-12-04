@@ -1,7 +1,7 @@
 /**
  * Page boutique.html : l'étal des cartes par étage (les données viennent de js/magasin.js).
  */
-Contenu.pret.then(() => {
+Magasin.pret.then(() => {
   if (location.hash === '#classeur') {
     location.replace('classeur.html');
     return;

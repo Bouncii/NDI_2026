@@ -19,6 +19,63 @@ body {
 
 .cadre-general { max-width: 1280px; margin: 0 auto; }
 
+.barre-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.barre-nav-groupe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn-nav-retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.9rem;
+  border: 2px solid var(--encre);
+  background: var(--papier);
+  color: var(--encre);
+  font-family: "Space Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--encre);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+}
+
+.btn-nav-retour:hover,
+.btn-nav-retour:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--encre);
+  background: var(--ocre);
+  outline: none;
+}
+
+.btn-nav-retour:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--encre);
+}
+
+.btn-nav-enigme { background: #f4efe4; }
+.btn-nav-boutique { background: var(--ocre); }
+.btn-nav-actif { background: var(--encre); color: var(--papier); }
+.btn-nav-actif:hover,
+.btn-nav-actif:focus-visible { background: var(--vermillon); color: #fff8f5; }
+
+button.btn-nav-retour { cursor: pointer; }
+.compte-nav { font-family: "Space Mono", monospace; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+[hidden] { display: none !important; }
+
 .bandeau-titre {
   display: grid;
   grid-template-columns: 170px 1fr 235px;

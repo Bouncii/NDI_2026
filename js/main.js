@@ -2,17 +2,10 @@
  * Page d'une salle (salle.html?salle=01 à 05) : orchestration des fiches, de la vue 3D,
  * du chronomètre (ChronoSalle), du clavier (ClavierSalle) et de la validation (EnigmeService).
  */
-Contenu.pret.then(() => {
+Magasin.pret.then(() => {
   const $ = (id) => document.getElementById(id);
   const numero = (new URLSearchParams(location.search).get('salle') ?? '').padStart(2, '0');
   const index = SALLES.findIndex((s) => s.number === numero);
-
-  console.log({ search: location.search, numero, index, ouverte: index >= 0 ? Progression.estOuverte(index) : null });
-  debugger;
-  if (index < 0 || !Progression.estOuverte(index)) {
-    location.replace('index.html');
-    return;
-  }
 
   // Adresse inconnue ou salle pas encore ouverte : retour à l'accueil.
   if (index < 0 || !Progression.estOuverte(index)) {
@@ -276,7 +269,10 @@ Contenu.pret.then(() => {
     Progression.retablir(salle.id, choisi);
     indiceOuvert = false;
     const suivant = retablis().indexOf(false);
-    if (suivant === -1) Progression.resoudre(salle.id);
+    if (suivant === -1) {
+      Progression.resoudre(salle.id);
+      crediter({ annees: salle.inventions.map((inv) => inv.annee) });
+    }
 
     annulerPassage();
     passage = setTimeout(() => {
@@ -301,7 +297,8 @@ Contenu.pret.then(() => {
     }
 
     verification = true;
-    const resultat = await EnigmeService.verifierCode(salle, clavier.valeur());
+    const code = clavier.valeur();
+    const resultat = await EnigmeService.verifierCode(salle, code);
     verification = false;
     clavier.vider();
     chrono.compter();
@@ -314,12 +311,20 @@ Contenu.pret.then(() => {
       afficher();
       clavier.message(resultat.message, true);
       $('salle-resolue').scrollIntoView({ block: 'nearest' });
+      crediter({ code });
     } else {
       Progression.erreur(salle.id);
       clavier.afficher();
       clavier.message(resultat.message, false);
       clavier.secouer();
     }
+  }
+
+  // Le serveur valide la salle sur le compte et crédite les bons (hors ligne : js/magasin.js).
+  async function crediter(preuve) {
+    const res = await Magasin.terminerSalle(salle, preuve);
+    afficher();
+    if (!res.ok && res.message) $('resolue-texte').textContent += ` ${res.message}`;
   }
 
   function rejouer() {

@@ -48,7 +48,9 @@ export const roomRepository = {
     return rows;
   },
 
-  async finishRoom(roomId, userId, code, reward = 300) {
+  // code : le code de l'énigme ; annees : pour une salle sans énigme (salle 05), les années des
+  // souvenirs, dans l'ordre de leur id.
+  async finishRoom(roomId, userId, { code = null, annees = null } = {}, reward = 300) {
     const conn = await pool.getConnection();
     try {
       await conn.beginTransaction();
@@ -64,16 +66,43 @@ export const roomRepository = {
         [roomId]
       );
       if (!room) throw httpError(404, 'Room introuvable.');
-      if (!room.enigma_id) throw httpError(400, 'Aucune énigme associée à cette room.');
 
-      const [[enigma]] = await conn.execute(
-        'SELECT id, code FROM enigma WHERE id = ?',
-        [room.enigma_id]
-      );
-      if (!enigma) throw httpError(404, 'Énigme associée introuvable.');
+      if (room.enigma_id) {
+        if (code === null) throw httpError(400, 'Le champ code est obligatoire.');
+        const [[enigma]] = await conn.execute(
+          'SELECT id, code FROM enigma WHERE id = ?',
+          [room.enigma_id]
+        );
+        if (!enigma) throw httpError(404, 'Énigme associée introuvable.');
 
-      if (String(enigma.code).trim() !== String(code).trim()) {
-        throw httpError(400, 'Code d’énigme incorrect.');
+        if (String(enigma.code).trim() !== String(code).trim()) {
+          throw httpError(400, 'Code d’énigme incorrect.');
+        }
+      } else {
+        // Salle sans énigme (souvenirs) : toutes les salles précédentes doivent être terminées…
+        const [[{ manquantes }]] = await conn.execute(
+          `SELECT COUNT(*) AS manquantes FROM room r
+           WHERE r.id < ? AND NOT EXISTS (
+             SELECT 1 FROM checked_rooms cr WHERE cr.id_room = r.id AND cr.user_id = ?
+           )`,
+          [room.id, user.id]
+        );
+        if (Number(manquantes) > 0) {
+          throw httpError(403, 'Terminez d’abord les salles précédentes.');
+        }
+        // … et chaque souvenir doit avoir retrouvé son année.
+        const [souvenirs] = await conn.execute(
+          'SELECT YEAR(annee) AS an FROM inventions WHERE room_id = ? ORDER BY id ASC',
+          [room.id]
+        );
+        const attendues = souvenirs.map((s) => String(s.an));
+        const recues = Array.isArray(annees) ? annees.map((a) => String(a).trim()) : [];
+        if (
+          attendues.length > 0 &&
+          (recues.length !== attendues.length || attendues.some((an, i) => an !== recues[i]))
+        ) {
+          throw httpError(400, 'Années des souvenirs incorrectes.');
+        }
       }
 
       const [[alreadyChecked]] = await conn.execute(

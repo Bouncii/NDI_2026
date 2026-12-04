@@ -24,20 +24,29 @@ export const roomService = {
     return roomRepository.findCheckedRoomsByUserId(userId);
   },
 
-  async finishRoom(roomId, { user_id, code } = {}) {
+  async finishRoom(roomId, { user_id, code, annees } = {}, currentUser = null) {
     if (!Number.isInteger(roomId) || roomId <= 0) {
       throw httpError(400, 'ID de room invalide.');
     }
 
-    const parsedUserId = Number(user_id);
+    // Sans user_id, la salle est terminée pour le joueur connecté.
+    const parsedUserId = user_id === undefined || user_id === null || user_id === ''
+      ? Number(currentUser?.id)
+      : Number(user_id);
     if (!Number.isInteger(parsedUserId) || parsedUserId <= 0) {
       throw httpError(400, 'Le champ user_id est obligatoire et doit être valide.');
     }
+    if (currentUser && parsedUserId !== Number(currentUser.id)) {
+      throw httpError(403, 'Accès refusé : ce compte n’est pas le vôtre.');
+    }
 
-    if (code === undefined || code === null || String(code).trim() === '') {
+    const codePropre = code === undefined || code === null || String(code).trim() === ''
+      ? null
+      : String(code).trim();
+    if (codePropre === null && !Array.isArray(annees)) {
       throw httpError(400, 'Le champ code est obligatoire.');
     }
 
-    return roomRepository.finishRoom(roomId, parsedUserId, String(code).trim(), 300);
+    return roomRepository.finishRoom(roomId, parsedUserId, { code: codePropre, annees: annees ?? null }, 300);
   },
 };

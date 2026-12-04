@@ -60,7 +60,7 @@ const Classeur = (() => {
   }
 
   if (document.body?.dataset.page === 'classeur') {
-    Contenu.pret.then(() => {
+    Magasin.pret.then(() => {
       const $ = (id) => document.getElementById(id);
       const jeux = window.MUSEE_CONFIG?.pages?.jeux ?? 'gambling.html';
 

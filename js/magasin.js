@@ -1,15 +1,29 @@
 /**
  * La boutique et le portefeuille du joueur : bons, cartes en vente et classeur.
- * C'est le seul fichier à modifier pour brancher la boutique et le solde côté back end (BACKEND.md).
- * Chargé après config.js, salles.js, stockage.js, api.js, joueur.js, progression.js et suivi.js.
+ * Chargé après config.js, salles.js, stockage.js, api.js, joueur.js, compte.js, progression.js,
+ * suivi.js (et contenu.js s'il est présent).
+ *
+ * Avec un compte connecté (js/services/compte.js), la base de données fait foi : le solde, les
+ * cartes et les salles terminées en viennent, les énigmes sont créditées par le serveur
+ * (POST /room/{id}/finish) et les achats passent par POST /users/{id}/buy. Le navigateur n'en
+ * garde qu'une copie pour l'affichage. Sans back end, tout reste géré dans le navigateur.
  */
 const Magasin = (() => {
   // Mêmes clés que la page de jeux : les bons gagnés ou perdus là-bas comptent ici.
   const CLE_BONS = 'ndi-bons';
   const CLE_CLASSEUR = 'ndi-carnet';
-  const CLE_PRIMES = 'museum_2046_primes'; // énigmes déjà récompensées
+  const CLE_PRIMES = 'museum_2046_primes'; // énigmes déjà récompensées (hors ligne)
+  const CLE_ATTENTE = 'museum_2046_fins_en_attente'; // salles à faire valider par le serveur
   const DEPART = 50; // solde d'un nouveau joueur
   const reglages = { primeEnigme: 300, prixCarte: 250, ...window.MUSEE_CONFIG?.boutique };
+
+  // Le serveur fait foi dès qu'un compte est connecté.
+  const enLigne = () => typeof Compte !== 'undefined' && Compte.actif() && Compte.connecte();
+
+  const messageErreur = (res, defaut) => {
+    const brut = res?.donnees?.error;
+    return (typeof brut === 'string' ? brut : brut?.message) || res?.donnees?.message || defaut;
+  };
 
   function solde() {
     const valeur = Stockage.lire(CLE_BONS, null);
@@ -62,40 +76,114 @@ const Magasin = (() => {
     return { solde: solde(), possedees: toutes.filter((c) => c.possedee).length, total: toutes.length };
   }
 
-  // Synchronise le solde et les cartes depuis le serveur lorsque ces routes sont configurées.
-  async function synchroniser() {
+  /* ---------- Salles terminées : crédit par le serveur ---------- */
+
+  const attente = () => {
+    const brut = Stockage.lire(CLE_ATTENTE, {});
+    return brut && typeof brut === 'object' && !Array.isArray(brut) ? brut : {};
+  };
+
+  function retirerAttente(numero) {
+    const reste = { ...attente() };
+    delete reste[numero];
+    Stockage.ecrire(CLE_ATTENTE, reste);
+  }
+
+  // Envoie la fin d'une salle au serveur. preuve : { code } ou, en salle 05, { annees: [...] }.
+  async function envoyerFin(numero, preuve) {
+    const joueur = Joueur.id();
+    const valeurs = { id: Number(numero), numero, joueur };
+    if (!Api.adresse('finirSalle', valeurs)) return { ok: false, message: null };
+    let res;
+    try {
+      res = await Api.post('finirSalle', { user_id: Number(joueur), ...preuve }, valeurs);
+    } catch (_err) {
+      // Serveur injoignable : la fin attend le prochain passage (synchroniser).
+      Stockage.ecrire(CLE_ATTENTE, { ...attente(), [numero]: preuve });
+      return { ok: false, message: 'Serveur injoignable : vos bons seront crédités plus tard.' };
+    }
+    if (res?.ok) {
+      retirerAttente(numero);
+      const nouveau = Number(res.donnees?.new_sold);
+      if (Number.isFinite(nouveau)) definirSolde(nouveau);
+      return { ok: true, gain: Number(res.donnees?.reward_added) || 0 };
+    }
+    if (res && res.status >= 500) {
+      Stockage.ecrire(CLE_ATTENTE, { ...attente(), [numero]: preuve });
+    } else {
+      retirerAttente(numero);
+    }
+    return { ok: false, message: messageErreur(res, 'Le serveur n’a pas validé la salle.') };
+  }
+
+  // Appelé par la page de salle quand l'énigme est résolue.
+  async function terminerSalle(salle, preuve) {
+    if (!enLigne()) return { ok: true, local: true };
+    return envoyerFin(salle.number, preuve);
+  }
+
+  /* ---------- Synchronisation avec la base ---------- */
+
+  let synchro = null;
+
+  async function synchroniserMaintenant() {
+    if (!enLigne()) return false;
     const joueur = Joueur.id();
     let maj = false;
-    try {
-      const resSolde = await Api.get('solde', { joueur });
-      const soldServeur = resSolde?.donnees?.sold ?? resSolde?.donnees?.solde ?? resSolde?.donnees?.user?.sold;
-      if (resSolde?.ok && Number.isFinite(Number(soldServeur))) {
-        definirSolde(Number(soldServeur));
-        maj = true;
-      }
-    } catch (_err) {
-      // Repli sur le solde local.
+
+    // D'abord les salles terminées hors connexion.
+    for (const [numero, preuve] of Object.entries(attente())) {
+      const res = await envoyerFin(numero, preuve);
+      if (res.ok) maj = true;
     }
 
-    try {
-      const resCartes = await Api.get('cartes', { joueur });
-      const liste = resCartes?.donnees?.cards ?? resCartes?.donnees?.carnet ?? resCartes?.donnees;
-      if (resCartes?.ok && Array.isArray(liste)) {
-        const carnet = liste.map((c) => ({
-          id: c.id ?? c.invention_id,
-          titre: c.titre ?? c.name ?? c.title ?? '',
-          annee: c.annee ?? c.year ?? '',
-          description: c.description ?? '',
-          quantite: c.quantite ?? 1,
-        }));
-        Stockage.ecrire(CLE_CLASSEUR, { carnet });
-        maj = true;
-      }
-    } catch (_err) {
-      // Repli sur le classeur local.
+    const [resSolde, resCartes, resSalles] = await Promise.all(
+      ['solde', 'cartes', 'sallesTerminees'].map((route) => Api.get(route, { joueur }).catch(() => null)),
+    );
+
+    const soldServeur = Number(resSolde?.donnees?.sold ?? resSolde?.donnees?.solde);
+    if (resSolde?.ok && Number.isFinite(soldServeur)) {
+      definirSolde(soldServeur);
+      maj = true;
+    }
+
+    const liste = resCartes?.donnees?.cards ?? resCartes?.donnees?.carnet ?? resCartes?.donnees;
+    if (resCartes?.ok && Array.isArray(liste)) {
+      const carnet = liste.map((c) => ({
+        id: c.id ?? c.invention_id,
+        titre: c.titre ?? c.name ?? c.title ?? '',
+        annee: c.annee ?? c.year ?? '',
+        description: c.description ?? '',
+        quantite: c.quantite ?? 1,
+      }));
+      Stockage.ecrire(CLE_CLASSEUR, { carnet });
+      maj = true;
+    }
+
+    if (resSalles?.ok && Array.isArray(resSalles.donnees)) {
+      resSalles.donnees.forEach((ligne) => {
+        const numero = String(ligne.id ?? ligne.id_room ?? '').padStart(2, '0');
+        const salle = SALLES.find((s) => s.number === numero);
+        if (salle && Progression.marquerResolue(salle.id)) maj = true;
+      });
     }
     return maj;
   }
+
+  // Solde, cartes et salles terminées depuis le serveur. Renvoie true si quelque chose a été lu.
+  function synchroniser() {
+    if (!synchro) {
+      synchro = synchroniserMaintenant()
+        .catch((erreur) => {
+          console.warn('Synchronisation avec le serveur impossible', erreur);
+          return false;
+        })
+        .finally(() => { synchro = null; });
+    }
+    return synchro;
+  }
+
+  /* ---------- Achat ---------- */
 
   async function acheter(id) {
     const carte = cartes().find((c) => String(c.id) === String(id));
@@ -105,16 +193,24 @@ const Magasin = (() => {
     if (carte.possedee) return refus('Cette carte est déjà dans votre classeur.');
     if (solde() < carte.prix) return refus(`Il vous manque ${carte.prix - solde()} bons.`);
 
-    if (Api.adresse('acheter', { joueur: Joueur.id() })) {
+    if (enLigne()) {
+      const inventionId = Number(carte.id);
+      if (!Number.isInteger(inventionId) || inventionId <= 0) {
+        return refus('Le catalogue du serveur n’est pas chargé : rechargez la page.');
+      }
+      let res;
       try {
-        const res = await Api.post('acheter', { invention_id: Number(carte.id) || carte.id }, { joueur: Joueur.id() });
-        if (!res?.ok) return refus(res?.donnees?.message || 'Achat refusé par le serveur.');
-        const soldeServeur = res.donnees?.sold ?? res.donnees?.solde;
-        if (Number.isFinite(Number(soldeServeur))) definirSolde(Number(soldeServeur));
-        else definirSolde(solde() - carte.prix);
+        res = await Api.post('acheter', { invention_id: inventionId }, { joueur: Joueur.id() });
       } catch (_err) {
         return refus('Serveur injoignable pour valider l\'achat.');
       }
+      if (!res?.ok) {
+        // Le serveur sait mieux : solde ou cartes ont pu changer ailleurs.
+        synchroniser();
+        return refus(messageErreur(res, 'Achat refusé par le serveur.'));
+      }
+      const nouveau = Number(res.donnees?.new_sold ?? res.donnees?.sold ?? res.donnees?.solde);
+      definirSolde(Number.isFinite(nouveau) ? nouveau : solde() - carte.prix);
     } else {
       definirSolde(solde() - carte.prix);
     }
@@ -125,8 +221,10 @@ const Magasin = (() => {
     return { ok: true, carte, message: `« ${titre} » rejoint votre classeur.` };
   }
 
-  // Chaque énigme résolue rapporte des bons, une seule fois.
+  // Hors ligne : chaque énigme résolue rapporte des bons, une seule fois.
+  // En ligne, c'est le serveur qui crédite (terminerSalle).
   function recompenser() {
+    if (enLigne()) return;
     const lues = Stockage.lire(CLE_PRIMES, []);
     const deja = Array.isArray(lues) ? lues : [];
     const nouvelles = SALLES.filter((s) => Progression.lire(s.id).resolue && !deja.includes(s.id)).map((s) => s.id);
@@ -145,6 +243,16 @@ const Magasin = (() => {
   });
   recompenser(); // énigmes résolues avant que la boutique existe
 
+  // Les pages attendent « Magasin.pret » : textes de la base (Contenu) puis données du compte.
+  // Une page qui part vers compte.html n'affiche rien.
+  const pret = (typeof Compte !== 'undefined' && Compte.autorise === false)
+    ? new Promise(() => {})
+    : Promise.resolve(typeof Contenu !== 'undefined' ? Contenu.pret : 'local')
+      .then(async (source) => {
+        await synchroniser();
+        return source;
+      });
+
   return {
     solde,
     definirSolde,
@@ -153,6 +261,9 @@ const Magasin = (() => {
     bilan,
     acheter,
     synchroniser,
+    terminerSalle,
+    enLigne,
+    pret,
     prime: reglages.primeEnigme,
   };
 })();

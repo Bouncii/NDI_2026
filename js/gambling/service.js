@@ -88,9 +88,17 @@ const GamblingService = (() => {
     const url = urlJeu(action);
     if (!url) return null;
     const headers = typeof Joueur !== 'undefined' ? { 'x-player-id': Joueur.id() } : {};
-    const res = await Api.requete(url, { methode: 'POST', corps, headers });
+    let res;
+    try {
+      res = await Api.requete(url, { methode: 'POST', corps, headers });
+    } catch (_err) {
+      throw new Error('Serveur injoignable.');
+    }
     if (!res.ok || !res.donnees) {
-      throw new Error(res.donnees?.detail || res.donnees?.message || 'Erreur serveur.');
+      const brut = res.donnees?.error;
+      const message = (typeof brut === 'string' ? brut : brut?.message)
+        || res.donnees?.detail || res.donnees?.message || 'Erreur serveur.';
+      throw new Error(message);
     }
     return res.donnees;
   }
@@ -110,7 +118,7 @@ const GamblingService = (() => {
       const distant = await appelerServeur('slot', { joueur: typeof Joueur !== 'undefined' ? Joueur.id() : null });
       if (distant) {
         const soldeFinal = distant.money ?? distant.solde;
-        if (soldeFinal !== undefined) definirSolde(soldeFinal);
+        definirSolde(solde() - MISE_PRESSE); // le solde du serveur s'affiche à la fin du tirage
         return {
           ok: true,
           distant: true,
@@ -155,7 +163,7 @@ const GamblingService = (() => {
       const distant = await appelerServeur('wheel', { joueur: typeof Joueur !== 'undefined' ? Joueur.id() : null });
       if (distant) {
         const soldeFinal = distant.money ?? distant.solde;
-        if (soldeFinal !== undefined) definirSolde(soldeFinal);
+        definirSolde(solde() - MISE_ROUE);
         return {
           ok: true,
           distant: true,
@@ -236,7 +244,7 @@ const GamblingService = (() => {
       });
       if (distant) {
         const soldeFinal = distant.money ?? distant.solde;
-        if (soldeFinal !== undefined) definirSolde(soldeFinal);
+        definirSolde(solde() - mise);
         return {
           ok: true,
           distant: true,

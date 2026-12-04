@@ -22,6 +22,12 @@
         <span class="btn-nav-retour btn-nav-actif" aria-current="page">BOUTIQUE</span>
         <a class="btn-nav-retour" href="classeur.html">MON CLASSEUR ↗</a>
         <a id="onglet-jeux" class="btn-nav-retour btn-nav-boutique" href="gambling.html">TIRAGES ↗</a>
+        <span class="compte-nav" data-compte hidden>
+          <span class="barre-nav-groupe">
+            <span>JOUEUR : <span data-pseudo></span></span>
+            <button type="button" class="btn-nav-retour" data-deconnexion>DÉCONNEXION</button>
+          </span>
+        </span>
       </div>
     </nav>
 
@@ -57,6 +63,7 @@
   <script src="js/services/stockage.js"></script>
   <script src="js/services/api.js"></script>
   <script src="js/services/joueur.js"></script>
+  <script src="js/services/compte.js"></script>
   <script src="js/progression.js"></script>
   <script src="js/services/navigation.js"></script>
   <script src="js/services/wrapped.js"></script>

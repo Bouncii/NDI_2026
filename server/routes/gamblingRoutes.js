@@ -5,7 +5,7 @@ import {
   evaluateSlot,
   evaluateWheel,
   evaluateRoulette,
-} from "../gamesEngine.js";
+} from "../gameEngine.js";
 import {
   PRIX_CARTE,
   getPlayerMoney,

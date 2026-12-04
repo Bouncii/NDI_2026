@@ -4,13 +4,20 @@
  */
 const Api = (() => {
   const DELAI_DEFAUT = 5000;
+  const CLE_SESSION = 'museum_2046_session'; // écrite par js/services/compte.js
 
   function config() {
     return window.MUSEE_CONFIG ?? {};
   }
 
+  function jeton() {
+    const session = Stockage.lire(CLE_SESSION, null);
+    return typeof session?.token === 'string' && session.token ? session.token : null;
+  }
+
   function entetes(supplement = {}) {
-    return { ...(config().entetes ?? {}), ...supplement };
+    const auth = jeton() ? { Authorization: `Bearer ${jeton()}` } : {};
+    return { ...(config().entetes ?? {}), ...auth, ...supplement };
   }
 
   function disponible() {
@@ -36,7 +43,12 @@ const Api = (() => {
     if (AbortSignal.timeout && ms > 0) options.signal = AbortSignal.timeout(ms);
     if (corps !== null) options.body = typeof corps === 'string' ? corps : JSON.stringify(corps);
 
+    const avecJeton = Boolean(jeton());
     const reponse = await fetch(url, options);
+    // Session refusée par le serveur (expirée ou effacée) : js/services/compte.js reconnecte.
+    if (reponse.status === 401 && avecJeton) {
+      document.dispatchEvent(new CustomEvent('musee:session-expiree'));
+    }
     let donnees = null;
     try {
       const brut = await reponse.text();
@@ -59,5 +71,5 @@ const Api = (() => {
     return requete(url, { ...options, methode: 'POST', corps });
   }
 
-  return { config, entetes, disponible, adresse, requete, get, post };
+  return { config, jeton, entetes, disponible, adresse, requete, get, post };
 })();

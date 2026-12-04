@@ -19,7 +19,7 @@ export const roomController = {
 
   async finish(req, res, next) {
     try {
-      res.json(await roomService.finishRoom(Number(req.params.id), req.body));
+      res.json(await roomService.finishRoom(Number(req.params.id), req.body, req.user));
     } catch (err) {
       next(err);
     }

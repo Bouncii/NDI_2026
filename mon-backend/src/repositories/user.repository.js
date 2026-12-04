@@ -22,12 +22,24 @@ export const userRepository = {
     return rows[0] || null;
   },
 
-  async create({ email, pseudo, time_total = 0, sold = 0 }) {
+  async findByEmailWithHash(email) {
+    const [rows] = await pool.execute(
+      'SELECT id, email, pseudo, time_total, sold, created_at, password_hash FROM users WHERE email = ?',
+      [email]
+    );
+    return rows[0] || null;
+  },
+
+  async create({ email, pseudo, time_total = 0, sold = 0, password_hash = null }) {
     const [result] = await pool.execute(
-      'INSERT INTO users (email, pseudo, time_total, sold) VALUES (?, ?, ?, ?)',
-      [email, pseudo, time_total, sold]
+      'INSERT INTO users (email, pseudo, time_total, sold, password_hash) VALUES (?, ?, ?, ?, ?)',
+      [email, pseudo, time_total, sold, password_hash]
     );
     return this.findById(result.insertId);
+  },
+
+  async updateTimeTotal(userId, seconds) {
+    await pool.execute('UPDATE users SET time_total = ? WHERE id = ?', [seconds, userId]);
   },
 
   async findCardsByUserId(userId) {
@@ -59,6 +71,17 @@ export const userRepository = {
       );
       if (!invention) throw httpError(404, 'Invention introuvable.');
 
+      // Une carte n'est en vente qu'une fois l'énigme de sa salle résolue par le joueur.
+      if (invention.room_id !== null && invention.room_id !== undefined) {
+        const [[roomChecked]] = await conn.execute(
+          'SELECT 1 AS done FROM checked_rooms WHERE id_room = ? AND user_id = ?',
+          [invention.room_id, userId]
+        );
+        if (!roomChecked) {
+          throw httpError(403, `Résolvez d'abord l'énigme de la salle ${String(invention.room_id).padStart(2, '0')}.`);
+        }
+      }
+
       const [[alreadyOwned]] = await conn.execute(
         'SELECT 1 AS owned FROM user_cards WHERE id_user = ? AND id_card = ?',
         [userId, inventionId]
@@ -71,7 +94,7 @@ export const userRepository = {
       const price = Number(invention.price ?? 0);
 
       if (currentSold < price) {
-        throw httpError(400, `Solde insuffisant (${currentSold} € disponibles pour ${price} €).`);
+        throw httpError(400, `Solde insuffisant (${currentSold} bons disponibles pour ${price} bons).`);
       }
 
       const newSold = Math.round((currentSold - price) * 100) / 100;
@@ -115,7 +138,7 @@ export const userRepository = {
       if (newSold < 0) {
         throw httpError(
           400,
-          `Solde insuffisant : impossible de retirer ${Math.abs(amount)} € (solde actuel : ${currentSold} €).`
+          `Solde insuffisant : impossible de retirer ${Math.abs(amount)} bons (solde actuel : ${currentSold} bons).`
         );
       }
 

@@ -51,8 +51,10 @@ const Contenu = (() => {
             title: invention.title ?? invention.name,
             year: invention.year ?? annee(invention.annee),
             annee: annee(invention.annee),
-            // En salle 05, la description d'une invention est la question du souvenir.
+            // En salle 05, la description d'une invention est la question du souvenir : elle ne
+            // remplace pas le texte de la fiche.
             enigme: invention.enigme ?? (numero === '05' ? invention.description : undefined),
+            description: numero === '05' ? undefined : invention.description,
           })),
       };
     });

@@ -94,6 +94,17 @@ const Progression = (() => {
         meilleurMs: Math.round(s.meilleurMs),
       });
     },
+    // Salle terminée sur le compte (base de données) mais pas dans ce navigateur : sans évènement,
+    // le serveur la connaît déjà. Renvoie true si quelque chose a changé.
+    marquerResolue(id) {
+      if (lire(id).resolue) return false;
+      modifier(id, (salle) => {
+        salle.commencee = true;
+        salle.resolue = true;
+        salle.essaiResolu = true;
+      });
+      return true;
+    },
     retablir(id, numero) {
       let nouveau = false;
       const s = modifier(id, (salle) => {

@@ -1,5 +1,5 @@
 /**
- * Identité du joueur (UUID local, pseudo, et future liaison avec POST /api/users).
+ * Identité du joueur : UUID local, remplacé par l'id du compte une fois connecté (js/services/compte.js).
  * Chargé après stockage.js et api.js.
  */
 const Joueur = (() => {
@@ -28,13 +28,11 @@ const Joueur = (() => {
     return fiche;
   }
 
-  // Prêt pour un écran d'inscription / connexion côté back end (routes.inscription).
-  async function enregistrer({ pseudo, email } = {}) {
-    const res = await Api.post('inscription', { pseudo, email });
-    if (!res?.ok || !res.donnees) return { ok: false, joueur: lire() };
-    const idServeur = res.donnees.id ?? res.donnees.user?.id;
-    const fiche = identifier({ id: idServeur, pseudo: pseudo ?? res.donnees.pseudo });
-    return { ok: true, joueur: fiche, donnees: res.donnees };
+  // Inscription côté back end : passe par Compte (js/services/compte.js), qui garde la session.
+  async function enregistrer({ pseudo, email, motDePasse } = {}) {
+    if (typeof Compte === 'undefined') return { ok: false, joueur: lire() };
+    const res = await Compte.inscrire({ pseudo, email, motDePasse });
+    return { ...res, joueur: lire() };
   }
 
   return {

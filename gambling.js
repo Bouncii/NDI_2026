@@ -1,54 +1,49 @@
 const MISE_PRESSE = 10;
-const MISE_ROUE = 50;
+const MISE_ROUE = 20;
 
-let money = MISE_ROUE;
+let money = 50;
 let busy = false;
 let wheelAngle = 0;
 
 const SYMBOLES = [
-  { id: "archive", nom: "ARCHIVE", triple: 90, paire: 25, poids: 24, svg: `<svg viewBox="0 0 48 48" fill="none" stroke="#111111" stroke-width="2.6"><rect x="8" y="10" width="32" height="28"/><line x1="8" y1="19" x2="40" y2="19"/><line x1="18" y1="27" x2="30" y2="27"/></svg>` },
-  { id: "prisme", nom: "PRISME", triple: 110, paire: 30, poids: 20, svg: `<svg viewBox="0 0 48 48" fill="none" stroke="#111111" stroke-width="2.6"><polygon points="24,7 41,39 7,39"/><line x1="24" y1="7" x2="24" y2="39"/></svg>` },
-  { id: "obelisque", nom: "OBÉLISQUE", triple: 135, paire: 35, poids: 18, svg: `<svg viewBox="0 0 48 48" fill="none" stroke="#111111" stroke-width="2.6"><polygon points="24,6 30,15 32,41 16,41 18,15"/><line x1="18" y1="15" x2="30" y2="15"/></svg>` },
-  { id: "sceau", nom: "SCEAU", triple: 160, paire: 45, poids: 15, svg: `<svg viewBox="0 0 48 48" fill="none" stroke="#d92b1e" stroke-width="2.6"><circle cx="24" cy="24" r="16"/><polygon points="24,11 37,24 24,37 11,24"/></svg>` },
-  { id: "astre", nom: "ASTRE", triple: 200, paire: 50, poids: 13, svg: `<svg viewBox="0 0 48 48" fill="none" stroke="#111111" stroke-width="2.6"><circle cx="24" cy="24" r="8" fill="#e3b23c"/><line x1="24" y1="4" x2="24" y2="12"/><line x1="24" y1="36" x2="24" y2="44"/><line x1="4" y1="24" x2="12" y2="24"/><line x1="36" y1="24" x2="44" y2="24"/><line x1="10" y1="10" x2="16" y2="16"/><line x1="32" y1="32" x2="38" y2="38"/><line x1="38" y1="10" x2="32" y2="16"/><line x1="16" y1="32" x2="10" y2="38"/></svg>` },
-  { id: "couronne", nom: "COURONNE", triple: 250, paire: 60, poids: 10, svg: `<svg viewBox="0 0 48 48" fill="none" stroke="#111111" stroke-width="2.6"><polygon points="7,36 10,15 19,25 24,11 29,25 38,15 41,36" fill="#d92b1e"/><line x1="7" y1="40" x2="41" y2="40"/></svg>` }
+  { nom: "ARCHIVE", triple: 90, paire: 25, poids: 24, svg: `<svg viewBox="0 0 48 48" fill="none" stroke="#111111" stroke-width="2.6"><rect x="8" y="10" width="32" height="28"/><line x1="8" y1="19" x2="40" y2="19"/><line x1="18" y1="27" x2="30" y2="27"/></svg>` },
+  { nom: "PRISME", triple: 110, paire: 30, poids: 20, svg: `<svg viewBox="0 0 48 48" fill="none" stroke="#111111" stroke-width="2.6"><polygon points="24,7 41,39 7,39"/><line x1="24" y1="7" x2="24" y2="39"/></svg>` },
+  { nom: "OBÉLISQUE", triple: 135, paire: 35, poids: 18, svg: `<svg viewBox="0 0 48 48" fill="none" stroke="#111111" stroke-width="2.6"><polygon points="24,6 30,15 32,41 16,41 18,15"/><line x1="18" y1="15" x2="30" y2="15"/></svg>` },
+  { nom: "SCEAU", triple: 160, paire: 45, poids: 15, svg: `<svg viewBox="0 0 48 48" fill="none" stroke="#d92b1e" stroke-width="2.6"><circle cx="24" cy="24" r="16"/><polygon points="24,11 37,24 24,37 11,24"/></svg>` },
+  { nom: "ASTRE", triple: 200, paire: 50, poids: 13, svg: `<svg viewBox="0 0 48 48" fill="none" stroke="#111111" stroke-width="2.6"><circle cx="24" cy="24" r="8" fill="#e3b23c"/><line x1="24" y1="4" x2="24" y2="12"/><line x1="24" y1="36" x2="24" y2="44"/><line x1="4" y1="24" x2="12" y2="24"/><line x1="36" y1="24" x2="44" y2="24"/><line x1="10" y1="10" x2="16" y2="16"/><line x1="32" y1="32" x2="38" y2="38"/><line x1="38" y1="10" x2="32" y2="16"/><line x1="16" y1="32" x2="10" y2="38"/></svg>` },
+  { nom: "COURONNE", triple: 250, paire: 60, poids: 10, svg: `<svg viewBox="0 0 48 48" fill="none" stroke="#111111" stroke-width="2.6"><polygon points="7,36 10,15 19,25 24,11 29,25 38,15 41,36" fill="#d92b1e"/><line x1="7" y1="40" x2="41" y2="40"/></svg>` }
 ];
 
+// 12 secteurs : 1 seul +150, 2 secteurs -100, gains (+50 / +20) et relances favorisés
 const SECTEURS_ROUE = [
   { label: "+150", color: "#e3b23c", textColor: "#111111", delta: 150 },
-  { label: "-100", color: "#d92b1e", textColor: "#fff8f5", delta: -100 },
+  { label: "+50", color: "#111111", textColor: "#f3efe6", delta: 50 },
   { label: "+20", color: "#e8e2d5", textColor: "#111111", delta: 20 },
   { label: "RELANCE", color: "#263248", textColor: "#f3efe6", relance: true },
-  { label: "-100", color: "#b82015", textColor: "#fff8f5", delta: -100 },
-  { label: "+50", color: "#111111", textColor: "#f3efe6", delta: 50 },
-  { label: "PERDU", color: "#d8d1c2", textColor: "#111111", delta: 0 },
-  { label: "+20", color: "#dcd5c6", textColor: "#111111", delta: 20 },
   { label: "-100", color: "#d92b1e", textColor: "#fff8f5", delta: -100 },
   { label: "+50", color: "#1c1c1c", textColor: "#f3efe6", delta: 50 },
+  { label: "+20", color: "#dcd5c6", textColor: "#111111", delta: 20 },
   { label: "RELANCE", color: "#1b2436", textColor: "#f3efe6", relance: true },
-  { label: "PERDU", color: "#cfc7b6", textColor: "#111111", delta: 0 }
+  { label: "+50", color: "#111111", textColor: "#f3efe6", delta: 50 },
+  { label: "-100", color: "#b82015", textColor: "#fff8f5", delta: -100 },
+  { label: "+20", color: "#e8e2d5", textColor: "#111111", delta: 20 },
+  { label: "PERDU", color: "#d8d1c2", textColor: "#111111", delta: 0 }
 ];
 
 const $ = (id) => document.getElementById(id);
-const elSolde = $("solde");
-const elPresseStatut = $("presse-statut");
-const elRoueStatut = $("roue-statut");
-const btnSlot = $("btn-slot");
-const btnWheel = $("btn-wheel");
-const btnSecours = $("btn-secours");
-const rouleaux = [$("r0"), $("r1"), $("r2")];
-const wheelCanvas = $("wheel-canvas");
-
 const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 const setMoney = (val) => { money = Math.max(0, Math.round(val)); };
 
+const rouleaux = [$("r0"), $("r1"), $("r2")];
+const wheelCanvas = $("wheel-canvas");
+
 function updateUI() {
   const miseCyl = Math.max(1, Math.floor(Number($("mise-roulette")?.value) || 0));
-  elSolde.textContent = money;
-  btnSlot.disabled = busy || money < MISE_PRESSE;
-  btnWheel.disabled = busy || money < MISE_ROUE;
+  $("solde").textContent = money;
+  $("btn-slot").disabled = busy || money < MISE_PRESSE;
+  $("btn-wheel").disabled = busy || money < MISE_ROUE;
   if ($("btn-roulette")) $("btn-roulette").disabled = busy || money < miseCyl;
-  btnSecours.style.display = money < MISE_PRESSE ? "inline-block" : "none";
+  $("btn-secours").style.display = money < MISE_PRESSE ? "inline-block" : "none";
 }
 
 function setRouleau(el, sym) {
@@ -57,9 +52,9 @@ function setRouleau(el, sym) {
 }
 
 function tirerPondere() {
-  const total = SYMBOLES.reduce((sum, s) => sum + s.poids, 0);
+  const total = SYMBOLES.reduce((s, x) => s + x.poids, 0);
   let r = Math.random() * total;
-  const idx = SYMBOLES.findIndex((s) => (r -= s.poids) <= 0);
+  const idx = SYMBOLES.findIndex((x) => (r -= x.poids) <= 0);
   return idx === -1 ? 0 : idx;
 }
 
@@ -69,7 +64,7 @@ function launchMachine() {
   setMoney(money - MISE_PRESSE);
   updateUI();
   rouleaux.forEach((r) => r.classList.remove("win"));
-  elPresseStatut.textContent = "FRAPPE EN COURS...";
+  $("presse-statut").textContent = "FRAPPE EN COURS...";
 
   const finalIdx = [tirerPondere(), tirerPondere(), tirerPondere()];
   const timer = setInterval(() => rouleaux.forEach((r) => setRouleau(r, SYMBOLES[randInt(0, SYMBOLES.length - 1)])), 65);
@@ -92,7 +87,7 @@ function launchMachine() {
       rouleaux.forEach((r) => r.classList.add("win"));
     }
 
-    elPresseStatut.textContent = statut;
+    $("presse-statut").textContent = statut;
     busy = false;
     updateUI();
   }, 650);
@@ -100,19 +95,18 @@ function launchMachine() {
 
 function drawWheel() {
   const ctx = wheelCanvas.getContext("2d");
-  const size = wheelCanvas.width;
-  const center = size / 2;
-  const radius = center - 6;
+  const cx = wheelCanvas.width / 2;
+  const r = cx - 6;
   const arc = (2 * Math.PI) / SECTEURS_ROUE.length;
 
-  ctx.clearRect(0, 0, size, size);
+  ctx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
   SECTEURS_ROUE.forEach((sec, i) => {
     const start = -Math.PI / 2 - arc / 2 + i * arc;
     const end = start + arc;
 
     ctx.beginPath();
-    ctx.moveTo(center, center);
-    ctx.arc(center, center, radius, start, end);
+    ctx.moveTo(cx, cx);
+    ctx.arc(cx, cx, r, start, end);
     ctx.closePath();
     ctx.fillStyle = sec.color;
     ctx.fill();
@@ -121,17 +115,17 @@ function drawWheel() {
     ctx.stroke();
 
     ctx.save();
-    ctx.translate(center, center);
+    ctx.translate(cx, cx);
     ctx.rotate(start + arc / 2);
     ctx.textAlign = "right";
     ctx.fillStyle = sec.textColor;
     ctx.font = "700 12.5px 'Space Mono', monospace";
-    ctx.fillText(sec.label, radius - 14, 4);
+    ctx.fillText(sec.label, r - 14, 4);
     ctx.restore();
   });
 
   ctx.beginPath();
-  ctx.arc(center, center, 22, 0, Math.PI * 2);
+  ctx.arc(cx, cx, 22, 0, Math.PI * 2);
   ctx.fillStyle = "#e8e2d5";
   ctx.fill();
   ctx.lineWidth = 2.5;
@@ -141,7 +135,7 @@ function drawWheel() {
 
 function spinWheelStep(depth, done) {
   if (depth >= 5) {
-    elRoueStatut.textContent = "LIMITE DE 5 RELANCES ATTEINTE";
+    $("roue-statut").textContent = "LIMITE DE 5 RELANCES ATTEINTE";
     return done();
   }
 
@@ -153,15 +147,15 @@ function spinWheelStep(depth, done) {
 
   wheelAngle += ((target - current + 360) % 360) + 360 * 5;
   wheelCanvas.style.transform = `rotate(${wheelAngle}deg)`;
-  elRoueStatut.textContent = "ROTATION EN COURS...";
+  $("roue-statut").textContent = "ROTATION EN COURS...";
 
   setTimeout(() => {
     if (sec.relance) {
-      elRoueStatut.textContent = "RELANCE GRATUITE EN COURS...";
+      $("roue-statut").textContent = "RELANCE GRATUITE EN COURS...";
       return setTimeout(() => spinWheelStep(depth + 1, done), 600);
     }
     setMoney(money + sec.delta);
-    elRoueStatut.textContent = sec.delta > 0
+    $("roue-statut").textContent = sec.delta > 0
       ? `CRAN VERROUILLÉ : +${sec.delta} BONS`
       : sec.delta < 0
         ? "CRAN PÉNALITÉ : -100 (PLANCHER 0)"
@@ -179,12 +173,8 @@ function launchFortuneWheel() {
 }
 
 const rouletteCallable = (() => {
-  const CYLINDRE = [
-    0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10,
-    5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26
-  ];
+  const CYLINDRE = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
   const ROUGES = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
-
   let pari = { type: "rouge", valeur: "rouge" };
   let ballAngle = 0;
 
@@ -195,13 +185,12 @@ const rouletteCallable = (() => {
     const canvas = $("roulette-canvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    const size = canvas.width;
-    const cx = size / 2;
+    const cx = canvas.width / 2;
     const rOut = cx - 3;
     const rIn = rOut - 34;
     const arc = (2 * Math.PI) / CYLINDRE.length;
 
-    ctx.clearRect(0, 0, size, size);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     CYLINDRE.forEach((num, i) => {
       const start = -Math.PI / 2 - arc / 2 + i * arc;
       const end = start + arc;
@@ -258,10 +247,9 @@ const rouletteCallable = (() => {
   };
 
   const syncSelection = () => {
-    const statut = $("roulette-statut");
     document.querySelectorAll(".btn-pari").forEach((b) => b.classList.toggle("actif", pari.type === b.dataset.pari));
     document.querySelectorAll(".btn-num").forEach((b) => b.classList.toggle("actif", pari.type === "numero" && Number(b.dataset.num) === pari.valeur));
-    if (statut) statut.textContent = `PARI ACTIF : ${pari.type === "numero" ? `NUMÉRO ${pari.valeur}` : pari.valeur.toUpperCase()}`;
+    if ($("roulette-statut")) $("roulette-statut").textContent = `PARI ACTIF : ${pari.type === "numero" ? `NUMÉRO ${pari.valeur}` : pari.valeur.toUpperCase()}`;
   };
 
   const initGrille = () => {
@@ -306,18 +294,14 @@ const rouletteCallable = (() => {
   };
 
   const lancer = (onFinish) => {
-    const inputMise = $("mise-roulette");
-    const statut = $("roulette-statut");
-    const orbite = $("bille-orbite");
-    const billeNum = $("bille-num");
-    const mise = Math.max(1, Math.floor(Number(inputMise?.value) || 0));
+    const mise = Math.max(1, Math.floor(Number($("mise-roulette")?.value) || 0));
     if (busy || money < mise) return;
 
     busy = true;
     setMoney(money - mise);
     updateUI();
-    if (statut) statut.textContent = "LA BILLE TOURNE (0–36)...";
-    if (billeNum) billeNum.textContent = "…";
+    if ($("roulette-statut")) $("roulette-statut").textContent = "LA BILLE TOURNE (0–36)...";
+    if ($("bille-num")) $("bille-num").textContent = "…";
 
     const num = randInt(0, 36);
     const idx = CYLINDRE.indexOf(num);
@@ -326,13 +310,13 @@ const rouletteCallable = (() => {
     const currentMod = ((ballAngle % 360) + 360) % 360;
 
     ballAngle += ((targetDeg - currentMod + 360) % 360) + 360 * 5;
-    if (orbite) orbite.style.transform = `rotate(${ballAngle}deg)`;
+    if ($("bille-orbite")) $("bille-orbite").style.transform = `rotate(${ballAngle}deg)`;
 
     setTimeout(() => {
-      if (billeNum) billeNum.textContent = String(num);
+      if ($("bille-num")) $("bille-num").textContent = String(num);
       const res = evaluer(num, mise);
       if (res.gain > 0) setMoney(money + res.gain);
-      if (statut) statut.textContent = res.texte;
+      if ($("roulette-statut")) $("roulette-statut").textContent = res.texte;
       busy = false;
       updateUI();
       if (typeof onFinish === "function") onFinish(res);
@@ -359,7 +343,7 @@ setRouleau(rouleaux[1], SYMBOLES[1]);
 setRouleau(rouleaux[2], SYMBOLES[3]);
 drawWheel();
 
-btnSlot.addEventListener("click", launchMachine);
-btnWheel.addEventListener("click", launchFortuneWheel);
-btnSecours.addEventListener("click", () => { setMoney(money + 50); updateUI(); });
+$("btn-slot").addEventListener("click", launchMachine);
+$("btn-wheel").addEventListener("click", launchFortuneWheel);
+$("btn-secours").addEventListener("click", () => { setMoney(money + 50); updateUI(); });
 updateUI();

@@ -8,14 +8,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="gambling.css" />
-  <script src="gambling.js" defer></script>
 </head>
 <body>
   <div class="cadre-general">
     <header class="bandeau-titre">
       <div class="col-cote">
         <span>NDI // ARCHIVE 09</span>
-        <span>SOLDE PLANCHER : 0</span>
+        <span>PLANCHER : 0</span>
       </div>
       <h1>TIRAGES<br><em>DU MUSÉE</em></h1>
       <div class="compteur-brut">
@@ -26,107 +25,72 @@
     </header>
 
     <main class="grille-triple">
-      <!-- POSTE 01 : PRESSE À RELIQUES -->
       <section class="poste">
         <div>
           <div class="poste-entete">
             <span class="num">N° 01</span>
             <h2>PRESSE À RELIQUES</h2>
           </div>
-
-          <p class="mention-regles">
-            MISE : <b>10</b> — TRIPLÉ : <b>+90 À +250</b> / PAIRE : <b>+25 À +60</b>
-          </p>
-
+          <p class="mention-regles">MISE : <b>10</b> — TRIPLÉ : <b>+90 À +250</b> / PAIRE : <b>+25 À +60</b></p>
           <div class="rouleaux" aria-live="polite">
-            <div class="rouleau" id="r0">
-              <div class="sym-art"></div>
-              <span class="sym-nom">ARCHIVE</span>
-            </div>
-            <div class="rouleau" id="r1">
-              <div class="sym-art"></div>
-              <span class="sym-nom">PRISME</span>
-            </div>
-            <div class="rouleau" id="r2">
-              <div class="sym-art"></div>
-              <span class="sym-nom">SCEAU</span>
-            </div>
+            <div class="rouleau" id="r0"><div class="sym-art"></div><span class="sym-nom"></span></div>
+            <div class="rouleau" id="r1"><div class="sym-art"></div><span class="sym-nom"></span></div>
+            <div class="rouleau" id="r2"><div class="sym-art"></div><span class="sym-nom"></span></div>
           </div>
-
           <div class="legende-symboles" id="legende-symboles"></div>
         </div>
-
         <div>
           <div class="resultat-poste" id="presse-statut">PRESSE PRÊTE — MISE 10 BONS</div>
           <button type="button" class="btn-action btn-presse" id="btn-slot">ACTIONNER LA PRESSE (-10)</button>
         </div>
       </section>
 
-      <!-- POSTE 02 : DISQUE DES LOTS -->
       <section class="poste">
         <div>
           <div class="poste-entete">
             <span class="num">N° 02</span>
             <h2>DISQUE DES LOTS</h2>
           </div>
-
-          <p class="mention-regles">
-            MISE : <b>50 BONS</b> — 1 SECTEUR <b>+150</b> CONTRE 3 SECTEURS <b>-100</b>.
-          </p>
-
+          <p class="mention-regles">MISE : <b>20</b> — 1 SECTEUR <b>+150</b>, 2 SECTEURS <b>-100</b>, GAINS FRÉQUENTS.</p>
           <div class="roue-zone">
             <div class="roue-wrapper">
               <div class="roue-pointeur" title="Index de lecture">▼</div>
               <canvas id="wheel-canvas" width="340" height="340"></canvas>
             </div>
-            <div class="resultat-poste" id="roue-statut">DISQUE AU REPOS — MISE 50 BONS</div>
+            <div class="resultat-poste" id="roue-statut">DISQUE AU REPOS — MISE 20 BONS</div>
           </div>
         </div>
-
-        <button type="button" class="btn-action btn-disque" id="btn-wheel">MISER 50 & TOURNER</button>
+        <button type="button" class="btn-action btn-disque" id="btn-wheel">MISER 20 & TOURNER</button>
       </section>
 
-      <!-- POSTE 03 : CYLINDRE 0–36 -->
       <section class="poste">
         <div>
           <div class="poste-entete">
             <span class="num">N° 03</span>
             <h2>CYLINDRE 0–36</h2>
           </div>
-
-          <p class="mention-regles">
-            NUMÉRO : <b>x12</b> (<b>x15</b> SUR <b>0</b>) / ROUGE, NOIR, PAIR, IMPAIR : <b>x2</b>
-          </p>
-
+          <p class="mention-regles">NUMÉRO : <b>x12</b> (<b>x15</b> SUR <b>0</b>) / ROUGE, NOIR, PAIR, IMPAIR : <b>x2</b></p>
           <div class="cylindre-visuel">
             <div class="cylindre-cadre">
               <canvas id="roulette-canvas" width="240" height="240"></canvas>
-              <div class="bille-orbite" id="bille-orbite">
-                <span class="bille" id="bille-roulette"></span>
-              </div>
-              <div class="cylindre-centre">
-                <span class="bille-num" id="bille-num">—</span>
-              </div>
+              <div class="bille-orbite" id="bille-orbite"><span class="bille"></span></div>
+              <div class="cylindre-centre"><span class="bille-num" id="bille-num">—</span></div>
             </div>
           </div>
-
           <div class="roulette-table">
             <div class="mise-ligne">
               <label for="mise-roulette">MISE :</label>
               <input type="number" id="mise-roulette" min="1" step="1" value="20" />
             </div>
-
             <div class="paris-externes">
               <button type="button" class="btn-pari" data-pari="rouge">ROUGE</button>
               <button type="button" class="btn-pari" data-pari="noir">NOIR</button>
               <button type="button" class="btn-pari" data-pari="pair">PAIR</button>
               <button type="button" class="btn-pari" data-pari="impair">IMPAIR</button>
             </div>
-
             <div class="grille-numeros" id="grille-numeros"></div>
           </div>
         </div>
-
         <div>
           <div class="resultat-poste" id="roulette-statut">PARI ACTIF : ROUGE</div>
           <button type="button" class="btn-action btn-cylindre" id="btn-roulette">LANCER LE CYLINDRE</button>
@@ -135,6 +99,6 @@
     </main>
   </div>
 
-  <script src="script.js"></script>
+  <script src="gambling.js"></script>
 </body>
 </html>

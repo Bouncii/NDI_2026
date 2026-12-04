@@ -7,26 +7,18 @@
   --ocre: #e3b23c;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   padding: 1.75rem 1rem 3rem;
-  background-color: var(--papier);
-  background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1px, transparent 0);
-  background-size: 16px 16px;
+  background: var(--papier) radial-gradient(rgba(17, 17, 17, 0.14) 1px, transparent 0) 0 0 / 16px 16px;
   color: var(--encre);
   font-family: "Space Grotesk", system-ui, sans-serif;
 }
 
-.cadre-general {
-  max-width: 1280px;
-  margin: 0 auto;
-}
+.cadre-general { max-width: 1280px; margin: 0 auto; }
 
-/* --- Bandeau supérieur --- */
 .bandeau-titre {
   display: grid;
   grid-template-columns: 170px 1fr 235px;
@@ -58,10 +50,7 @@ body {
   text-transform: uppercase;
 }
 
-.bandeau-titre h1 em {
-  font-style: italic;
-  color: var(--vermillon);
-}
+.bandeau-titre h1 em { font-style: italic; color: var(--vermillon); }
 
 .compteur-brut {
   border-left: 2px solid var(--encre);
@@ -74,20 +63,8 @@ body {
   gap: 0.45rem;
 }
 
-.compteur-brut .etiquette {
-  font-family: "Space Mono", monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  color: var(--ocre);
-}
-
-.compteur-brut .chiffre {
-  font-family: "Space Mono", monospace;
-  font-size: 2.35rem;
-  font-weight: 700;
-  line-height: 1;
-  text-align: right;
-}
+.compteur-brut .etiquette { font-family: "Space Mono", monospace; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--ocre); }
+.compteur-brut .chiffre { font-family: "Space Mono", monospace; font-size: 2.35rem; font-weight: 700; line-height: 1; text-align: right; }
 
 .btn-secours {
   border: 1px solid var(--ocre);
@@ -100,19 +77,9 @@ body {
   padding: 0.32rem 0.5rem;
   cursor: pointer;
 }
+.btn-secours:hover { background: var(--ocre); color: var(--encre); }
 
-.btn-secours:hover {
-  background: var(--ocre);
-  color: var(--encre);
-}
-
-/* --- Grille des 3 postes --- */
-.grille-triple {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 2rem;
-  align-items: stretch;
-}
+.grille-triple { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; align-items: stretch; }
 
 .poste {
   border: 2px solid var(--encre);
@@ -133,41 +100,13 @@ body {
   margin-bottom: 0.85rem;
 }
 
-.poste-entete .num {
-  font-family: "Space Mono", monospace;
-  font-size: 0.8rem;
-  font-weight: 700;
-  background: var(--vermillon);
-  color: #fff8f5;
-  padding: 0.2rem 0.5rem;
-}
+.poste-entete .num { font-family: "Space Mono", monospace; font-size: 0.8rem; font-weight: 700; background: var(--vermillon); color: #fff8f5; padding: 0.2rem 0.5rem; }
+.poste-entete h2 { margin: 0; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.04em; }
 
-.poste-entete h2 {
-  margin: 0;
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
+.mention-regles { margin: 0 0 1.15rem; font-family: "Space Mono", monospace; font-size: 0.72rem; line-height: 1.5; color: var(--encre-douce); }
+.mention-regles b { color: var(--encre); }
 
-.mention-regles {
-  margin: 0 0 1.15rem;
-  font-family: "Space Mono", monospace;
-  font-size: 0.72rem;
-  line-height: 1.5;
-  color: var(--encre-douce);
-}
-
-.mention-regles b {
-  color: var(--encre);
-}
-
-/* --- Poste 01 : Rouleaux & Gravures SVG --- */
-.rouleaux {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.65rem;
-  margin-bottom: 1rem;
-}
+.rouleaux { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; margin-bottom: 1rem; }
 
 .rouleau {
   background: #f4efe4;
@@ -180,41 +119,12 @@ body {
   padding: 0.45rem;
   transition: transform 0.12s steps(2), background-color 0.15s ease;
 }
+.rouleau .sym-art { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+.rouleau .sym-art svg { width: 42px; height: 42px; }
+.rouleau .sym-nom { font-family: "Space Mono", monospace; font-size: 0.66rem; font-weight: 700; margin-top: 0.45rem; letter-spacing: 0.05em; }
+.rouleau.win { background: var(--ocre); transform: translate(-3px, -3px); box-shadow: 3px 3px 0 var(--encre); }
 
-.rouleau .sym-art {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.rouleau .sym-art svg {
-  width: 42px;
-  height: 42px;
-}
-
-.rouleau .sym-nom {
-  font-family: "Space Mono", monospace;
-  font-size: 0.66rem;
-  font-weight: 700;
-  margin-top: 0.45rem;
-  letter-spacing: 0.05em;
-}
-
-.rouleau.win {
-  background: var(--ocre);
-  transform: translate(-3px, -3px);
-  box-shadow: 3px 3px 0 var(--encre);
-}
-
-.legende-symboles {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.35rem;
-  margin-bottom: 1rem;
-}
-
+.legende-symboles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.35rem; margin-bottom: 1rem; }
 .badge-sym {
   display: flex;
   align-items: center;
@@ -226,95 +136,20 @@ body {
   border: 1px solid rgba(17, 17, 17, 0.35);
   background: var(--papier-fonce);
 }
+.badge-sym-gauche { display: flex; align-items: center; gap: 0.35rem; font-weight: 700; }
+.badge-sym-gauche svg { width: 14px; height: 14px; flex-shrink: 0; }
+.badge-sym-cote { color: var(--vermillon); font-weight: 700; }
 
-.badge-sym-gauche {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-weight: 700;
-}
+.roue-zone { display: flex; flex-direction: column; align-items: center; margin-bottom: 1rem; }
+.roue-wrapper { position: relative; width: 264px; height: 264px; display: flex; align-items: center; justify-content: center; }
+.roue-pointeur { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); z-index: 4; font-size: 1.4rem; line-height: 1; color: var(--vermillon); text-shadow: 0 2px 0 var(--encre); }
+#wheel-canvas { width: 264px; height: 264px; border-radius: 50%; border: 3px solid var(--encre); transition: transform 2.4s cubic-bezier(0.14, 0.88, 0.22, 1); }
 
-.badge-sym-gauche svg {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-}
+.cylindre-visuel { display: flex; justify-content: center; margin-bottom: 0.85rem; }
+.cylindre-cadre { position: relative; width: 204px; height: 204px; display: flex; align-items: center; justify-content: center; }
+#roulette-canvas { width: 204px; height: 204px; border-radius: 50%; border: 2px solid var(--encre); background: #f4efe4; }
 
-.badge-sym-cote {
-  color: var(--vermillon);
-  font-weight: 700;
-}
-
-/* --- Poste 02 : Disque --- */
-.roue-zone {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 1rem;
-}
-
-.roue-wrapper {
-  position: relative;
-  width: 264px;
-  height: 264px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.roue-pointeur {
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 4;
-  font-size: 1.4rem;
-  line-height: 1;
-  color: var(--vermillon);
-  text-shadow: 0 2px 0 var(--encre);
-}
-
-#wheel-canvas {
-  width: 264px;
-  height: 264px;
-  border-radius: 50%;
-  border: 3px solid var(--encre);
-  transition: transform 2.4s cubic-bezier(0.14, 0.88, 0.22, 1);
-}
-
-/* --- Poste 03 : Cylindre 0–36 & bille --- */
-.cylindre-visuel {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 0.85rem;
-}
-
-.cylindre-cadre {
-  position: relative;
-  width: 204px;
-  height: 204px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-#roulette-canvas {
-  width: 204px;
-  height: 204px;
-  border-radius: 50%;
-  border: 2px solid var(--encre);
-  background: #f4efe4;
-}
-
-.bille-orbite {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  pointer-events: none;
-  transform: rotate(0deg);
-  transition: transform 2.2s cubic-bezier(0.14, 0.88, 0.22, 1);
-}
-
+.bille-orbite { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; transform: rotate(0deg); transition: transform 2.2s cubic-bezier(0.14, 0.88, 0.22, 1); }
 .bille {
   position: absolute;
   top: 15px;
@@ -328,114 +163,24 @@ body {
   box-shadow: 0 0 0 1px var(--ocre);
 }
 
-.cylindre-centre {
-  position: absolute;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--papier);
-  border: 2px solid var(--encre);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 3;
-}
+.cylindre-centre { position: absolute; width: 64px; height: 64px; border-radius: 50%; background: var(--papier); border: 2px solid var(--encre); display: flex; align-items: center; justify-content: center; z-index: 3; }
+.bille-num { font-family: "Space Mono", monospace; font-size: 1.2rem; font-weight: 700; color: var(--encre); }
 
-.bille-num {
-  font-family: "Space Mono", monospace;
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--encre);
-}
+.roulette-table { margin-bottom: 0.9rem; }
+.mise-ligne { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.65rem; font-family: "Space Mono", monospace; font-size: 0.74rem; font-weight: 700; }
+.mise-ligne input { width: 105px; padding: 0.35rem 0.5rem; border: 2px solid var(--encre); background: #f4efe4; color: var(--encre); font-family: "Space Mono", monospace; font-size: 0.85rem; font-weight: 700; }
 
-.roulette-table {
-  margin-bottom: 0.9rem;
-}
+.paris-externes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.35rem; margin-bottom: 0.55rem; }
+.btn-pari { border: 2px solid var(--encre); background: #f4efe4; color: var(--encre); font-family: "Space Mono", monospace; font-size: 0.7rem; font-weight: 700; padding: 0.4rem; cursor: pointer; }
+.btn-pari.actif { background: var(--encre); color: var(--papier); }
 
-.mise-ligne {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.65rem;
-  font-family: "Space Mono", monospace;
-  font-size: 0.74rem;
-  font-weight: 700;
-}
+.grille-numeros { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.2rem; }
+.btn-num { border: 1px solid var(--encre); font-family: "Space Mono", monospace; font-size: 0.65rem; font-weight: 700; padding: 0.3rem 0; cursor: pointer; background: #f4efe4; color: var(--encre); }
+.btn-num.zero { grid-column: 1 / -1; background: #2f5d3a; color: #f4efe4; }
+.btn-num.rouge { background: var(--vermillon); color: #fff8f5; }
+.btn-num.noir { background: var(--encre); color: var(--papier); }
+.btn-num.actif { outline: 2px solid var(--ocre); box-shadow: inset 0 0 0 2px var(--ocre); }
 
-.mise-ligne input {
-  width: 105px;
-  padding: 0.35rem 0.5rem;
-  border: 2px solid var(--encre);
-  background: #f4efe4;
-  color: var(--encre);
-  font-family: "Space Mono", monospace;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.paris-externes {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.35rem;
-  margin-bottom: 0.55rem;
-}
-
-.btn-pari {
-  border: 2px solid var(--encre);
-  background: #f4efe4;
-  color: var(--encre);
-  font-family: "Space Mono", monospace;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 0.4rem;
-  cursor: pointer;
-}
-
-.btn-pari.actif {
-  background: var(--encre);
-  color: var(--papier);
-}
-
-.grille-numeros {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 0.2rem;
-}
-
-.btn-num {
-  border: 1px solid var(--encre);
-  font-family: "Space Mono", monospace;
-  font-size: 0.65rem;
-  font-weight: 700;
-  padding: 0.3rem 0;
-  cursor: pointer;
-  background: #f4efe4;
-  color: var(--encre);
-}
-
-.btn-num.zero {
-  grid-column: 1 / -1;
-  background: #2f5d3a;
-  color: #f4efe4;
-}
-
-.btn-num.rouge {
-  background: var(--vermillon);
-  color: #fff8f5;
-}
-
-.btn-num.noir {
-  background: var(--encre);
-  color: var(--papier);
-}
-
-.btn-num.actif {
-  outline: 2px solid var(--ocre);
-  box-shadow: inset 0 0 0 2px var(--ocre);
-}
-
-/* --- Statut & Boutons --- */
 .resultat-poste {
   margin-top: 0.75rem;
   margin-bottom: 0.75rem;
@@ -466,50 +211,15 @@ body {
   box-shadow: 4px 4px 0 var(--encre);
   transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
-
-.btn-action:hover:not(:disabled) {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--encre);
-}
-
-.btn-action:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--encre);
-}
-
-.btn-presse {
-  background: var(--vermillon);
-  color: #fff8f5;
-}
-
-.btn-disque {
-  background: var(--ocre);
-  color: var(--encre);
-}
-
-.btn-cylindre {
-  background: var(--encre);
-  color: var(--papier);
-}
-
-.btn-action:disabled {
-  opacity: 0.38;
-  cursor: not-allowed;
-  box-shadow: none;
-}
+.btn-action:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--encre); }
+.btn-action:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--encre); }
+.btn-presse { background: var(--vermillon); color: #fff8f5; }
+.btn-disque { background: var(--ocre); color: var(--encre); }
+.btn-cylindre { background: var(--encre); color: var(--papier); }
+.btn-action:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none; }
 
 @media (max-width: 820px) {
-  .bandeau-titre {
-    grid-template-columns: 1fr;
-  }
-  .col-cote,
-  .compteur-brut {
-    border: none;
-    border-top: 2px solid var(--encre);
-  }
-  .col-cote {
-    border-top: none;
-    border-bottom: 2px solid var(--encre);
-    flex-direction: row;
-  }
+  .bandeau-titre { grid-template-columns: 1fr; }
+  .col-cote, .compteur-brut { border: none; border-top: 2px solid var(--encre); }
+  .col-cote { border-top: none; border-bottom: 2px solid var(--encre); flex-direction: row; }
 }

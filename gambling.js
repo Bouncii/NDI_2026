@@ -43,10 +43,12 @@ const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 const setMoney = (val) => { money = Math.max(0, Math.round(val)); };
 
 function updateUI() {
+  const miseCyl = Math.max(1, Math.floor(Number($("mise-roulette")?.value) || 0));
   elSolde.textContent = money;
   btnSlot.disabled = busy || money < MISE_PRESSE;
   btnWheel.disabled = busy || money < MISE_ROUE;
-  btnSecours.style.display = money < MISE_ROUE ? "inline-block" : "none";
+  if ($("btn-roulette")) $("btn-roulette").disabled = busy || money < miseCyl;
+  btnSecours.style.display = money < MISE_PRESSE ? "inline-block" : "none";
 }
 
 function setRouleau(el, sym) {
@@ -175,6 +177,175 @@ function launchFortuneWheel() {
   updateUI();
   spinWheelStep(0, () => { busy = false; updateUI(); });
 }
+
+const rouletteCallable = (() => {
+  const CYLINDRE = [
+    0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10,
+    5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26
+  ];
+  const ROUGES = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
+
+  let pari = { type: "rouge", valeur: "rouge" };
+  let ballAngle = 0;
+
+  const couleur = (n) => (n === 0 ? "vert" : ROUGES.has(n) ? "rouge" : "noir");
+  const fillOf = (c) => (c === "vert" ? "#2f5d3a" : c === "rouge" ? "#d92b1e" : "#111111");
+
+  const drawCylindre = () => {
+    const canvas = $("roulette-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const size = canvas.width;
+    const cx = size / 2;
+    const rOut = cx - 3;
+    const rIn = rOut - 34;
+    const arc = (2 * Math.PI) / CYLINDRE.length;
+
+    ctx.clearRect(0, 0, size, size);
+    CYLINDRE.forEach((num, i) => {
+      const start = -Math.PI / 2 - arc / 2 + i * arc;
+      const end = start + arc;
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cx);
+      ctx.arc(cx, cx, rOut, start, end);
+      ctx.arc(cx, cx, rIn, end, start, true);
+      ctx.closePath();
+      ctx.fillStyle = fillOf(couleur(num));
+      ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "#e8e2d5";
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx, cx);
+      ctx.rotate(start + arc / 2);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fff8f5";
+      ctx.font = "700 9px 'Space Mono', monospace";
+      ctx.fillText(String(num), rOut - 12, 3);
+      ctx.restore();
+    });
+
+    ctx.beginPath();
+    ctx.arc(cx, cx, rIn, 0, Math.PI * 2);
+    ctx.fillStyle = "#dcd4c3";
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#111111";
+    ctx.stroke();
+  };
+
+  const evaluer = (num, mise) => {
+    const coul = couleur(num);
+    const parite = num === 0 ? "zero" : num % 2 === 0 ? "pair" : "impair";
+
+    if (pari.type === "numero") {
+      if (num === pari.valeur) {
+        const mult = num === 0 ? 15 : 12;
+        return { gain: mise * mult, texte: `BILLE SUR ${num} (${coul.toUpperCase()}) : +${mise * mult} (x${mult})` };
+      }
+      return { gain: 0, texte: `BILLE SUR ${num} (${coul.toUpperCase()}) : PERDU (-${mise})` };
+    }
+    if (pari.type === "rouge" || pari.type === "noir") {
+      return coul === pari.type
+        ? { gain: mise * 2, texte: `BILLE SUR ${num} (${coul.toUpperCase()}) : +${mise * 2} (x2)` }
+        : { gain: 0, texte: `BILLE SUR ${num} (${coul.toUpperCase()}) : PERDU (-${mise})` };
+    }
+    return parite === pari.type
+      ? { gain: mise * 2, texte: `BILLE SUR ${num} (${parite.toUpperCase()}) : +${mise * 2} (x2)` }
+      : { gain: 0, texte: `BILLE SUR ${num} (${parite.toUpperCase()}) : PERDU (-${mise})` };
+  };
+
+  const syncSelection = () => {
+    const statut = $("roulette-statut");
+    document.querySelectorAll(".btn-pari").forEach((b) => b.classList.toggle("actif", pari.type === b.dataset.pari));
+    document.querySelectorAll(".btn-num").forEach((b) => b.classList.toggle("actif", pari.type === "numero" && Number(b.dataset.num) === pari.valeur));
+    if (statut) statut.textContent = `PARI ACTIF : ${pari.type === "numero" ? `NUMÉRO ${pari.valeur}` : pari.valeur.toUpperCase()}`;
+  };
+
+  const initGrille = () => {
+    const grille = $("grille-numeros");
+    if (!grille || grille.dataset.ready) return;
+    grille.dataset.ready = "1";
+
+    const frag = document.createDocumentFragment();
+    const z = document.createElement("button");
+    z.type = "button";
+    z.className = "btn-num zero";
+    z.dataset.num = "0";
+    z.textContent = "0 (VERT)";
+    frag.appendChild(z);
+
+    for (let n = 1; n <= 36; n++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `btn-num ${couleur(n)}`;
+      b.dataset.num = String(n);
+      b.textContent = String(n);
+      frag.appendChild(b);
+    }
+    grille.appendChild(frag);
+
+    grille.addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-num");
+      if (!btn || busy) return;
+      pari = { type: "numero", valeur: Number(btn.dataset.num) };
+      syncSelection();
+    });
+
+    document.querySelectorAll(".btn-pari").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (busy) return;
+        pari = { type: btn.dataset.pari, valeur: btn.dataset.pari };
+        syncSelection();
+      });
+    });
+
+    syncSelection();
+  };
+
+  const lancer = (onFinish) => {
+    const inputMise = $("mise-roulette");
+    const statut = $("roulette-statut");
+    const orbite = $("bille-orbite");
+    const billeNum = $("bille-num");
+    const mise = Math.max(1, Math.floor(Number(inputMise?.value) || 0));
+    if (busy || money < mise) return;
+
+    busy = true;
+    setMoney(money - mise);
+    updateUI();
+    if (statut) statut.textContent = "LA BILLE TOURNE (0–36)...";
+    if (billeNum) billeNum.textContent = "…";
+
+    const num = randInt(0, 36);
+    const idx = CYLINDRE.indexOf(num);
+    const sliceDeg = 360 / CYLINDRE.length;
+    const targetDeg = (idx * sliceDeg) % 360;
+    const currentMod = ((ballAngle % 360) + 360) % 360;
+
+    ballAngle += ((targetDeg - currentMod + 360) % 360) + 360 * 5;
+    if (orbite) orbite.style.transform = `rotate(${ballAngle}deg)`;
+
+    setTimeout(() => {
+      if (billeNum) billeNum.textContent = String(num);
+      const res = evaluer(num, mise);
+      if (res.gain > 0) setMoney(money + res.gain);
+      if (statut) statut.textContent = res.texte;
+      busy = false;
+      updateUI();
+      if (typeof onFinish === "function") onFinish(res);
+    }, 2250);
+  };
+
+  drawCylindre();
+  initGrille();
+  $("btn-roulette")?.addEventListener("click", () => lancer());
+  $("mise-roulette")?.addEventListener("input", updateUI);
+
+  return lancer;
+})();
 
 $("legende-symboles").innerHTML = SYMBOLES.map((s) => `
   <div class="badge-sym">

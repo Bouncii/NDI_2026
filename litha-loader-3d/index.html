@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Litha Espresso : le loader</title>
+  <link rel="icon" href="data:," />
+  <!-- Polices du musée : le loader les reprend quand la page les charge. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="loader/popup.css" />
+  <link rel="stylesheet" href="loader/machine.css" />
+  <style>
+    /* Style de la page de démo seulement, pas du loader. */
+    * { box-sizing: border-box; }
+
+    body {
+      display: grid;
+      place-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px 16px;
+      background: radial-gradient(circle at top, #27211d 0%, #141210 75%);
+      color: #241410;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      text-align: center;
+    }
+
+    main {
+      width: min(500px, 100%);
+      padding: 28px;
+      border-radius: 18px;
+      background: #f7ebd9;
+      box-shadow:
+        inset 0 0 0 8px #f7ebd9,
+        inset 0 0 0 9.5px #cbb79d,
+        0 24px 60px rgb(0 0 0 / 0.5);
+    }
+
+    h1 { margin: 0 0 6px; }
+    .sous-titre { margin: 0 0 20px; color: #5a4236; }
+
+    .reglages {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .champ {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #4a3328;
+    }
+
+    .champ select {
+      padding: 8px 10px;
+      border: 1.5px solid #cbb79d;
+      border-radius: 10px;
+      background: #fff9f0;
+      color: #241410;
+      font: inherit;
+    }
+
+    .champ input[type="color"] {
+      width: 100%;
+      height: 38px;
+      padding: 2px;
+      border: 1.5px solid #cbb79d;
+      border-radius: 10px;
+      background: #fff9f0;
+      cursor: pointer;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .boutons { display: grid; gap: 8px; margin: 0 0 12px; }
+
+    .demo {
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 10px;
+      background: #165C2E;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .demo--secondaire { background: #2e1712; }
+    #resultat { min-height: 1.4em; margin: 0; font-weight: 600; }
+
+    /* Exemple de personnalisation : quelques variables suffisent. */
+    body.perso {
+      --litha-fond: #e6eef8;
+      --litha-texte: #10233f;
+      --litha-accent: #1f5fa8;
+      --litha-piste: #c5d6ee;
+      --litha-bordure: #a9bfdd;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Litha Espresso</h1>
+    <p class="sous-titre">Un loader en fenêtre modale : le verre se remplit pendant que la page charge.</p>
+
+    <div class="reglages">
+      <label class="champ">
+        <span>Boisson</span>
+        <select id="boisson">
+          <option value="cappuccino">Cappuccino</option>
+          <option value="espresso">Espresso</option>
+          <option value="long">Café long</option>
+        </select>
+      </label>
+
+      <label class="champ">
+        <span>Couleur d'accent</span>
+        <input id="couleurVert" type="color" value="#165C2E" />
+      </label>
+    </div>
+
+    <div class="options">
+      <label>
+        <input type="checkbox" id="humour" checked />
+        <span>Messages humoristiques</span>
+      </label>
+      <label>
+        <input type="checkbox" id="son" />
+        <span>Ambiance sonore (désactivée par défaut)</span>
+      </label>
+    </div>
+
+    <div class="boutons">
+      <button type="button" class="demo" id="cafe">Progression réelle</button>
+      <button type="button" class="demo demo--secondaire" id="cafe-inconnu">Durée inconnue</button>
+      <button type="button" class="demo demo--secondaire" id="cafe-perso">Version personnalisée</button>
+      <button type="button" class="demo demo--secondaire" id="cafe-arret">Arrêt par le code après 3 s</button>
+    </div>
+    <p id="resultat" role="status"></p>
+  </main>
+
+  <script src="loader/machine.js"></script>
+  <script src="loader/litha-loader.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

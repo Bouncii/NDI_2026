@@ -385,49 +385,52 @@
 
 .lawyer-whisper {
   position: absolute;
-  left: 3%;
-  bottom: 29%;
-  width: min(34vw, 310px);
-  z-index: 11;
-  padding: 0.65rem 0.85rem;
-  border-radius: 4px;
-  background: rgba(246, 228, 146, 0.95);
-  color: #1f1b13;
-  border-left: 4px solid #8a5a14;
+  left: 1.5rem;
+  bottom: 1.2rem;
+  width: min(32vw, 290px);
+  z-index: 26;
+  padding: 0.7rem 0.85rem;
+  border-radius: 2px;
+  background: #e9deb2;
+  color: #1c1a16;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-  transform: rotate(-1.6deg);
+  transform: rotate(-1.2deg);
 }
 
 .lawyer-whisper.is-popping {
-  animation: whisper-pop 320ms ease-out;
+  animation: whisper-pop 280ms ease-out;
 }
 
 @keyframes whisper-pop {
   from {
     opacity: 0;
-    transform: translateY(10px) rotate(-3deg) scale(0.96);
+    transform: translateY(8px) rotate(-2.5deg);
   }
   to {
     opacity: 1;
-    transform: translateY(0) rotate(-1.6deg) scale(1);
+    transform: translateY(0) rotate(-1.2deg);
   }
 }
 
 .whisper-badge {
   display: block;
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.3rem;
+  border-bottom: 1px dashed rgba(28, 26, 22, 0.24);
   font-family: var(--font-display);
   font-size: 0.68rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #7c4d0f;
-  margin-bottom: 0.2rem;
+  color: #5c4b2c;
 }
 
 .whisper-text {
   margin: 0;
+  font-family: var(--font-typewriter);
   font-size: 0.82rem;
   font-style: italic;
-  line-height: 1.38;
+  line-height: 1.42;
+  color: #1c1a16;
 }
 
 .suspect-echo {

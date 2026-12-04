@@ -1,38 +1,65 @@
 # Litha Espresso Loader — NDI_2026 (Branche `Expresso`)
 
+```bash
+npm install @xiwawell/litha-espresso-loader
+```
+
 ## Présentation du projet
 
 **Litha Espresso Loader** est un indicateur de chargement animé développé pour la **Nuit de l'Info 2026** : pendant le chargement d'une page ou d'une opération asynchrone, une machine à café prépare la boisson demandée (`cappuccino`, `espresso` ou `long`) jusqu'à son remplissage complet.
 
-Cette branche regroupe **deux versions indépendantes**, sans aucune dépendance externe :
+Le paquet réunit **deux versions indépendantes**, sans aucune dépendance externe et avec la même API :
 
-| Dossier | Version | Technologie | Affichage |
-| :--- | :--- | :--- | :--- |
-| [`litha-loader/`](./litha-loader) | Classique (2D) | JavaScript + SVG + CSS | Fenêtre modale |
-| [`litha-loader-3d/`](./litha-loader-3d) | 3D Temps Réel | JavaScript + **WebGL natif** (Z-buffer matériel) + CSS | **Plein écran** (DA Chrono-Musée 2046 + Vert Litha `#165C2E`) |
+| Import | Version | Technologie | Affichage | Taille (compressée) |
+| :--- | :--- | :--- | :--- | :--- |
+| `@xiwawell/litha-espresso-loader` | [Classique (2D)](https://github.com/Bouncii/NDI_2026/tree/Expresso/litha-loader) | JavaScript + SVG + CSS | Fenêtre modale | 31 Ko (9 Ko) |
+| `@xiwawell/litha-espresso-loader/3d` | [3D temps réel](https://github.com/Bouncii/NDI_2026/tree/Expresso/litha-loader-3d) | JavaScript + **WebGL natif** (Z-buffer matériel) + CSS | **Plein écran** (DA Chrono-Musée 2046 + Vert Litha `#165C2E`) | 77 Ko (21 Ko) |
 
 ### Points forts de la version 3D (`litha-loader-3d/`)
 - **Moteur WebGL natif** (0 librairie externe) : rendu étanche par Z-buffer matériel, contours noirs soudés, verre en shader Fresnel, liquide multicouche dynamique et grains de café 3D sculptés.
 - **Caméra interactive** : rotation libre au glisser-déposer et grille architecturale 3D.
-- **Léger et optimisé** : ~50 Ko brut (~12–15 Ko compressé), ~1,0 Mo de VRAM géométrique, zéro allocation GC par image sur le liquide, `DPR <= 1.5`, pause automatique quand l'onglet est caché et prise en charge de `prefers-reduced-motion`.
+- **Léger et optimisé** : 77 Ko brut (21 Ko compressé), ~1,0 Mo de VRAM géométrique, zéro allocation GC par image sur le liquide, `DPR <= 1.5`, pause automatique quand l'onglet est caché et prise en charge de `prefers-reduced-motion`.
 - **Ambiance sonore optionnelle** : synthétisée en temps réel via **Web Audio API** (désactivée par défaut).
 
 ---
 
 ## Instructions d'installation
 
-### 1. Cloner le dépôt (branche `Expresso`)
+### Avec npm
+
+Choisissez **une** des deux versions par page (elles partagent les mêmes noms de styles) :
+
+```js
+import LithaLoader from "@xiwawell/litha-espresso-loader";    // popup 2D
+// ou
+import LithaLoader from "@xiwawell/litha-espresso-loader/3d"; // plein écran 3D
+```
+
+Sans outil de build, avec une simple balise (le style et le dessin sont inclus) :
+
+```html
+<!-- popup 2D -->
+<script src="https://unpkg.com/@xiwawell/litha-espresso-loader@1.2.0/dist/litha-loader.js"></script>
+<!-- ou plein écran 3D -->
+<script src="https://unpkg.com/@xiwawell/litha-espresso-loader@1.2.0/dist/litha-loader-3d.js"></script>
+```
+
+La variable `LithaLoader` est alors disponible dans la page. Le composant s'utilise dans un navigateur : importé côté serveur, il ne fait rien. Si WebGL n'est pas disponible, la version 3D garde la barre de progression et les messages, sans la machine.
+
+### Depuis les sources
+
+#### 1. Cloner le dépôt (branche `Expresso`)
 
 ```bash
 git clone --branch Expresso https://github.com/Bouncii/NDI_2026.git
 cd NDI_2026
 ```
 
-### 2. Tester la démo directement
+#### 2. Tester la démo directement
 
-Ouvrez `litha-loader-3d/index.html` (ou `litha-loader/index.html`) directement dans un navigateur moderne — **aucun serveur ni étape de build n'est nécessaire**.
+Ouvrez `index.html`, à la racine, dans un navigateur moderne et choisissez la version 2D ou la version 3D — **aucun serveur ni étape de build n'est nécessaire**.
 
-### 3. Intégrer dans votre page HTML
+#### 3. Intégrer dans votre page HTML
 
 Copiez le dossier `loader/` (depuis `litha-loader-3d/` ou `litha-loader/`) dans votre projet, puis incluez les feuilles de style et les scripts :
 
@@ -44,16 +71,15 @@ Copiez le dossier `loader/` (depuis `litha-loader-3d/` ou `litha-loader/`) dans 
 <script src="loader/litha-loader.js"></script>
 ```
 
-### 4. Construire un bundle unique (`dist/`) *(optionnel, nécessite Node.js)*
+#### 4. Construire le paquet (`dist/`) *(optionnel, nécessite Node.js)*
+
+Depuis la racine du dépôt :
 
 ```bash
-cd litha-loader-3d
 node build.js
 ```
 
-Génère `dist/litha-loader.js` (script global) et `dist/litha-loader.mjs` (module ES) avec le CSS et la scène 3D déjà embarqués.
-
-*(Pour la version 2D publiée sur npm : `npm install @xiwawell/litha-espresso-loader`)*
+Génère dans `dist/`, avec le CSS et le dessin déjà embarqués, `litha-loader.js` et `litha-loader.mjs` (2D), `litha-loader-3d.js` et `litha-loader-3d.mjs` (3D). Les fichiers `.js` sont des scripts globaux, les `.mjs` des modules ES.
 
 ---
 
@@ -154,15 +180,18 @@ LithaLoader.open({
 
 Les couleurs, contrastes et éléments 3D s'adaptent dynamiquement aux variables CSS suivantes :
 
-| Variable | Rôle |
-| :--- | :--- |
-| `--litha-accent` | Barre de progression, liseré et bouton principal de la machine, voyants LED |
-| `--litha-surligne` | Badge de la boisson, ombre du HUD, survol des boutons, porte-filtre |
-| `--litha-cyan` | Grille architecturale 3D, réservoir d'eau et contour de focus |
-| `--litha-fond` | Fond du panneau HUD |
-| `--litha-piste` | Fond de la barre de progression |
-| `--litha-texte` | Couleur du texte |
-| `--litha-bordure` | Bordures des panneaux et boutons |
+| Variable | Version | Rôle |
+| :--- | :--- | :--- |
+| `--litha-accent` | 2D et 3D | Barre de progression, parties colorées de la machine, voyants |
+| `--litha-surligne` | 2D et 3D | Badge de la boisson, survol des boutons, métal de la machine (porte-filtre) |
+| `--litha-fond` | 2D et 3D | Fond de la fenêtre (2D), du panneau HUD (3D) |
+| `--litha-piste` | 2D et 3D | Fond de la barre de progression |
+| `--litha-texte` | 2D et 3D | Couleur du texte |
+| `--litha-bordure` | 2D et 3D | Bordures des panneaux et boutons |
+| `--litha-cyan` | 3D | Grille architecturale 3D, réservoir d'eau et contour de focus |
+| `--litha-voile` | 2D | Fond derrière la fenêtre |
+| `--litha-rayon` | 2D | Arrondi de la fenêtre |
+| `--litha-police` | 2D | Police du texte courant |
 
 ```css
 :root {
@@ -171,3 +200,13 @@ Les couleurs, contrastes et éléments 3D s'adaptent dynamiquement aux variables
   --litha-cyan: #06B6D4;
 }
 ```
+
+---
+
+## Accessibilité
+
+- Fenêtre modale native (`<dialog>`), fermable au clavier avec Échap.
+- Barre de progression annoncée comme telle, sans valeur quand la durée est inconnue.
+- Changements de message annoncés aux lecteurs d'écran.
+- `prefers-reduced-motion` : les animations sont réduites, la progression reste visible.
+- La fenêtre s'adapte aux petits écrans.

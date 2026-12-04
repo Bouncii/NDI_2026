@@ -14,7 +14,6 @@ const SYMBOLES = [
   { nom: "COURONNE", triple: 250, paire: 60, poids: 10, svg: `<svg viewBox="0 0 48 48" fill="none" stroke="#111111" stroke-width="2.6"><polygon points="7,36 10,15 19,25 24,11 29,25 38,15 41,36" fill="#d92b1e"/><line x1="7" y1="40" x2="41" y2="40"/></svg>` }
 ];
 
-// 12 secteurs : 1 seul +150, 2 secteurs -100, gains (+50 / +20) et relances favorisés
 const SECTEURS_ROUE = [
   { label: "+150", color: "#e3b23c", textColor: "#111111", delta: 150 },
   { label: "+50", color: "#111111", textColor: "#f3efe6", delta: 50 },
@@ -43,7 +42,6 @@ function updateUI() {
   $("btn-slot").disabled = busy || money < MISE_PRESSE;
   $("btn-wheel").disabled = busy || money < MISE_ROUE;
   if ($("btn-roulette")) $("btn-roulette").disabled = busy || money < miseCyl;
-  $("btn-secours").style.display = money < MISE_PRESSE ? "inline-block" : "none";
 }
 
 function setRouleau(el, sym) {
@@ -345,5 +343,4 @@ drawWheel();
 
 $("btn-slot").addEventListener("click", launchMachine);
 $("btn-wheel").addEventListener("click", launchFortuneWheel);
-$("btn-secours").addEventListener("click", () => { setMoney(money + 50); updateUI(); });
 updateUI();

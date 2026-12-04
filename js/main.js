@@ -7,6 +7,13 @@ Contenu.pret.then(() => {
   const numero = (new URLSearchParams(location.search).get('salle') ?? '').padStart(2, '0');
   const index = SALLES.findIndex((s) => s.number === numero);
 
+  console.log({ search: location.search, numero, index, ouverte: index >= 0 ? Progression.estOuverte(index) : null });
+  debugger;
+  if (index < 0 || !Progression.estOuverte(index)) {
+    location.replace('index.html');
+    return;
+  }
+
   // Adresse inconnue ou salle pas encore ouverte : retour à l'accueil.
   if (index < 0 || !Progression.estOuverte(index)) {
     location.replace('index.html');

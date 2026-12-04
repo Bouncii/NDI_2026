@@ -1,7 +1,10 @@
 const MISE_PRESSE = 10;
 const MISE_ROUE = 20;
 
-let money = 50;
+const MONEY_KEY = "ndi-bons";
+const storedMoneyValue = localStorage.getItem(MONEY_KEY);
+const storedMoney = storedMoneyValue === null ? 50 : Number(storedMoneyValue);
+let money = Number.isFinite(storedMoney) && storedMoney >= 0 ? Math.floor(storedMoney) : 50;
 let busy = false;
 let wheelAngle = 0;
 
@@ -31,7 +34,10 @@ const SECTEURS_ROUE = [
 
 const $ = (id) => document.getElementById(id);
 const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-const setMoney = (val) => { money = Math.max(0, Math.round(val)); };
+const setMoney = (val) => {
+  money = Math.max(0, Math.round(val));
+  localStorage.setItem(MONEY_KEY, String(money));
+};
 
 const rouleaux = [$("r0"), $("r1"), $("r2")];
 const wheelCanvas = $("wheel-canvas");

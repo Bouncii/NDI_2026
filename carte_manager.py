@@ -1,4 +1,3 @@
-
 import json
 import random
 
@@ -123,8 +122,9 @@ class Carte_musee:
 
     def get_random_card(self):
         """Retourne une carte choisie aléatoirement dans le stock du musée."""
-        random =  random.randint(0,len(self.card_list)) #pour l'instant toutes les cartes ont le meme coef
-        return self.card_list[random]
+        if not self.card_list:
+            raise ValueError("Aucune carte disponible dans le stock du musée.")
+        return random.choice(self.card_list)
 
 
 def load_json(chemin_fichier,cle):

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLASSEUR // MUSÉE NDI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./gambling.css" />
+  <link rel="stylesheet" href="./boutique.css" />
+</head>
+<body>
+  <div class="cadre-general">
+    <header class="bandeau-titre">
+      <div class="col-cote">
+        <a class="retour-jeu" href="gambling.html">← RETOUR AUX TIRAGES</a>
+        <a class="lien-boutique-retour" href="boutique.html">ALLER À LA BOUTIQUE ↗</a>
+        <span>NDI // ARCHIVE 09</span>
+      </div>
+      <h1>MON<br><em>CLASSEUR</em></h1>
+      <div class="compteur-brut">
+        <span class="etiquette">BON(S) EN CAISSE</span>
+        <span class="chiffre" id="solde">—</span>
+        <span class="prix-boutique">COLLECTION DU MUSÉE</span>
+      </div>
+    </header>
+
+    <main class="grille-boutique">
+      <section class="poste poste-classeur">
+        <div class="poste-entete">
+          <span class="num">N° 01</span>
+          <h2>MES CARTES</h2>
+        </div>
+        <p class="mention-regles" id="carnet-compteur">CARTES COLLECTIONNÉES : —</p>
+        <div class="resultat-poste" id="classeur-statut" role="status" aria-live="polite">OUVERTURE DU CLASSEUR…</div>
+        <div class="liste-cartes" id="liste-cartes" aria-live="polite">
+          <p class="etat-vide">Chargement du carnet…</p>
+        </div>
+      </section>
+    </main>
+    <p class="note-persistance">Votre collection est mémorisée dans le stockage local de ce navigateur.</p>
+  </div>
+
+  <script src="./boutique.js"></script>
+</body>
+</html>

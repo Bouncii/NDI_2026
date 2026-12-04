@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INVENTAIRE // SALLE DES TIRAGES</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/gambling.css" />
+</head>
+<body>
+  <div class="cadre-general">
+    <nav class="barre-navigation" aria-label="Navigation du musée">
+      <div class="barre-nav-groupe">
+        <a id="lien-retour-jeu" class="btn-nav-retour" href="index.html">← RETOUR AU JEU</a>
+        <a id="lien-retour-enigme" class="btn-nav-retour btn-nav-enigme" href="salle.html?salle=01">← SALLE D'ÉNIGME</a>
+      </div>
+      <div class="barre-nav-groupe">
+        <a class="btn-nav-retour btn-nav-boutique" href="boutique.html">BOUTIQUE ↗</a>
+        <a class="btn-nav-retour" href="classeur.html">MON CLASSEUR ↗</a>
+        <span class="btn-nav-retour btn-nav-actif" aria-current="page">TIRAGES</span>
+        <span class="compte-nav" data-compte hidden>
+          <span class="barre-nav-groupe">
+            <span>JOUEUR : <span data-pseudo></span></span>
+            <button type="button" class="btn-nav-retour" data-deconnexion>DÉCONNEXION</button>
+          </span>
+        </span>
+      </div>
+    </nav>
+
+    <header class="bandeau-titre">
+      <div class="col-cote">
+        <span>NDI // ARCHIVE 09</span>
+        <span>PLANCHER : 0</span>
+      </div>
+      <h1>TIRAGES<br><em>DU MUSÉE</em></h1>
+      <div class="compteur-brut">
+        <span class="etiquette">BON(S) EN CAISSE</span>
+        <span class="chiffre" id="solde">50</span>
+        <a class="lien-boutique" href="boutique.html">OUVRIR LA BOUTIQUE ↗</a>
+      </div>
+    </header>
+
+    <main class="grille-triple">
+      <section class="poste">
+        <div>
+          <div class="poste-entete">
+            <span class="num">N° 01</span>
+            <h2>PRESSE À RELIQUES</h2>
+          </div>
+          <p class="mention-regles">MISE : <b>10</b> — TRIPLÉ : <b>+90 À +250</b> / PAIRE : <b>+25 À +60</b></p>
+          <div class="rouleaux" aria-live="polite">
+            <div class="rouleau" id="r0"><div class="sym-art"></div><span class="sym-nom"></span></div>
+            <div class="rouleau" id="r1"><div class="sym-art"></div><span class="sym-nom"></span></div>
+            <div class="rouleau" id="r2"><div class="sym-art"></div><span class="sym-nom"></span></div>
+          </div>
+          <div class="legende-symboles" id="legende-symboles"></div>
+        </div>
+        <div>
+          <div class="resultat-poste" id="presse-statut">PRESSE PRÊTE — MISE 10 BONS</div>
+          <button type="button" class="btn-action btn-presse" id="btn-slot">ACTIONNER LA PRESSE (-10)</button>
+        </div>
+      </section>
+
+      <section class="poste">
+        <div>
+          <div class="poste-entete">
+            <span class="num">N° 02</span>
+            <h2>DISQUE DES LOTS</h2>
+          </div>
+          <p class="mention-regles">MISE : <b>20</b> — 1 SECTEUR <b>+150</b>, 2 SECTEURS <b>-100</b>, GAINS FRÉQUENTS.</p>
+          <div class="roue-zone">
+            <div class="roue-wrapper">
+              <div class="roue-pointeur" title="Index de lecture">▼</div>
+              <canvas id="wheel-canvas" width="340" height="340"></canvas>
+            </div>
+            <div class="resultat-poste" id="roue-statut">DISQUE AU REPOS — MISE 20 BONS</div>
+          </div>
+        </div>
+        <button type="button" class="btn-action btn-disque" id="btn-wheel">MISER 20 & TOURNER</button>
+      </section>
+
+      <section class="poste">
+        <div>
+          <div class="poste-entete">
+            <span class="num">N° 03</span>
+            <h2>CYLINDRE 0–36</h2>
+          </div>
+          <p class="mention-regles">NUMÉRO : <b>x12</b> (<b>x15</b> SUR <b>0</b>) / ROUGE, NOIR, PAIR, IMPAIR : <b>x2</b></p>
+          <div class="cylindre-visuel">
+            <div class="cylindre-cadre">
+              <canvas id="roulette-canvas" width="240" height="240"></canvas>
+              <div class="bille-orbite" id="bille-orbite"><span class="bille"></span></div>
+              <div class="cylindre-centre"><span class="bille-num" id="bille-num">—</span></div>
+            </div>
+          </div>
+          <div class="roulette-table">
+            <div class="mise-ligne">
+              <label for="mise-roulette">MISE :</label>
+              <input type="number" id="mise-roulette" min="1" step="1" value="20" />
+            </div>
+            <div class="paris-externes">
+              <button type="button" class="btn-pari" data-pari="rouge">ROUGE</button>
+              <button type="button" class="btn-pari" data-pari="noir">NOIR</button>
+              <button type="button" class="btn-pari" data-pari="pair">PAIR</button>
+              <button type="button" class="btn-pari" data-pari="impair">IMPAIR</button>
+            </div>
+            <div class="grille-numeros" id="grille-numeros"></div>
+          </div>
+        </div>
+        <div>
+          <div class="resultat-poste" id="roulette-statut">PARI ACTIF : ROUGE</div>
+          <button type="button" class="btn-action btn-cylindre" id="btn-roulette">LANCER LE CYLINDRE</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/salles.js"></script>
+  <script src="js/services/stockage.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/services/joueur.js"></script>
+  <script src="js/services/compte.js"></script>
+  <script src="js/progression.js"></script>
+  <script src="js/services/navigation.js"></script>
+  <script src="js/services/wrapped.js"></script>
+  <script src="js/suivi.js"></script>
+  <script src="js/magasin.js"></script>
+  <script src="js/gambling/service.js"></script>
+  <script src="js/gambling/presse.js"></script>
+  <script src="js/gambling/roue.js"></script>
+  <script src="js/gambling/cylindre.js"></script>
+  <script src="js/gambling/page.js"></script>
+</body>
+</html>

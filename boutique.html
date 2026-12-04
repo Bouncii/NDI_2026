@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOUTIQUE // MUSÉE DES RÉUSSITES 2046</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/gambling.css" />
+  <link rel="stylesheet" href="css/boutique.css" />
+</head>
+<body>
+  <div class="cadre-general">
+    <nav class="barre-navigation" aria-label="Navigation du musée">
+      <div class="barre-nav-groupe">
+        <a id="lien-retour-jeu" class="btn-nav-retour" href="index.html">← RETOUR AU JEU</a>
+        <a id="lien-retour-enigme" class="btn-nav-retour btn-nav-enigme" href="salle.html?salle=01">← SALLE D'ÉNIGME</a>
+      </div>
+      <div class="barre-nav-groupe">
+        <span class="btn-nav-retour btn-nav-actif" aria-current="page">BOUTIQUE</span>
+        <a class="btn-nav-retour" href="classeur.html">MON CLASSEUR ↗</a>
+        <a id="onglet-jeux" class="btn-nav-retour btn-nav-boutique" href="gambling.html">TIRAGES ↗</a>
+        <span class="compte-nav" data-compte hidden>
+          <span class="barre-nav-groupe">
+            <span>JOUEUR : <span data-pseudo></span></span>
+            <button type="button" class="btn-nav-retour" data-deconnexion>DÉCONNEXION</button>
+          </span>
+        </span>
+      </div>
+    </nav>
+
+    <header class="bandeau-titre">
+      <div class="col-cote">
+        <span>NDI // ARCHIVE 09</span>
+        <span>ARCH. 2006–2046</span>
+      </div>
+      <h1>BOUTIQUE<br><em>DU MUSÉE</em></h1>
+      <div class="compteur-brut">
+        <span class="etiquette">BON(S) EN CAISSE</span>
+        <span class="chiffre" id="solde">—</span>
+        <span class="prix-boutique" id="compteur-cartes">CARTES : —</span>
+      </div>
+    </header>
+
+    <section class="boutique-intro" aria-label="Fonctionnement de la boutique">
+      <p id="note-page">Chargement de la boutique…</p>
+      <div class="boutique-badges">
+        <span class="badge-archive">COLLECTION PERMANENTE</span>
+      </div>
+    </section>
+
+    <p id="message" role="status" aria-live="polite" class="bandeau-message est-cache"></p>
+
+    <main id="vue-boutique" class="rayons-pile"></main>
+
+    <p class="note-persistance">Les bons, achats et cartes du classeur sont synchronisés avec votre partie.</p>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/salles.js"></script>
+  <script src="js/services/stockage.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/services/joueur.js"></script>
+  <script src="js/services/compte.js"></script>
+  <script src="js/progression.js"></script>
+  <script src="js/services/navigation.js"></script>
+  <script src="js/services/wrapped.js"></script>
+  <script src="js/suivi.js"></script>
+  <script src="js/contenu.js"></script>
+  <script src="js/magasin.js"></script>
+  <script src="js/boutique.js"></script>
+</body>
+</html>

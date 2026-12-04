@@ -1,0 +1,778 @@
+/* ============================================================================
+ * ROOM.CSS — Scène plein écran (100dvh), parallaxe 5 plans, lampe, REC, dock
+ * ========================================================================== */
+
+.stage-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Scène plein écran immersif */
+.room-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #08090c;
+  isolation: isolate;
+}
+
+/* ============================================================================
+ * PARALLAXE 5 PLANS (background, inspecteur, bureau, lampe, lumiere)
+ * ========================================================================== */
+
+.parallax-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.parallax-layer {
+  position: absolute;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: filter 400ms ease;
+}
+
+.layer-bg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.06);
+}
+
+.layer-inspector {
+  left: 50%;
+  bottom: -5%;
+  height: clamp(300px, 54vh, 580px);
+  width: auto;
+  object-fit: contain;
+  z-index: 2;
+  transform: translate3d(calc(-50% + var(--px, 0px)), var(--py, 0px), 0);
+}
+
+.layer-desk {
+  left: 50%;
+  bottom: -2%;
+  width: clamp(540px, 76vw, 1320px);
+  height: auto;
+  object-fit: contain;
+  z-index: 3;
+  transform: translate3d(calc(-50% + var(--px, 0px)), var(--py, 0px), 0);
+}
+
+/* Ensemble lampe + lumière : balancement lent indépendant de la souris */
+.lamp-rig {
+  --lamp-w: clamp(460px, 64vw, 1120px);
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: 50% 0%;
+  animation: lamp-sway 6.5s ease-in-out infinite;
+}
+
+@keyframes lamp-sway {
+  0%, 100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+.lamp-piece {
+  position: absolute;
+  left: 50%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.layer-lamp {
+  top: -1%;
+  width: calc(var(--lamp-w) * 1.18);
+  height: auto;
+  transform: translateX(-50.07%);
+  z-index: 2;
+}
+
+.layer-light {
+  top: calc(var(--lamp-w) * 0.12);
+  width: calc(var(--lamp-w) * 0.42);
+  height: auto;
+  transform: translateX(calc(-49.36% + 5px));
+  z-index: 1;
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  animation: flicker 7.5s infinite;
+}
+
+/* Variations subtiles d'ambiance selon le mood de l'inspecteur */
+.room-stage[data-mood='suspicious'] .layer-bg,
+.room-stage[data-mood='suspicious'] .layer-inspector {
+  filter: contrast(1.1) brightness(0.9) saturate(0.88);
+}
+
+.room-stage[data-mood='amused'] .layer-bg,
+.room-stage[data-mood='amused'] .layer-inspector {
+  filter: contrast(1.02) brightness(1.02) sepia(0.06);
+}
+
+.room-stage[data-mood='intrigued'] .layer-bg,
+.room-stage[data-mood='intrigued'] .layer-inspector {
+  filter: contrast(1.06) brightness(0.95) hue-rotate(-4deg);
+}
+
+/* Vignette & grain noir */
+.room-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 78% 72% at 50% 42%, transparent 48%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 54%, 56%, 100% {
+    opacity: 0.94;
+  }
+  20%, 24% {
+    opacity: 0.45;
+  }
+  22% {
+    opacity: 0.78;
+  }
+  55% {
+    opacity: 0.58;
+  }
+  78% {
+    opacity: 0.86;
+  }
+  79% {
+    opacity: 0.64;
+  }
+  80% {
+    opacity: 0.96;
+  }
+}
+
+/* ============================================================================
+ * OVERLAY 2 : VOYANT REC CLIGNOTANT SUR LE MAGNÉTOPHONE À DROITE
+ * ========================================================================== */
+
+.rec-indicator {
+  position: absolute;
+  right: 7%;
+  bottom: 29%;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.58rem;
+  border-radius: 3px;
+  background: rgba(8, 9, 12, 0.82);
+  border: 1px solid rgba(229, 57, 53, 0.48);
+  box-shadow: 0 0 14px rgba(229, 57, 53, 0.26);
+  pointer-events: none;
+}
+
+.rec-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rec-red);
+  box-shadow: 0 0 8px var(--rec-red), 0 0 14px rgba(229, 57, 53, 0.8);
+  animation: rec-blink 1.2s steps(2, start) infinite;
+}
+
+.rec-label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: #fecaca;
+}
+
+@keyframes rec-blink {
+  0%, 55% {
+    opacity: 1;
+  }
+  56%, 100% {
+    opacity: 0.18;
+  }
+}
+
+/* ============================================================================
+ * BANDEAU MODE SPECTATEUR (AVOCAT IA)
+ * ========================================================================== */
+
+.spectator-banner {
+  position: fixed;
+  top: 4rem;
+  right: 1rem;
+  z-index: 26;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  width: 240px;
+  padding: 0.55rem 0.7rem;
+  border-radius: 2px;
+  background: rgba(15, 16, 19, 0.9);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  font-size: 0.74rem;
+}
+
+.spectator-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d8ba7c;
+  flex-shrink: 0;
+  animation: rec-blink 1.4s ease-in-out infinite;
+}
+
+.spectator-text {
+  font-family: var(--font-display);
+  letter-spacing: 0.14em;
+  color: #e6d7b8;
+}
+
+.spectator-sub {
+  flex-basis: 100%;
+  color: var(--ink-secondary);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+/* ============================================================================
+ * OVERLAY 3 : BULLE DE DIALOGUE AU-DESSUS DU CENTRE DE LA TABLE
+ * ========================================================================== */
+
+.inspector-bubble-wrap {
+  position: absolute;
+  bottom: clamp(275px, 51vh, 545px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(84vw, 540px);
+  z-index: 10;
+}
+
+.inspector-bubble {
+  position: relative;
+  padding: 0.9rem 1.15rem 1rem;
+  border-radius: 2px;
+  background: rgba(239, 230, 210, 0.68);
+  color: #14120e;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.inspector-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid rgba(239, 230, 210, 0.68);
+}
+
+.inspector-bubble.is-error {
+  background: rgba(242, 218, 218, 0.85);
+}
+
+.inspector-bubble.is-error::after {
+  border-top-color: rgba(242, 218, 218, 0.85);
+}
+
+.bubble-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.42rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px dashed rgba(28, 26, 22, 0.22);
+}
+
+.bubble-speaker {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  color: #5c4b2c;
+}
+
+.bubble-mood {
+  display: none;
+}
+
+.bubble-text {
+  margin: 0;
+  font-family: var(--font-typewriter);
+  font-size: clamp(0.92rem, 1.32vw, 1.04rem);
+  line-height: 1.52;
+  color: #1c1a16;
+  min-height: 2.4em;
+  max-height: 9.5em;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.bubble-text.is-typing::after {
+  content: '▍';
+  display: inline-block;
+  margin-left: 2px;
+  color: #5c4b2c;
+  animation: cursor-blink 0.7s steps(2, start) infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.bubble-typing {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  color: #2c261c;
+  font-size: 0.84rem;
+}
+
+.bubble-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4a3d28;
+  animation: dot-bounce 1.2s infinite ease-in-out;
+}
+
+.bubble-typing span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.bubble-typing span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes dot-bounce {
+  0%, 80%, 100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* ============================================================================
+ * APARTÉ (WHISPER) DE L'AVOCAT IA & ÉCHO RÉPONSE SUSPECT
+ * ========================================================================== */
+
+.lawyer-whisper {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.2rem;
+  width: min(32vw, 290px);
+  z-index: 26;
+  padding: 0.7rem 0.85rem;
+  border-radius: 2px;
+  background: #e9deb2;
+  color: #1c1a16;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+  transform: rotate(-1.2deg);
+}
+
+.lawyer-whisper.is-popping {
+  animation: whisper-pop 280ms ease-out;
+}
+
+@keyframes whisper-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) rotate(-2.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-1.2deg);
+  }
+}
+
+.whisper-badge {
+  display: block;
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.3rem;
+  border-bottom: 1px dashed rgba(28, 26, 22, 0.24);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5c4b2c;
+}
+
+.whisper-text {
+  margin: 0;
+  font-family: var(--font-typewriter);
+  font-size: 0.82rem;
+  font-style: italic;
+  line-height: 1.42;
+  color: #1c1a16;
+}
+
+.suspect-echo {
+  position: absolute;
+  left: 50%;
+  bottom: 132px;
+  transform: translateX(-50%);
+  width: min(86vw, 620px);
+  z-index: 10;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: rgba(14, 17, 23, 0.84);
+  border: 1px solid rgba(242, 233, 216, 0.22);
+  backdrop-filter: blur(6px);
+}
+
+.suspect-echo.is-lawyer {
+  border-color: rgba(245, 196, 105, 0.55);
+  background: rgba(26, 22, 16, 0.9);
+}
+
+.suspect-echo-role {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-secondary);
+  margin-bottom: 0.12rem;
+}
+
+.suspect-echo.is-lawyer .suspect-echo-role {
+  color: var(--lamp-warm);
+}
+
+.suspect-echo-text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============================================================================
+ * OVERLAY DE RÉFLEXION AVANT LE VERDICT (~2s)
+ * ========================================================================== */
+
+.verdict-thinking-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  background: rgba(6, 7, 10, 0.82);
+  backdrop-filter: blur(4px);
+}
+
+.thinking-card {
+  text-align: center;
+  padding: 1.5rem 2rem;
+  border-radius: var(--radius-md);
+  background: rgba(18, 21, 27, 0.94);
+  border: 1px solid rgba(245, 196, 105, 0.45);
+  box-shadow: var(--shadow-noir);
+}
+
+.thinking-reel {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  border: 3px dashed var(--lamp-warm);
+  border-top-color: transparent;
+  animation: spin-reel 1.1s linear infinite;
+}
+
+@keyframes spin-reel {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.thinking-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-typewriter);
+  font-size: 1.05rem;
+  color: var(--lamp-warm);
+}
+
+.thinking-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+/* ============================================================================
+ * DOCK DE SAISIE & CONTRÔLES FLOTTANT EN BAS DE L'ÉCRAN
+ * ========================================================================== */
+
+.controls-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 0.35rem;
+  transform: translateX(-50%);
+  width: min(92vw, 620px);
+  z-index: 25;
+  background: rgba(15, 16, 19, 0.92);
+  border-radius: 3px;
+  padding: 0.55rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
+}
+
+.answer-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.55rem;
+  align-items: stretch;
+}
+
+.suspect-input {
+  flex: 1;
+  min-height: 42px;
+  max-height: 96px;
+  resize: none;
+  padding: 0.55rem 0.75rem;
+  border-radius: 2px;
+  border: 0;
+  border-bottom: 1px dashed rgba(242, 233, 216, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  line-height: 1.38;
+}
+
+.suspect-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.suspect-input:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-bottom-color: #d8ba7c;
+  outline: none;
+}
+
+.suspect-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-send {
+  min-width: 118px;
+  white-space: nowrap;
+}
+
+.input-meta {
+  display: none;
+}
+
+.status-hint {
+  color: var(--ink-secondary);
+}
+
+.char-counter.is-near-limit {
+  color: #fca5a5;
+  font-weight: 700;
+}
+
+/* Panneau d'actions fixé à droite */
+.side-actions {
+  position: fixed;
+  right: 1rem;
+  bottom: 0.9rem;
+  z-index: 26;
+  width: 240px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.55rem;
+}
+
+.action-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+  padding: 0.65rem;
+  border-radius: 3px;
+  background: rgba(15, 16, 19, 0.92);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+}
+
+.action-bar .btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+/* Tiroir de transcription (s'ouvre au-dessus des boutons à droite) */
+.transcript-drawer {
+  padding: 0.75rem 0.8rem;
+  border-radius: 2px;
+  background: rgba(15, 16, 19, 0.94);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+}
+
+.transcript-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px dashed rgba(230, 215, 184, 0.22);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: #e6d7b8;
+  text-transform: uppercase;
+}
+
+.transcript-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.transcript-item {
+  padding: 0 0 0.45rem;
+  border-bottom: 1px dashed rgba(242, 233, 216, 0.1);
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: var(--ink-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.transcript-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.transcript-item strong {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.transcript-item.is-inspector strong {
+  color: #d8ba7c;
+}
+
+/* ============================================================================
+ * ACCESSIBILITÉ : PREFERS-REDUCED-MOTION
+ * ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .rec-dot,
+  .spectator-dot,
+  .bubble-text.is-typing::after,
+  .bubble-typing span,
+  .thinking-reel,
+  .lawyer-whisper.is-popping {
+    animation: none !important;
+  }
+
+  .rec-dot {
+    opacity: 1;
+  }
+}
+
+/* ============================================================================
+ * RESPONSIVE
+ * ========================================================================== */
+
+@media (max-width: 768px) {
+  .inspector-bubble-wrap {
+    top: 11%;
+    width: 92vw;
+  }
+
+  .inspector-bubble {
+    padding: 0.7rem 0.85rem;
+  }
+
+  .lawyer-whisper {
+    left: 3%;
+    bottom: 35%;
+    width: 56vw;
+  }
+
+  .rec-indicator {
+    right: 4%;
+    bottom: 35%;
+  }
+
+  .suspect-echo {
+    bottom: 225px;
+  }
+
+  .controls-dock {
+    bottom: 0.55rem;
+    width: 96vw;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .side-actions {
+    right: 0.5rem;
+    bottom: auto;
+    top: 3.8rem;
+    width: auto;
+  }
+
+  .action-bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 0.45rem;
+  }
+
+  .action-bar .btn {
+    width: auto;
+  }
+
+  .input-row {
+    flex-direction: column;
+  }
+
+  .btn-send {
+    width: 100%;
+  }
+}

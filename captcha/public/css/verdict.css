@@ -1,0 +1,387 @@
+/* ============================================================================
+ * VERDICT.CSS — Feuille de bloc-notes jaune mat (raccord film noir)
+ * ========================================================================== */
+
+.verdict-backdrop {
+  background: rgba(6, 7, 10, 0.86);
+}
+
+.verdict-sheet {
+  position: relative;
+  width: min(100%, 640px);
+  padding: 2.3rem 2rem 1.65rem 3rem;
+  border-radius: 2px;
+  color: #1c1a16;
+  background-color: #e9deb2;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0 2.1rem,
+      rgba(168, 56, 56, 0.34) 2.1rem 2.2rem,
+      transparent 2.2rem
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 27px,
+      rgba(68, 96, 134, 0.16) 27px 28px
+    );
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.8),
+    0 4px 0 #cfc08e;
+  opacity: 0;
+  transform: translateY(18px) rotate(-1deg);
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+}
+
+.verdict-sheet.is-revealed {
+  opacity: 1;
+  transform: translateY(0) rotate(-0.4deg);
+}
+
+/* Spirale métallique mate en haut du bloc-notes */
+.notepad-spiral {
+  position: absolute;
+  top: -10px;
+  left: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.notepad-spiral span {
+  width: 13px;
+  height: 22px;
+  border-radius: 7px;
+  border: 3px solid #4c4f57;
+  background: #141519;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* En-tête + tampon */
+.verdict-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.verdict-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.verdict-case {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: #524735;
+}
+
+.verdict-submeta {
+  font-size: 0.78rem;
+  color: #665b48;
+}
+
+/* Tampon HUMAIN / IA / PAS SÛR */
+.verdict-stamp {
+  flex-shrink: 0;
+  padding: 0.32rem 0.8rem;
+  border: 3px solid currentColor;
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  max-width: 240px;
+  line-height: 1.15;
+  opacity: 0;
+  transform: scale(2.1) rotate(-14deg);
+  transition: opacity 120ms ease;
+}
+
+.verdict-stamp.stamp-human {
+  color: #1c6b40;
+}
+
+.verdict-stamp.stamp-ai {
+  color: #9e2222;
+}
+
+.verdict-stamp.stamp-unsure {
+  color: #8a5212;
+  font-size: 0.8rem;
+}
+
+.verdict-stamp.is-stamped {
+  opacity: 0.92;
+  animation: stamp-drop 320ms cubic-bezier(0.2, 0.95, 0.35, 1.15) forwards;
+}
+
+@keyframes stamp-drop {
+  0% {
+    opacity: 0;
+    transform: scale(2.2) rotate(-16deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-6deg);
+  }
+  100% {
+    opacity: 0.92;
+    transform: scale(1) rotate(-7deg);
+  }
+}
+
+.verdict-headline {
+  margin: 0.25rem 0 1rem;
+  font-family: var(--font-typewriter);
+  font-size: 1.42rem;
+  line-height: 1.25;
+  color: #16140f;
+}
+
+/* ============================================================================
+ * BARRE DE PROGRESSION HUMANITÉ (%)
+ * ========================================================================== */
+
+.humanity-meter {
+  margin-bottom: 1rem;
+}
+
+.meter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.meter-value {
+  font-family: var(--font-typewriter);
+  font-size: 1.25rem;
+  min-width: 3.2rem;
+  text-align: right;
+  color: #16140f;
+}
+
+.meter-track {
+  position: relative;
+  flex: 1;
+  height: 14px;
+  border-radius: 2px;
+  background: rgba(28, 26, 22, 0.16);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 2px;
+  background: #8a5212;
+  transition: background-color 250ms ease;
+}
+
+.meter-fill.is-high {
+  background: #1c6b40;
+}
+
+.meter-fill.is-low {
+  background: #9e2222;
+}
+
+.meter-fill.is-mid {
+  background: #8a5212;
+}
+
+.meter-threshold {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(28, 26, 22, 0.35);
+  pointer-events: none;
+}
+
+.meter-threshold.threshold-low {
+  left: 35%;
+}
+
+.meter-threshold.threshold-high {
+  left: 65%;
+}
+
+.meter-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  color: #5b523f;
+}
+
+/* Raisonnement de l'inspecteur */
+.verdict-reasoning {
+  margin: 0 0 1.05rem;
+  padding: 0.55rem 0.85rem;
+  border-left: 2px dashed rgba(28, 26, 22, 0.45);
+  background: rgba(28, 26, 22, 0.04);
+  font-family: var(--font-typewriter);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #1f1c16;
+}
+
+/* Liste de preuves */
+.verdict-evidence-section {
+  margin-bottom: 1.05rem;
+}
+
+.evidence-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4f4634;
+}
+
+.evidence-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.evidence-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.42rem 0.55rem;
+  border-bottom: 1px dashed rgba(28, 26, 22, 0.16);
+  animation: evidence-in 240ms ease both;
+}
+
+.evidence-item:last-child {
+  border-bottom: 0;
+}
+
+@keyframes evidence-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.evidence-icon {
+  font-size: 1rem;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.evidence-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.06rem;
+}
+
+.evidence-source {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #62563f;
+}
+
+.evidence-item.is-telemetry .evidence-source {
+  color: #8a3414;
+}
+
+.evidence-text {
+  font-size: 0.86rem;
+  color: #1c1a16;
+  line-height: 1.4;
+}
+
+/* Bannière de déblocage du mode Difficile */
+.verdict-unlock-banner {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 2px;
+  background: rgba(28, 107, 64, 0.12);
+  color: #164e2f;
+  font-size: 0.84rem;
+}
+
+/* Actions verdict */
+.verdict-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed rgba(28, 26, 22, 0.28);
+}
+
+.verdict-actions .btn-primary {
+  background: #1c1a16;
+  color: #efe6d2;
+}
+
+.verdict-actions .btn-primary:hover:not(:disabled) {
+  background: #2f2b24;
+}
+
+.verdict-actions .btn-secondary {
+  color: #1c1a16;
+  background: rgba(28, 26, 22, 0.09);
+}
+
+.verdict-actions .btn-secondary:hover:not(:disabled) {
+  background: rgba(28, 26, 22, 0.17);
+}
+
+@media (max-width: 600px) {
+  .verdict-sheet {
+    padding: 2.1rem 1.15rem 1.35rem 2.25rem;
+  }
+
+  .verdict-header {
+    flex-direction: column;
+  }
+
+  .verdict-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .verdict-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verdict-sheet,
+  .verdict-stamp.is-stamped,
+  .evidence-item {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .verdict-sheet.is-revealed {
+    transform: none;
+  }
+
+  .verdict-stamp.is-stamped {
+    opacity: 0.92;
+    transform: rotate(-5deg);
+  }
+}

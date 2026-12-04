@@ -1,0 +1,60 @@
+/* Page compte.html : connexion et inscription (habillage de css/gambling.css et css/boutique.css). */
+.compte-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.75rem;
+}
+
+.compte-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.compte-form label {
+  margin-top: 0.5rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.compte-form input {
+  padding: 0.6rem 0.7rem;
+  border: 2px solid var(--encre);
+  background: #f4efe4;
+  color: var(--encre);
+  font-family: "Space Mono", monospace;
+  font-size: 0.9rem;
+}
+
+.compte-form input:focus-visible {
+  outline: 3px solid var(--ocre);
+  outline-offset: 1px;
+}
+
+.compte-form .btn-action { margin-top: 1rem; }
+
+.compte-aide {
+  margin: 0.25rem 0 0;
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--encre-douce);
+}
+
+.compte-statut p { margin: 0 0 1rem; font-size: 1rem; }
+
+.compte-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.compte-lien {
+  display: inline-block;
+  width: auto;
+  text-decoration: none;
+}

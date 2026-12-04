@@ -1,0 +1,6 @@
+# Contexte de build : la racine du dépôt (voir mon-backend/docker-compose.yaml).
+.git
+**/node_modules
+**/.env
+**/*.log
+mon-backend/uploads

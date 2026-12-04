@@ -1,8 +1,12 @@
 # Litha Espresso Loader — NDI_2026 (Branche `Expresso`)
 
+Paquet public sur le registre npm : **[@xiwawell/litha-espresso-loader](https://www.npmjs.com/package/@xiwawell/litha-espresso-loader)**
+
 ```bash
 npm install @xiwawell/litha-espresso-loader
 ```
+
+[Installation](#instructions-dinstallation) · [Exemples](#exemples-dutilisation) · [Personnalisation](#possibilités-de-personnalisation)
 
 ## Présentation du projet
 
@@ -27,7 +31,15 @@ Le paquet réunit **deux versions indépendantes**, sans aucune dépendance exte
 
 ### Avec npm
 
-Choisissez **une** des deux versions par page (elles partagent les mêmes noms de styles) :
+Le paquet est public : aucun compte npm n'est nécessaire pour l'installer.
+
+**1. Installer**, dans le dossier de votre projet ([Node.js](https://nodejs.org) requis) :
+
+```bash
+npm install @xiwawell/litha-espresso-loader
+```
+
+**2. Importer une version**, avec un outil de build (Vite, webpack, etc.). Une page ne doit charger qu'**une** des deux, car elles partagent les mêmes noms de styles :
 
 ```js
 import LithaLoader from "@xiwawell/litha-espresso-loader";    // popup 2D
@@ -35,16 +47,46 @@ import LithaLoader from "@xiwawell/litha-espresso-loader";    // popup 2D
 import LithaLoader from "@xiwawell/litha-espresso-loader/3d"; // plein écran 3D
 ```
 
-Sans outil de build, avec une simple balise (le style et le dessin sont inclus) :
+**3. Afficher le loader** pendant un chargement :
 
-```html
-<!-- popup 2D -->
-<script src="https://unpkg.com/@xiwawell/litha-espresso-loader@1.2.0/dist/litha-loader.js"></script>
-<!-- ou plein écran 3D -->
-<script src="https://unpkg.com/@xiwawell/litha-espresso-loader@1.2.0/dist/litha-loader-3d.js"></script>
+```js
+async function charger() {
+  const cafe = LithaLoader.open();
+  await chargerLesDonnees(); // votre chargement
+  cafe.finish();
+}
 ```
 
-La variable `LithaLoader` est alors disponible dans la page. Le composant s'utilise dans un navigateur : importé côté serveur, il ne fait rien. Si WebGL n'est pas disponible, la version 3D garde la barre de progression et les messages, sans la machine.
+Le style et le dessin sont inclus : aucune feuille CSS à ajouter. Le composant s'utilise dans un navigateur ; importé côté serveur, il ne fait rien. Si WebGL n'est pas disponible, la version 3D garde la barre de progression et les messages, sans la machine.
+
+### Sans outil de build (page HTML simple)
+
+Rien à installer : copiez ceci dans un fichier `essai.html` et ouvrez-le dans un navigateur (connexion internet requise).
+
+```html
+<!doctype html>
+<meta charset="utf-8">
+<script src="https://unpkg.com/@xiwawell/litha-espresso-loader@1.2/dist/litha-loader.js"></script>
+<button id="essai">Servir un café</button>
+<script>
+  document.getElementById("essai").onclick = () => {
+    const cafe = LithaLoader.open();
+    setTimeout(cafe.finish, 4000); // à la place : la fin de votre chargement
+  };
+</script>
+```
+
+Pour la 3D, remplacez `litha-loader.js` par `litha-loader-3d.js`. La variable `LithaLoader` est disponible dans toute la page. Après un `npm install`, les mêmes fichiers sont aussi dans `node_modules/@xiwawell/litha-espresso-loader/dist/`.
+
+### Voir la démo après installation
+
+Le paquet contient la démo : ouvrez `node_modules/@xiwawell/litha-espresso-loader/index.html` dans un navigateur et choisissez la version 2D ou 3D. Aucun serveur n'est nécessaire.
+
+```powershell
+start node_modules\@xiwawell\litha-espresso-loader\index.html
+```
+
+*(Cette commande est pour Windows. Sous macOS : `open node_modules/@xiwawell/litha-espresso-loader/index.html` ; sous Linux : `xdg-open` suivi du même chemin.)*
 
 ### Depuis les sources
 

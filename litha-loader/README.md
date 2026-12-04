@@ -1,10 +1,14 @@
-# Litha Espresso Loader
+# Litha Espresso Loader — version 2D
 
 Un indicateur de chargement en fenêtre modale : une machine à café remplit un verre pendant que la page charge.
 
 JavaScript, SVG et CSS, sans dépendance ni framework.
 
+La [version 3D](../litha-loader-3d) est dans le même paquet npm. Toutes les façons d'installer sont dans le [README principal](../README.md).
+
 ## Installer
+
+Le paquet est public sur le registre npm : [@xiwawell/litha-espresso-loader](https://www.npmjs.com/package/@xiwawell/litha-espresso-loader).
 
 ```
 npm install @xiwawell/litha-espresso-loader
@@ -17,14 +21,14 @@ import LithaLoader from "@xiwawell/litha-espresso-loader";
 Sans outil de build, avec une simple balise (le style et le dessin sont inclus) :
 
 ```html
-<script src="https://unpkg.com/@xiwawell/litha-espresso-loader"></script>
+<script src="https://unpkg.com/@xiwawell/litha-espresso-loader@1.2/dist/litha-loader.js"></script>
 ```
 
 La variable `LithaLoader` est alors disponible dans la page. Le composant s'utilise dans un navigateur : importé côté serveur, il ne fait rien.
 
 ## Utiliser
 
-Chargement de durée inconnue : le verre monte lentement, l'anneau tourne, aucun pourcentage n'est affiché.
+Chargement de durée inconnue : le verre monte lentement, la barre affiche des hachures qui défilent, aucun pourcentage n'est affiché.
 
 ```js
 const cafe = LithaLoader.open();
@@ -122,7 +126,7 @@ charge, et des polices de secours sinon. Il ne télécharge rien lui-même.
 
 La démo est dans `index.html` : ouvrez-le dans un navigateur, aucun serveur n'est nécessaire.
 
-Pour construire le paquet (`dist/`) et voir son contenu, depuis le dossier `litha-loader/` :
+Le paquet npm se construit et se publie **depuis la racine du dépôt**, pas depuis ce dossier. Pour voir son contenu :
 
 ```
 npm pack --dry-run

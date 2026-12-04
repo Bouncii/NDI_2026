@@ -1,6 +1,6 @@
 {
     "name": "@xiwawell/litha-espresso-loader",
-    "version": "1.2.0",
+    "version": "1.2.2",
     "description": "Loader Litha Espresso : une machine à café animée remplit un verre pendant le chargement, en popup 2D ou en plein écran 3D",
     "keywords": [
         "loader",
@@ -24,7 +24,14 @@
     "unpkg": "dist/litha-loader.js",
     "jsdelivr": "dist/litha-loader.js",
     "files": [
-        "dist"
+        "dist",
+        "index.html",
+        "litha-loader/index.html",
+        "litha-loader/demo.js",
+        "litha-loader/loader",
+        "litha-loader-3d/index.html",
+        "litha-loader-3d/demo.js",
+        "litha-loader-3d/loader"
     ],
     "scripts": {
         "prepack": "node build.js"

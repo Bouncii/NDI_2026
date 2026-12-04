@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { parseLawyer } from '../validate.js';
 import { toGeminiContents } from '../conversation.js';
-import { callGemini } from '../gemini.js';
+import { callGemini } from '../../../shared/gemini.js';
+import { mockResponse } from '../mock.js';
 import { LAWYER_SYSTEM, LAWYER_SCHEMA } from '../prompts/lawyer.js';
 
 export const lawyerRouter = Router();
@@ -15,7 +16,7 @@ lawyerRouter.post('/lawyer', async (req, res) => {
     contents,
     schema: LAWYER_SCHEMA,
     temperature: 1.0,
-    mockKind: 'lawyer',
+    mock: () => mockResponse('lawyer'),
   });
   res.json({
     reply: typeof out.reply === 'string' && out.reply.trim() ? out.reply.trim() : 'Euh… je… respire. Beaucoup. Comme un humain.',

@@ -4,7 +4,8 @@ import { countSuspectTurns, verdictPhase, labelFor, MOODS, MAX_TURNS } from '../
 import { telemetryBrief } from '../telemetry.js';
 import { stylometryBrief } from '../stylometry.js';
 import { toGeminiContents } from '../conversation.js';
-import { callGemini } from '../gemini.js';
+import { callGemini } from '../../../shared/gemini.js';
+import { mockResponse } from '../mock.js';
 import { buildInspectorSystem, QUESTION_SCHEMA, MIXED_SCHEMA, VERDICT_SCHEMA } from '../prompts/inspector.js';
 
 export const interrogateRouter = Router();
@@ -32,7 +33,7 @@ interrogateRouter.post('/interrogate', async (req, res) => {
     closing: input.forceVerdict ? FORCE_NOTE : null,
   });
   const ask = (schema, mockKind, thinking = 'minimal') =>
-    callGemini({ system, contents, schema, thinking, mockKind, mockCtx: { turn } });
+    callGemini({ system, contents, schema, thinking, mock: () => mockResponse(mockKind, { turn }) });
 
   if (phase === 'forbidden') {
     return res.json(toQuestion(await ask(QUESTION_SCHEMA, 'question'), turn));

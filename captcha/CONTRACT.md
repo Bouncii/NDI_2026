@@ -1,7 +1,31 @@
 # Contrat API — Inspecteur Turing
 
-Backend : Node.js + Express (`server.js`). Le frontend (`public/`) est servi en statique sur `/`.
-Toutes les routes API sont sous `/api`, en JSON UTF-8.
+Backend : Node.js + Express. Le module est branchable dans n'importe quel serveur Express 4/5
+via `captcha/server/index.js` ; `captcha/server.js` est un serveur autonome pour le développement.
+
+Toutes les routes API du captcha sont sous **`/api/captcha`**, en JSON UTF-8.
+Le frontend (`public/`) est servi sous `/captcha/` (et sur `/` en serveur autonome).
+
+| Méthode | Route | Rôle |
+|---|---|---|
+| `GET` | `/api/captcha/config` | Configuration du jeu |
+| `GET` | `/api/captcha/health` | État du serveur (supervision) |
+| `POST` | `/api/captcha/interrogate` | Un tour d'interrogatoire → question ou verdict |
+| `POST` | `/api/captcha/lawyer` | Réplique de l'avocat IA |
+
+> **Transition** : le serveur autonome accepte encore l'ancien préfixe `/api/...` (alias temporaire)
+> tant que `public/js/api.js` n'est pas passé à `/api/captcha`.
+
+### Intégration dans le serveur principal
+
+```js
+import { captchaApi, captchaStatic } from './captcha/server/index.js';
+app.use('/api/captcha', captchaApi);   // parseur JSON, limiteur (30/min/IP) et erreurs JSON inclus
+app.use('/captcha', captchaStatic);
+```
+
+Le serveur principal doit fournir les variables `GEMINI_API_KEY`, `GEMINI_MODEL` (opt.),
+`GEMINI_MOCK` (opt.), `MAIN_SITE_URL` (opt.), et déployer le dossier `shared/` à côté de `captcha/`.
 
 **Le serveur est sans état** : le frontend conserve toute la partie (historique, télémétrie, difficulté)
 et renvoie l'historique complet à chaque appel.
@@ -55,7 +79,7 @@ toute la télémétrie quelle que soit la difficulté.
 
 ---
 
-## `GET /api/config`
+## `GET /api/captcha/config`
 
 ```json
 {
@@ -68,7 +92,7 @@ toute la télémétrie quelle que soit la difficulté.
 
 `mainSiteUrl` est la cible des boutons « Quitter » et « Accéder au site ».
 
-## `GET /api/health`
+## `GET /api/captcha/health`
 
 ```json
 { "ok": true, "mock": false }
@@ -76,7 +100,7 @@ toute la télémétrie quelle que soit la difficulté.
 
 ---
 
-## `POST /api/interrogate`
+## `POST /api/captcha/interrogate`
 
 ### Requête
 
@@ -152,7 +176,7 @@ Le frontend ne doit donc **pas** compter lui-même les tours pour décider de la
 
 ---
 
-## `POST /api/lawyer`
+## `POST /api/captcha/lawyer`
 
 L'avocat (une seconde IA) répond **à la place du suspect**, à la première personne.
 
@@ -181,8 +205,8 @@ L'avocat (une seconde IA) répond **à la place du suspect**, à la première pe
 ```
 mode = "lawyer"; input désactivé
 loop:
-  await Promise.all([sleep(2500), POST /api/lawyer])          → push suspect
-  await Promise.all([sleep(2500), POST /api/interrogate {mode:"lawyer"}])
+  await Promise.all([sleep(2500), POST /api/captcha/lawyer])          → push suspect
+  await Promise.all([sleep(2500), POST /api/captcha/interrogate {mode:"lawyer"}])
   si type === "verdict" → écran verdict, stop ; sinon push inspector et recommencer
 ```
 

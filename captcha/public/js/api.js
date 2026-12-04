@@ -10,6 +10,9 @@
 
 export const MOCK_MODE = false;
 
+/** Préfixe des routes du captcha côté backend. */
+const API_BASE = '/api/captcha';
+
 const MOCK_CONFIG = {
   mainSiteUrl: '/',
   minTurns: 5,
@@ -325,7 +328,7 @@ export async function fetchConfig(signal) {
   if (MOCK_MODE) {
     return { ...MOCK_CONFIG };
   }
-  return fetchJson('/api/config', { method: 'GET', signal });
+  return fetchJson(`${API_BASE}/config`, { method: 'GET', signal });
 }
 
 export async function postInterrogate(
@@ -344,7 +347,7 @@ export async function postInterrogate(
     return mockInterrogate(payload, signal);
   }
 
-  return fetchJson('/api/interrogate', {
+  return fetchJson(`${API_BASE}/interrogate`, {
     method: 'POST',
     body: JSON.stringify(payload),
     signal,
@@ -358,7 +361,7 @@ export async function postLawyer({ history }, signal) {
     return mockLawyer(payload, signal);
   }
 
-  return fetchJson('/api/lawyer', {
+  return fetchJson(`${API_BASE}/lawyer`, {
     method: 'POST',
     body: JSON.stringify(payload),
     signal,

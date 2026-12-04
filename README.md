@@ -1,5 +1,15 @@
 # NDI_2026
 
+## API des tirages
+
+À ajouter dans le point d'entrée Node.js :
+
+```js
+import gamblingRoutes from "./routes/gamblingRoutes.js";
+app.use(express.json());
+app.use("/api", gamblingRoutes);
+```
+
 ## Quiz dans le terminal
 
 Après avoir chargé les cartes dans un `Carte_musee`, lancez un quiz avec :

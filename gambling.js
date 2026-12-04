@@ -1,7 +1,10 @@
 const MISE_PRESSE = 10;
 const MISE_ROUE = 20;
 
-let money = 50;
+const MONEY_KEY = "ndi-bons";
+const storedMoneyValue = localStorage.getItem(MONEY_KEY);
+const storedMoney = storedMoneyValue === null ? 50 : Number(storedMoneyValue);
+let money = Number.isFinite(storedMoney) && storedMoney >= 0 ? Math.floor(storedMoney) : 50;
 let busy = false;
 let wheelAngle = 0;
 
@@ -14,7 +17,6 @@ const SYMBOLES = [
   { nom: "COURONNE", triple: 250, paire: 60, poids: 10, svg: `<svg viewBox="0 0 48 48" fill="none" stroke="#111111" stroke-width="2.6"><polygon points="7,36 10,15 19,25 24,11 29,25 38,15 41,36" fill="#d92b1e"/><line x1="7" y1="40" x2="41" y2="40"/></svg>` }
 ];
 
-// 12 secteurs : 1 seul +150, 2 secteurs -100, gains (+50 / +20) et relances favorisés
 const SECTEURS_ROUE = [
   { label: "+150", color: "#e3b23c", textColor: "#111111", delta: 150 },
   { label: "+50", color: "#111111", textColor: "#f3efe6", delta: 50 },
@@ -32,7 +34,10 @@ const SECTEURS_ROUE = [
 
 const $ = (id) => document.getElementById(id);
 const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-const setMoney = (val) => { money = Math.max(0, Math.round(val)); };
+const setMoney = (val) => {
+  money = Math.max(0, Math.round(val));
+  localStorage.setItem(MONEY_KEY, String(money));
+};
 
 const rouleaux = [$("r0"), $("r1"), $("r2")];
 const wheelCanvas = $("wheel-canvas");
@@ -43,7 +48,6 @@ function updateUI() {
   $("btn-slot").disabled = busy || money < MISE_PRESSE;
   $("btn-wheel").disabled = busy || money < MISE_ROUE;
   if ($("btn-roulette")) $("btn-roulette").disabled = busy || money < miseCyl;
-  $("btn-secours").style.display = money < MISE_PRESSE ? "inline-block" : "none";
 }
 
 function setRouleau(el, sym) {
@@ -345,5 +349,4 @@ drawWheel();
 
 $("btn-slot").addEventListener("click", launchMachine);
 $("btn-wheel").addEventListener("click", launchFortuneWheel);
-$("btn-secours").addEventListener("click", () => { setMoney(money + 50); updateUI(); });
 updateUI();

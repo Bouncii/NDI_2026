@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOUTIQUE // MUSÉE NDI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="gambling.css" />
+  <link rel="stylesheet" href="boutique.css" />
+</head>
+<body>
+  <div class="cadre-general">
+    <header class="bandeau-titre">
+      <div class="col-cote">
+        <a class="retour-jeu" href="gambling.html">← RETOUR AUX TIRAGES</a>
+        <span>NDI // ARCHIVE 09</span>
+      </div>
+      <h1>BOUTIQUE<br><em>DU MUSÉE</em></h1>
+      <div class="compteur-brut">
+        <span class="etiquette">BON(S) EN CAISSE</span>
+        <span class="chiffre" id="solde">—</span>
+        <span class="prix-boutique">RETRAIT : 250 BONS</span>
+      </div>
+    </header>
+
+    <main class="grille-boutique">
+      <section class="poste poste-boutique">
+        <div>
+          <div class="poste-entete">
+            <span class="num">N° 01</span>
+            <h2>RÉCUPÉRER UNE CARTE</h2>
+          </div>
+          <p class="mention-regles">UN TIRAGE ALÉATOIRE PAR RETRAIT — PRIX FIXE : <b>250 BONS</b></p>
+          <div class="produit-carte" aria-hidden="true">
+            <span class="produit-marque">COLLECTION PERMANENTE</span>
+            <span class="produit-symbole">✳</span>
+            <span class="produit-legende">UNE PIÈCE<br>DES ARCHIVES</span>
+          </div>
+          <p class="note-stock" id="stock-info">Chargement du stock du musée…</p>
+        </div>
+        <div>
+          <div class="resultat-poste" id="boutique-statut" role="status" aria-live="polite">OUVERTURE DES ARCHIVES…</div>
+          <button type="button" class="btn-action btn-boutique" id="btn-recuperer" disabled>RÉCUPÉRER UNE CARTE (-250)</button>
+        </div>
+      </section>
+
+      <section class="poste poste-carnet">
+        <div>
+          <div class="poste-entete">
+            <span class="num">N° 02</span>
+            <h2>MON CARNET</h2>
+          </div>
+          <p class="mention-regles" id="carnet-compteur">CARTES COLLECTIONNÉES : —</p>
+          <div class="liste-cartes" id="liste-cartes" aria-live="polite">
+            <p class="etat-vide">Chargement du carnet…</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <p class="note-persistance">Les retraits et le solde de cette boutique sont mémorisés dans ce navigateur.</p>
+  </div>
+
+  <script src="boutique.js"></script>
+</body>
+</html>

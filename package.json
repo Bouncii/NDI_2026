@@ -1,0 +1,12 @@
+{
+  "name": "ndi-2026-local-test",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:local": "node local-test-server.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

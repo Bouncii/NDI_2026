@@ -43,4 +43,14 @@ export const enigmaController = {
       next(err);
     }
   },
+
+  async check(req, res, next) {
+    try {
+      const { code, id_enigma } = req.query;
+      const result = await enigmaService.checkCode(id_enigma, code);
+      res.json(result);
+    } catch (err) {
+      next(err);
+    }
+  },
 };

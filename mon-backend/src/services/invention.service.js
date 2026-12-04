@@ -24,6 +24,7 @@ function validatePayload(payload) {
     description: payload.description ? String(payload.description).trim() : null,
     annee: payload.annee || null,
     image: payload.image ? String(payload.image).trim() : null,
+    room_id: payload.room_id !== undefined && payload.room_id !== null ? Number(payload.room_id) : null,
   };
 }
 
@@ -40,14 +41,12 @@ export const inventionService = {
   },
 
   async create(payload) {
-    const data = validatePayload(payload);
-    return inventionRepository.create(data);
+    return inventionRepository.create(validatePayload(payload));
   },
 
   async update(id, payload) {
     validateId(id);
-    const data = validatePayload(payload);
-    const updated = await inventionRepository.update(id, data);
+    const updated = await inventionRepository.update(id, validatePayload(payload));
     if (!updated) throw httpError(404, 'Invention introuvable.');
     return updated;
   },

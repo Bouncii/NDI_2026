@@ -1,28 +1,26 @@
-import { pool } from "../config/db.js";
+import { pool } from '../config/db.js';
 
 export const userRepository = {
-
-  async getAll() {
+  async findAll() {
     const [rows] = await pool.execute(
-      'SELECT * FROM users ORDER BY id DESC'
+      'SELECT id, email, pseudo, time_total, sold, created_at FROM users ORDER BY id DESC'
     );
     return rows;
   },
 
-  async getUserById(id) {
+  async findById(id) {
     const [rows] = await pool.execute(
-        "SELECT * FROM users WHERE id=?", id
+      'SELECT id, email, pseudo, time_total, sold, created_at FROM users WHERE id = ?',
+      [id]
     );
-    return rows[0] || null
+    return rows[0] || null;
   },
 
-  async create({ email, pseudo, solde = 1}) {
+  async create({ email, pseudo, time_total = 0, sold = 0 }) {
     const [result] = await pool.execute(
-      'INSERT INTO users (email, pseudo, solde) VALUES (?, ?, ?, ?)',
-      [email, pseudo, solde, temps_total]
+      'INSERT INTO users (email, pseudo, time_total, sold) VALUES (?, ?, ?, ?)',
+      [email, pseudo, time_total, sold]
     );
-    return this.getUserById(result.insertId);
+    return this.findById(result.insertId);
   },
-
-}
-
+};

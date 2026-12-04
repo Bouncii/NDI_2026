@@ -39,14 +39,12 @@ export const enigmaService = {
   },
 
   async create(payload) {
-    const data = validatePayload(payload);
-    return enigmaRepository.create(data);
+    return enigmaRepository.create(validatePayload(payload));
   },
 
   async update(id, payload) {
     validateId(id);
-    const data = validatePayload(payload);
-    const updated = await enigmaRepository.update(id, data);
+    const updated = await enigmaRepository.update(id, validatePayload(payload));
     if (!updated) throw httpError(404, 'Énigme introuvable.');
     return updated;
   },
@@ -55,5 +53,23 @@ export const enigmaService = {
     validateId(id);
     const deleted = await enigmaRepository.remove(id);
     if (!deleted) throw httpError(404, 'Énigme introuvable.');
+  },
+
+  async checkCode(idEnigma, code) {
+    const parsedId = Number(idEnigma);
+    if (!Number.isInteger(parsedId) || parsedId <= 0 || !code) {
+      throw httpError(400, 'Les paramètres query id_enigma et code sont obligatoires.');
+    }
+
+    const enigma = await enigmaRepository.findById(parsedId);
+    if (!enigma) {
+      throw httpError(404, 'Énigme introuvable.');
+    }
+
+    const valid = String(enigma.code).trim() === String(code).trim();
+    return {
+      valid,
+      id_enigma: enigma.id,
+    };
   },
 };

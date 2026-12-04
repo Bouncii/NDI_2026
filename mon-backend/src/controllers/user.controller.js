@@ -3,8 +3,7 @@ import { userService } from '../services/user.service.js';
 export const userController = {
   async getAll(req, res, next) {
     try {
-      const users = await userService.listUsers();
-      res.json(users);
+      res.json(await userService.listUsers());
     } catch (err) {
       next(err);
     }
@@ -30,7 +29,7 @@ export const userController = {
 
   async buyInvention(req, res, next) {
     try {
-      const inventionId = req.body.invention_id ?? req.body.id_card;
+      const inventionId = req.body?.invention_id ?? req.body?.id_card;
       const result = await userService.buyInvention(Number(req.params.id), inventionId);
       res.status(201).json(result);
     } catch (err) {
@@ -40,7 +39,7 @@ export const userController = {
 
   async updateSold(req, res, next) {
     try {
-      const updatedUser = await userService.adjustSold(Number(req.params.id), req.body.amount);
+      const updatedUser = await userService.adjustSold(Number(req.params.id), req.body?.amount);
       res.json(updatedUser);
     } catch (err) {
       next(err);

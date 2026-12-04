@@ -1,3 +1,5 @@
+SET NAMES utf8mb4;
+
 CREATE TABLE IF NOT EXISTS users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   email VARCHAR(255) NOT NULL UNIQUE,
@@ -5,7 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   time_total INT DEFAULT 0,
   sold FLOAT DEFAULT 0
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS inventions (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -15,27 +17,27 @@ CREATE TABLE IF NOT EXISTS inventions (
   image VARCHAR(255),
   room_id INT,
   price FLOAT DEFAULT 0
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS user_cards (
   id_user INT NOT NULL,
   id_card INT NOT NULL,
   PRIMARY KEY (id_user, id_card)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS enigma (
   id INT AUTO_INCREMENT PRIMARY KEY,
   description TEXT,
   code VARCHAR(4)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS room (
   id INT AUTO_INCREMENT PRIMARY KEY,
   enigma_id INT
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS checked_rooms (
   id_room INT NOT NULL,
   user_id INT NOT NULL,
   PRIMARY KEY (id_room, user_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

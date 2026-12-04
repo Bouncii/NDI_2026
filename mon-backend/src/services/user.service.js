@@ -40,9 +40,7 @@ export const userService = {
   async getUserCards(userId) {
     validateId(userId, 'ID utilisateur');
     const user = await userRepository.findById(userId);
-    if (!user) {
-      throw httpError(404, 'Utilisateur introuvable.');
-    }
+    if (!user) throw httpError(404, 'Utilisateur introuvable.');
     return userRepository.findCardsByUserId(userId);
   },
 
@@ -50,7 +48,6 @@ export const userService = {
     validateId(userId, 'ID utilisateur');
     const parsedInventionId = Number(inventionId);
     validateId(parsedInventionId, 'ID invention');
-
     return userRepository.buyInvention(userId, parsedInventionId);
   },
 
@@ -64,7 +61,7 @@ export const userService = {
       String(amount).trim() === '' ||
       !Number.isFinite(Number(amount))
     ) {
-      throw httpError(400, 'Le champ amount doit être un nombre valide (ex: 20 ou -15).');
+      throw httpError(400, 'Le champ amount doit être un nombre valide (ex: 50 ou -15).');
     }
 
     return userRepository.updateSoldByDelta(userId, Number(amount));

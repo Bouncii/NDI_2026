@@ -3,8 +3,7 @@ import { roomService } from '../services/room.service.js';
 export const roomController = {
   async getOne(req, res, next) {
     try {
-      const room = await roomService.getRoomDetails(Number(req.params.id));
-      res.json(room);
+      res.json(await roomService.getRoomDetails(Number(req.params.id)));
     } catch (err) {
       next(err);
     }
@@ -12,8 +11,7 @@ export const roomController = {
 
   async getCheckedByUser(req, res, next) {
     try {
-      const rooms = await roomService.getCheckedRoomsByUser(Number(req.params.id));
-      res.json(rooms);
+      res.json(await roomService.getCheckedRoomsByUser(Number(req.params.id)));
     } catch (err) {
       next(err);
     }
@@ -21,8 +19,7 @@ export const roomController = {
 
   async finish(req, res, next) {
     try {
-      const result = await roomService.finishRoom(Number(req.params.id), req.body);
-      res.json(result);
+      res.json(await roomService.finishRoom(Number(req.params.id), req.body));
     } catch (err) {
       next(err);
     }

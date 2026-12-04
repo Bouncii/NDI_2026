@@ -57,28 +57,20 @@ export const roomRepository = {
         'SELECT id, pseudo, sold FROM users WHERE id = ? FOR UPDATE',
         [userId]
       );
-      if (!user) {
-        throw httpError(404, 'Utilisateur introuvable.');
-      }
+      if (!user) throw httpError(404, 'Utilisateur introuvable.');
 
       const [[room]] = await conn.execute(
         'SELECT id, enigma_id FROM room WHERE id = ?',
         [roomId]
       );
-      if (!room) {
-        throw httpError(404, 'Room introuvable.');
-      }
-      if (!room.enigma_id) {
-        throw httpError(400, 'Aucune énigme associée à cette room.');
-      }
+      if (!room) throw httpError(404, 'Room introuvable.');
+      if (!room.enigma_id) throw httpError(400, 'Aucune énigme associée à cette room.');
 
       const [[enigma]] = await conn.execute(
         'SELECT id, code FROM enigma WHERE id = ?',
         [room.enigma_id]
       );
-      if (!enigma) {
-        throw httpError(404, 'Énigme associée introuvable.');
-      }
+      if (!enigma) throw httpError(404, 'Énigme associée introuvable.');
 
       if (String(enigma.code).trim() !== String(code).trim()) {
         throw httpError(400, 'Code d’énigme incorrect.');

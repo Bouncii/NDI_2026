@@ -1,23 +1,22 @@
 import mysql from 'mysql2/promise';
-import { env } from './env.js';
 
 export const pool = mysql.createPool({
-  host: env.db.host,
-  port: env.db.port,
-  user: env.db.user,
-  password: env.db.password,
-  database: env.db.name,
+  host: process.env.DB_HOST || '127.0.0.1',
+  port: Number(process.env.DB_PORT) || 3306,
+  database: process.env.DB_NAME || 'ndi_2026',
+  user: process.env.DB_USER || 'ndi_user',
+  password: process.env.DB_PASSWORD || 'ndi_pass_change_me',
+  charset: 'utf8mb4',
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  allowPublicKeyRetrieval: true
 });
 
-export async function pingDbTest() {
+export async function pingDatabase() {
   const conn = await pool.getConnection();
   try {
     await conn.ping();
-  }finally{
+  } finally {
     conn.release();
   }
 }

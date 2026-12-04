@@ -1,0 +1,6 @@
+{
+  "name": "@ndi/shared",
+  "private": true,
+  "description": "Code partagé entre les modules NDI 2026 (client Gemini).",
+  "type": "module"
+}

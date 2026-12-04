@@ -1,5 +1,4 @@
 import { enigmaRepository } from '../repositories/enigma.repository.js';
-import { roomRepository } from '../repositories/room.repository.js';
 
 function httpError(statusCode, message) {
   const err = new Error(message);
@@ -63,13 +62,11 @@ export const enigmaService = {
     }
 
     const enigma = await enigmaRepository.findById(parsedId);
-    if (!enigma) {
-      throw httpError(404, 'Énigme introuvable.');
-    }
+    if (!enigma) throw httpError(404, 'Énigme introuvable.');
 
     return {
       valid: String(enigma.code).trim() === String(code).trim(),
       id_enigma: enigma.id,
     };
-  }
+  },
 };

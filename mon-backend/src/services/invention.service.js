@@ -22,7 +22,11 @@ function validatePayload(payload) {
 
   let price = 0;
   if (payload.price !== undefined && payload.price !== null && payload.price !== '') {
-    if (typeof payload.price === 'boolean' || !Number.isFinite(Number(payload.price)) || Number(payload.price) < 0) {
+    if (
+      typeof payload.price === 'boolean' ||
+      !Number.isFinite(Number(payload.price)) ||
+      Number(payload.price) < 0
+    ) {
       throw httpError(400, 'Le champ price doit être un nombre positif ou nul.');
     }
     price = Number(payload.price);

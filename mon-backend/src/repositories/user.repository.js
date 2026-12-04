@@ -51,17 +51,13 @@ export const userRepository = {
         'SELECT id, pseudo, sold FROM users WHERE id = ? FOR UPDATE',
         [userId]
       );
-      if (!user) {
-        throw httpError(404, 'Utilisateur introuvable.');
-      }
+      if (!user) throw httpError(404, 'Utilisateur introuvable.');
 
       const [[invention]] = await conn.execute(
         'SELECT id, name, description, annee, image, room_id, price FROM inventions WHERE id = ?',
         [inventionId]
       );
-      if (!invention) {
-        throw httpError(404, 'Invention introuvable.');
-      }
+      if (!invention) throw httpError(404, 'Invention introuvable.');
 
       const [[alreadyOwned]] = await conn.execute(
         'SELECT 1 AS owned FROM user_cards WHERE id_user = ? AND id_card = ?',
@@ -80,11 +76,7 @@ export const userRepository = {
 
       const newSold = Math.round((currentSold - price) * 100) / 100;
 
-      await conn.execute(
-        'UPDATE users SET sold = ? WHERE id = ?',
-        [newSold, userId]
-      );
-
+      await conn.execute('UPDATE users SET sold = ? WHERE id = ?', [newSold, userId]);
       await conn.execute(
         'INSERT INTO user_cards (id_user, id_card) VALUES (?, ?)',
         [userId, inventionId]
@@ -115,28 +107,22 @@ export const userRepository = {
         'SELECT id, email, pseudo, time_total, sold, created_at FROM users WHERE id = ? FOR UPDATE',
         [userId]
       );
-      if (!user) {
-        throw httpError(404, 'Utilisateur introuvable.');
-      }
+      if (!user) throw httpError(404, 'Utilisateur introuvable.');
 
       const currentSold = Number(user.sold ?? 0);
       const newSold = Math.round((currentSold + amount) * 100) / 100;
 
       if (newSold < 0) {
-        throw httpError(400, `Solde insuffisant : impossible de retirer ${Math.abs(amount)} € (solde actuel : ${currentSold} €).`);
+        throw httpError(
+          400,
+          `Solde insuffisant : impossible de retirer ${Math.abs(amount)} € (solde actuel : ${currentSold} €).`
+        );
       }
 
-      await conn.execute(
-        'UPDATE users SET sold = ? WHERE id = ?',
-        [newSold, userId]
-      );
-
+      await conn.execute('UPDATE users SET sold = ? WHERE id = ?', [newSold, userId]);
       await conn.commit();
 
-      return {
-        ...user,
-        sold: newSold,
-      };
+      return { ...user, sold: newSold };
     } catch (err) {
       await conn.rollback();
       throw err;

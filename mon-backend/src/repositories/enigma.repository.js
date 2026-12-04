@@ -3,7 +3,7 @@ import { pool } from '../config/db.js';
 export const enigmaRepository = {
   async findAll() {
     const [rows] = await pool.execute(
-      'SELECT id, description, code FROM enigma ORDER BY id ASC'
+      'SELECT id, description FROM enigma ORDER BY id ASC'
     );
     return rows;
   },

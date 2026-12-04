@@ -13,10 +13,7 @@ export const roomService = {
     }
 
     const room = await roomRepository.findByIdWithDetails(id);
-    if (!room) {
-      throw httpError(404, 'Room introuvable.');
-    }
-
+    if (!room) throw httpError(404, 'Room introuvable.');
     return room;
   },
 
@@ -24,7 +21,6 @@ export const roomService = {
     if (!Number.isInteger(userId) || userId <= 0) {
       throw httpError(400, 'ID utilisateur invalide.');
     }
-
     return roomRepository.findCheckedRoomsByUserId(userId);
   },
 

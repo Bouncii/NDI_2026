@@ -1,5 +1,6 @@
 /**
  * Contenu des 5 salles : c'est ici qu'on change les textes, les fiches et les codes.
+ * Avec un back end, ce que la base fournit les remplace (js/contenu.js) ; ceci reste le secours.
  * Salles 01 à 04 reprises de la maquette 2 ; salle 05 : la nôtre.
  */
 const SALLES = Object.freeze([
@@ -232,11 +233,14 @@ const SALLES = Object.freeze([
     curatorialNote:
       'Dernière salle : le retour vers 2026 commence et les dates quittent votre mémoire. Les salles précédentes restent ouvertes si un souvenir vous échappe.',
     riddlePrompt:
-      'Dernier code à 4 chiffres : le dernier chiffre de chaque année effacée, dans l\'ordre des salles 01 à 04.',
-    hintText: 'Smartphone 2007 → "7" | Modèles 2023 → "3" | Batteries 2029 → "9" | Quantique 2041 → "1" => Code : 7391.',
-    secretCode: '7391',
+      'Tournez chaque souvenir jusqu\'à pouvoir lire son énigme, puis composez l\'année au clavier.',
+    // Pas de code unique ici : une année par souvenir (scène 3D de scene-enigme.js).
+    mecanique: 'souvenirs',
     inventions: [
       {
+        annee: '2007',
+        enigme: 'Je tiens dans la poche et on me touche du doigt. En quelle année suis-je arrivé ?',
+        salleSource: '01',
         year: '20??',
         ref: 'INV-??-A',
         category: 'SOUVENIR',
@@ -246,6 +250,9 @@ const SALLES = Object.freeze([
         clueDetail: 'Retrouvez son année en salle 01',
       },
       {
+        annee: '2023',
+        enigme: 'Je lis, je regarde et j\'écris du code. En quelle année suis-je devenu copilote ?',
+        salleSource: '02',
         year: '20??',
         ref: 'INV-??-B',
         category: 'SOUVENIR',
@@ -255,6 +262,9 @@ const SALLES = Object.freeze([
         clueDetail: 'Retrouvez son année en salle 02',
       },
       {
+        annee: '2029',
+        enigme: 'Je garde l\'énergie du quartier grâce au sodium. En quelle année ?',
+        salleSource: '03',
         year: '20??',
         ref: 'INV-??-C',
         category: 'SOUVENIR',
@@ -264,6 +274,9 @@ const SALLES = Object.freeze([
         clueDetail: 'Retrouvez son année en salle 03',
       },
       {
+        annee: '2041',
+        enigme: 'Je calcule en quantique et je corrige mes erreurs. En quelle année ?',
+        salleSource: '04',
         year: '20??',
         ref: 'INV-??-D',
         category: 'SOUVENIR',

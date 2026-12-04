@@ -7,6 +7,56 @@
   background-size: 24px 24px;
 }
 
+/* La tour et les étages occupent toute la fenêtre, les commandes posées par-dessus. */
+.musee {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 30rem;
+  overflow: hidden;
+  background: #0B0F17;
+}
+
+.musee-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #FFFFFF;
+}
+
+.musee-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.6rem 0.6rem max(0.6rem, env(safe-area-inset-bottom));
+  pointer-events: none; /* le glisser atteint la 3D entre les commandes */
+}
+
+/* Dans un étage : plus rien d'autre que la galerie. */
+.musee.immersion {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  height: auto;
+  min-height: 0;
+}
+
+html.immersion { overflow: hidden; }
+
+/* Sans 3D : un en-tête et un message, le tableau de bord juste dessous. */
+.musee.sans3d {
+  display: flex;
+  flex-direction: column-reverse;
+  height: auto;
+  min-height: 0;
+}
+
+.musee.sans3d .musee-scene,
+.musee.sans3d .musee-hud { position: static; }
+
 /* Vibration mécanique en cas de mauvais code */
 @keyframes mechanicalShake {
   0%, 100% { transform: translateX(0); }

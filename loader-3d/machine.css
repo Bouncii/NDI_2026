@@ -1,0 +1,61 @@
+/* Styles de la scène 3D plein écran Litha Espresso — DA Chrono-Musée 2046 (maq4). */
+
+.litha-3d-wrap {
+  position: relative;
+  width: min(860px, 100%);
+  height: 100%;
+  min-height: 240px;
+  margin: 0 auto;
+  background: transparent;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.litha-3d-wrap::before {
+  content: "DIORAMA_3D // 2046";
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  z-index: 2;
+  pointer-events: none;
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #22d3ee;
+  text-shadow: 0 0 8px rgba(6, 182, 212, 0.55);
+}
+
+.litha-3d-wrap::after {
+  content: "GLISSER POUR PIVOTER ↻";
+  position: absolute;
+  bottom: 6px;
+  right: 8px;
+  z-index: 2;
+  pointer-events: none;
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: rgba(148, 163, 184, 0.8);
+}
+
+.litha-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.litha-3d-canvas:active {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .litha-3d-canvas {
+    cursor: default;
+  }
+  .litha-3d-wrap::after {
+    display: none;
+  }
+}

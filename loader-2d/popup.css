@@ -1,0 +1,242 @@
+/* La fenêtre du loader, dans la DA du Musée des réussites 2046 :
+   papier, encre noire, ombres dures, angles droits. Vert Litha en accent.
+   Les polices Archivo Black, Space Mono et Inter sont utilisées si la page
+   les charge ; sinon les polices de secours prennent le relais. */
+
+dialog.litha-2d {
+  --progress: 0;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+  width: min(390px, calc(100vw - 44px));
+  max-height: calc(100vh - 44px);
+  max-height: calc(100dvh - 44px);
+  padding: 0 24px 22px;
+  border: 4px solid var(--litha-bordure, #000);
+  border-radius: var(--litha-rayon, 0);
+  background: var(--litha-fond, #fff);
+  color: var(--litha-texte, #111);
+  font-family: var(--litha-police, Inter, system-ui, -apple-system, "Segoe UI", sans-serif);
+  text-align: center;
+  box-shadow: 10px 10px 0 var(--litha-bordure, #000);
+}
+
+dialog.litha-2d::backdrop {
+  background: var(--litha-voile,
+    linear-gradient(to right, rgb(0 0 0 / 0.07) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(to bottom, rgb(0 0 0 / 0.07) 1px, transparent 1px) 0 0 / 24px 24px,
+    rgb(244 241 234 / 0.96));
+}
+
+dialog.litha-2d[open] {
+  animation: litha-2d-entree 0.22s ease-out;
+}
+
+@keyframes litha-2d-entree {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+.litha-2d .litha-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 -24px 16px;
+  padding: 12px 16px;
+  background: var(--litha-piste, #f4f1ea);
+  border-bottom: 4px solid var(--litha-bordure, #000);
+}
+
+.litha-2d .litha-entete h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+
+.litha-2d .litha-badge,
+.litha-2d .litha-pourcent,
+.litha-2d .litha-message,
+.litha-2d .litha-son {
+  font-family: "Space Mono", ui-monospace, Consolas, monospace;
+  font-weight: 700;
+}
+
+.litha-2d .litha-badge {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  color: #111;
+  background: var(--litha-surligne, #facc15);
+  border: 2px solid var(--litha-bordure, #000);
+}
+
+.litha-2d .litha-fermer,
+.litha-2d .litha-son {
+  appearance: none;
+  border: 2px solid var(--litha-bordure, #000);
+  border-radius: 0;
+  background: #fff;
+  color: #111;
+  box-shadow: 3px 3px 0 var(--litha-bordure, #000);
+  cursor: pointer;
+}
+
+.litha-2d .litha-fermer {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0;
+  font: 700 1.2rem/1 "Space Mono", ui-monospace, Consolas, monospace;
+}
+
+.litha-2d .litha-fermer:hover,
+.litha-2d .litha-son:hover {
+  background: var(--litha-surligne, #facc15);
+}
+
+.litha-2d .litha-fermer:active,
+.litha-2d .litha-son:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--litha-bordure, #000);
+}
+
+.litha-2d .litha-fermer:focus-visible,
+.litha-2d .litha-son:focus-visible {
+  outline: 3px solid var(--litha-accent, #165C2E);
+  outline-offset: 3px;
+}
+
+.litha-2d .litha-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 36vh;
+  margin: -4px auto 12px;
+}
+
+/* Le dessin de la machine reprend les encres et aplats du musée,
+   sans modifier machine.js. */
+dialog.litha-2d .litha-machine [stroke="#241410"] { stroke: #000; }
+dialog.litha-2d .litha-machine [fill="#241410"],
+dialog.litha-2d .litha-machine [fill="#2e1712"] { fill: #111; }
+dialog.litha-2d .litha-machine rect[fill="#faefe0"] { fill: #fff; }
+dialog.litha-2d .litha-machine rect[fill="#e5c799"],
+dialog.litha-2d .litha-machine circle[fill="#e5c799"],
+dialog.litha-2d .litha-machine rect[fill="#cfa978"] { fill: var(--litha-surligne, #facc15); }
+dialog.litha-2d .litha-machine path[fill="#e8c99b"],
+dialog.litha-2d .litha-machine ellipse[fill="#e5d3bc"] { fill: #e6e0d2; }
+
+/* Barre de progression à bords noirs, comme la progression des salles */
+.litha-2d .litha-jauge {
+  height: 18px;
+  border: 2px solid var(--litha-bordure, #000);
+  background: linear-gradient(to right,
+    var(--litha-accent, #165C2E) calc(var(--progress) * 100%),
+    var(--litha-piste, #f4f1ea) 0);
+}
+
+.litha-2d .litha-jauge span {
+  display: none;
+}
+
+.litha-2d .litha-pourcent {
+  min-height: 1.4em;
+  margin: 6px 0 8px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.litha-2d .litha-message {
+  min-height: 3em;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.litha-2d .litha-outils {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.litha-2d .litha-son {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  padding: 6px 12px;
+}
+
+.litha-2d .litha-son[aria-pressed="true"],
+.litha-2d .litha-son[aria-pressed="true"]:hover {
+  background: #111;
+  color: var(--litha-surligne, #facc15);
+}
+
+/* Dessin provisoire, utilisé tant que machine.js n'existe pas. */
+dialog.litha-2d .provisoire .cafe {
+  fill: var(--litha-cafe, #6f4e37);
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transform: scaleY(var(--progress));
+}
+
+dialog.litha-2d .provisoire .filet {
+  fill: var(--litha-cafe, #6f4e37);
+  opacity: 0;
+}
+
+dialog.litha-2d[data-etat="extraction"] .provisoire .filet {
+  opacity: 1;
+}
+
+dialog.litha-2d .provisoire .verre {
+  fill: none;
+  stroke: var(--litha-texte, #111);
+  stroke-width: 4;
+}
+
+/* Durée inconnue : des hachures qui défilent, sans niveau à lire. */
+dialog.litha-2d[data-mode="indetermine"]:not([data-etat="pret"]) .litha-jauge {
+  background: repeating-linear-gradient(45deg,
+    var(--litha-accent, #165C2E) 0 10px,
+    var(--litha-piste, #f4f1ea) 10px 20px) 0 0 / 28.28px 100%;
+  animation: litha-2d-defile 0.6s linear infinite;
+}
+
+@keyframes litha-2d-defile {
+  to { background-position: 28.28px 0; }
+}
+
+/* Le titre n'est affiché que si la page en donne un. */
+dialog.litha-2d.litha-avec-titre .litha-entete h2 {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  font-family: "Archivo Black", Impact, sans-serif;
+  font-weight: 400;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+@media (max-height: 420px) {
+  dialog.litha-2d { padding-bottom: 14px; }
+  .litha-entete { margin-bottom: 10px; padding-block: 8px; }
+  .litha-scene svg { max-height: 26vh; }
+  .litha-message { min-height: 1.5em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.litha-2d[open] { animation: none; }
+
+  dialog.litha-2d[data-mode="indetermine"]:not([data-etat="pret"]) .litha-jauge {
+    animation: none;
+  }
+}

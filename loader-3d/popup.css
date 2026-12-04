@@ -1,0 +1,318 @@
+/* Fenêtre du loader en plein écran (DA Néo-Brutaliste Chrono-Musée 2046 / maq4
+   + Vert Litha #165C2E) pour marquer les transitions. */
+
+dialog.litha-3d {
+  --progress: 0;
+  --litha-fond: #F4F1EA;
+  --litha-piste: #E7E2D5;
+  --litha-texte: #000000;
+  --litha-bordure: #000000;
+  --litha-surligne: #FACC15;
+  --litha-accent: #165C2E;
+  --litha-cyan: #06B6D4;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100vh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 50% 42%, #162238 0%, #0B0F17 75%);
+  color: #ffffff;
+  font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: center;
+  opacity: 1;
+  transition: opacity 0.32s ease, transform 0.32s ease;
+}
+
+dialog.litha-3d[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: litha-3d-entree 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+dialog.litha-3d.litha-sortie {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+dialog.litha-3d::backdrop {
+  background: #0B0F17;
+}
+
+@keyframes litha-3d-entree {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Barre supérieure façon fenêtre SENTINELLE_OS */
+.litha-3d .litha-entete {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 20px;
+  background: #000000;
+  color: #ffffff;
+  border-bottom: 4px solid var(--litha-bordure, #000);
+}
+
+.litha-3d .litha-entete::before {
+  content: "";
+  width: 38px;
+  height: 10px;
+  flex: none;
+  background:
+    radial-gradient(circle at 5px 5px, #EF4444 4.5px, transparent 5px),
+    radial-gradient(circle at 19px 5px, #FACC15 4.5px, transparent 5px),
+    radial-gradient(circle at 33px 5px, #16A34A 4.5px, transparent 5px);
+}
+
+.litha-3d .litha-entete h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+
+.litha-3d .litha-badge,
+.litha-3d .litha-pourcent,
+.litha-3d .litha-message,
+.litha-3d .litha-son {
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-weight: 700;
+}
+
+.litha-3d .litha-badge {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  color: #000;
+  background: var(--litha-surligne, #FACC15);
+  border: 2px solid #000;
+  border-radius: 4px;
+}
+
+.litha-3d .litha-fermer,
+.litha-3d .litha-son {
+  appearance: none;
+  border: 2px solid var(--litha-bordure, #000);
+  border-radius: 6px;
+  background: #fff;
+  color: #000;
+  box-shadow: 3px 3px 0 var(--litha-bordure, #000);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.litha-3d .litha-fermer {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0;
+  background: #27272a;
+  color: #f4f4f5;
+  border-color: #52525b;
+  box-shadow: none;
+  font: 700 1.2rem/1 "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+.litha-3d .litha-fermer:hover {
+  background: var(--litha-surligne, #FACC15);
+  color: #000;
+  border-color: #000;
+}
+
+.litha-3d .litha-son:hover {
+  background: var(--litha-surligne, #FACC15);
+}
+
+.litha-3d .litha-fermer:active,
+.litha-3d .litha-son:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--litha-bordure, #000);
+}
+
+.litha-3d .litha-fermer:focus-visible,
+.litha-3d .litha-son:focus-visible {
+  outline: 3px solid var(--litha-cyan, #06B6D4);
+  outline-offset: 2px;
+}
+
+/* Zone centrale 3D plein écran */
+.litha-3d .litha-scene {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  box-sizing: border-box;
+}
+
+.litha-3d .litha-scene svg {
+  display: block;
+  width: min(420px, 100%);
+  height: auto;
+  max-height: 100%;
+  margin: auto;
+}
+
+/* Panneau HUD inférieur Néo-Brutaliste */
+.litha-3d .litha-hud {
+  flex: none;
+  width: min(560px, calc(100vw - 32px));
+  margin: 0 auto 18px;
+  padding: 14px 18px;
+  background-color: var(--litha-fond, #F4F1EA);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1.1px, transparent 1.1px);
+  background-size: 20px 20px;
+  color: var(--litha-texte, #000);
+  border: 3px solid var(--litha-bordure, #000);
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 var(--litha-surligne, #FACC15);
+}
+
+.litha-3d .litha-jauge {
+  height: 18px;
+  border: 2px solid var(--litha-bordure, #000);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--litha-bordure, #000);
+  background: linear-gradient(to right,
+    var(--litha-accent, #165C2E) calc(var(--progress) * 100%),
+    var(--litha-piste, #E7E2D5) 0);
+}
+
+.litha-3d .litha-jauge span {
+  display: none;
+}
+
+.litha-3d .litha-hud-infos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.litha-3d .litha-message {
+  flex: 1;
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.litha-3d .litha-pourcent {
+  flex: none;
+  min-width: 3.5em;
+  margin: 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.litha-3d .litha-outils {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.litha-3d .litha-son {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  padding: 5px 12px;
+}
+
+.litha-3d .litha-son[aria-pressed="true"],
+.litha-3d .litha-son[aria-pressed="true"]:hover {
+  background: #000;
+  color: var(--litha-surligne, #FACC15);
+}
+
+/* Dessin provisoire */
+dialog.litha-3d .provisoire .cafe {
+  fill: var(--litha-cafe, #6f4e37);
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transform: scaleY(var(--progress));
+}
+
+dialog.litha-3d .provisoire .filet {
+  fill: var(--litha-cafe, #6f4e37);
+  opacity: 0;
+}
+
+dialog.litha-3d[data-etat="extraction"] .provisoire .filet {
+  opacity: 1;
+}
+
+dialog.litha-3d .provisoire .verre {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 4;
+}
+
+/* Durée inconnue */
+dialog.litha-3d[data-mode="indetermine"]:not([data-etat="pret"]) .litha-jauge {
+  background: repeating-linear-gradient(45deg,
+    var(--litha-accent, #165C2E) 0 10px,
+    var(--litha-piste, #E7E2D5) 10px 20px) 0 0 / 28.28px 100%;
+  animation: litha-3d-defile 0.6s linear infinite;
+}
+
+@keyframes litha-3d-defile {
+  to { background-position: 28.28px 0; }
+}
+
+dialog.litha-3d.litha-avec-titre .litha-entete h2 {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--litha-surligne, #FACC15);
+}
+
+@media (max-height: 500px) {
+  .litha-entete { padding: 8px 14px; }
+  .litha-scene { padding: 6px 14px; }
+  .litha-hud { margin-bottom: 10px; padding: 10px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.litha-3d[open] { animation: none; }
+  dialog.litha-3d { transition: none; }
+
+  dialog.litha-3d[data-mode="indetermine"]:not([data-etat="pret"]) .litha-jauge {
+    animation: none;
+  }
+}

@@ -29,7 +29,6 @@
           <p class="font-mono text-[10px] font-bold uppercase text-zinc-600">Musée des Réussites 2046</p>
           <h1 id="titre-galerie" class="font-display text-base sm:text-2xl uppercase leading-tight">La tour du temps</h1>
           <p id="aide-galerie" class="hidden lg:block font-mono text-[11px] uppercase text-zinc-700"></p>
-          <a id="lien-modele" href="index-ouvert.html" aria-label="Passer au modèle B : la salle ouverte" class="inline-block mt-1 font-mono text-[11px] font-bold uppercase underline decoration-2 hover:text-stampRed">Modèle A · couloir ⇄</a>
         </div>
         <div class="shrink-0 pointer-events-auto">
           <button type="button" id="btn-tour" class="hidden px-3.5 py-2 font-mono text-xs font-bold uppercase bg-black text-white border-2 border-white shadow-brutalSm hover:bg-stampRed transition cursor-pointer">← La tour</button>
@@ -47,8 +46,8 @@
             <button type="button" data-pivoter="-1" aria-label="Tourner la tour vers la droite" class="w-10 h-10 border-2 border-black bg-white hover:bg-stampAmber cursor-pointer">↷</button>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <span class="hidden xl:inline">Ascenseur · étages</span>
-            <div id="etages-tour" class="flex gap-1.5"></div>
+            <a href="boutique.html" class="h-10 inline-flex items-center gap-2 px-4 uppercase bg-stampAmber border-2 border-black hover:bg-black hover:text-stampAmber transition">Boutique <span class="px-1.5 bg-black text-stampAmber" data-solde></span></a>
+            <a href="classeur.html" class="h-10 inline-flex items-center px-4 uppercase bg-white border-2 border-black hover:bg-stampAmber transition">Classeur</a>
           </div>
         </div>
 
@@ -107,7 +106,11 @@
         <div id="barre-progression" class="h-full bg-stampGreen"></div>
       </div>
 
-      <a id="bouton-continuer" class="inline-block px-5 py-3 font-mono text-sm font-bold uppercase bg-black text-white border-2 border-black shadow-brutalSm hover:bg-stampRed transition"></a>
+      <div class="flex flex-wrap items-center gap-3">
+        <a id="bouton-continuer" class="inline-block px-5 py-3 font-mono text-sm font-bold uppercase bg-black text-white border-2 border-black shadow-brutalSm hover:bg-stampRed transition"></a>
+        <a href="boutique.html" class="inline-block px-4 py-3 font-mono text-sm font-bold uppercase bg-stampAmber border-2 border-black shadow-brutalSm hover:bg-white transition">Boutique · <span data-solde></span> bons</a>
+        <a href="classeur.html" class="inline-block px-4 py-3 font-mono text-sm font-bold uppercase bg-white border-2 border-black shadow-brutalSm hover:bg-stampAmber transition">Classeur</a>
+      </div>
     </section>
 
     <!-- Registre des salles -->
@@ -119,12 +122,20 @@
 
   <script src="js/config.js"></script>
   <script src="js/salles.js"></script>
+  <script src="js/services/stockage.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/services/joueur.js"></script>
   <script src="js/progression.js"></script>
+  <script src="js/services/navigation.js"></script>
+  <script src="js/services/wrapped.js"></script>
   <script src="js/suivi.js"></script>
   <script src="js/contenu.js"></script>
+  <script src="js/magasin.js"></script>
   <script src="js/scene-commun.js"></script>
   <script src="js/scene-tour.js"></script>
   <script src="js/scene-etage.js"></script>
+  <script src="js/accueil/tableau.js"></script>
+  <script src="js/accueil/galerie.js"></script>
   <script src="js/accueil.js"></script>
 </body>
 </html>

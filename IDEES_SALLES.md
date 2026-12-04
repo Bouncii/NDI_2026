@@ -25,15 +25,14 @@ Aujourd'hui les 5 salles partagent l'énigme à régler en 3D (`js/scene-enigme.
 
 ## Accueil en 3D : la tour et les étages
 
-**Deux modèles d'étage à comparer** (même tour, même parcours ; le lien « Modèle A / B » passe de l'un à l'autre)
-- **A, le couloir** : `index.html`. Les expositions des deux côtés, le panneau de l'énigme au fond.
-- **B, la salle ouverte** : `index-ouvert.html`. Comme l'étage vu dans la tour : deux murs d'expositions, l'énigme dans l'angle, et le vide devant, par lequel on retourne à la tour.
-- [ ] À décider : lequel on garde.
+**Modèle retenu : la salle ouverte** (le couloir a été retiré, il reste dans l'historique git) : deux murs d'expositions, l'énigme dans l'angle, et le vide devant, par lequel on retourne à la tour.
 
 **En place**
 - [x] La tour (3e personne, comme la maquette 4) : un étage par salle, l'ascenseur monte à l'étage choisi.
 - [x] **L'énigme d'abord** : un second clic ouvre l'énigme de l'étage ; une fois résolue, l'étage se visite en 3D et l'énigme suivante devient accessible.
-- [x] L'intérieur d'un étage (1re personne, comme la maquette 3) : quatre inventions exposées et le panneau de l'énigme au fond.
+- [x] L'intérieur d'un étage (1re personne) : quatre inventions exposées, le panneau de l'énigme dans l'angle, deux pupitres vers la boutique et les jeux.
+- [x] **Boutique et classeur** (`boutique.html`) : une énigme résolue rapporte 300 bons et met en vente les quatre cartes de son étage.
+- [x] Salle des jeux : la page de `gambling_dev`, reprise telle quelle, avec le même solde.
 - [x] Marcher (ZQSD, flèches ou boutons), glisser pour regarder, cliquer une exposition pour rouvrir sa fiche.
 - [x] Un étage garde son cadenas tant que son énigme n'est pas résolue, et s'allume quand elle devient accessible.
 - [x] Le tableau de bord reste en dessous : tout se fait aussi sans la 3D.
@@ -42,6 +41,8 @@ Aujourd'hui les 5 salles partagent l'énigme à régler en 3D (`js/scene-enigme.
 **Idées ensuite**
 - [ ] L'écran du wrapped de fin (les données sont prêtes : `Suivi.wrapped()`).
 - [ ] La tour se décolore tant que la salle 05 n'est pas résolue.
+- [ ] À discuter : une carte achetée montre son année, ce qui aide en salle 05.
+- [ ] À discuter : la salle des jeux reprend-elle l'habillage du musée ?
 
 ## Règle commune : la 3D se règle à la main
 

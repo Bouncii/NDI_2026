@@ -1,13 +1,12 @@
 /**
  * Les énigmes et les inventions créées en base, lues à l'ouverture de chaque page (une requête par
  * salle). js/salles.js reste le contenu de secours : le serveur ne remplace que ce qu'il fournit.
- * Chargé après config.js, salles.js et suivi.js ; les pages attendent « Contenu.pret ».
+ * Chargé après config.js, salles.js, api.js et suivi.js ; les pages attendent « Contenu.pret ».
  */
 const Contenu = (() => {
   const ATTENTE = 3000;
   const SALLE = ['era', 'title', 'shortLabel', 'curatorialNote', 'riddlePrompt', 'hintText'];
   const FICHE = ['year', 'ref', 'category', 'title', 'description', 'clueTag', 'clueDetail', 'annee', 'enigme'];
-  const config = { adapterContenu: null, ...window.MUSEE_CONFIG };
 
   // Un texte venu du serveur n'est jamais interprété comme du HTML.
   function propre(valeur) {
@@ -97,6 +96,9 @@ const Contenu = (() => {
           cible.description = '';
           if (!souvenirs) Object.assign(cible, { clueTag: '', clueDetail: '' });
         }
+        // Pour la boutique : ce que la base appelle cette invention, et ce qu'elle coûte.
+        if (!souvenirs && Number(recue.id) > 0) cible.inventionId = Number(recue.id);
+        if (!souvenirs && Number(recue.price) > 0) cible.prix = Math.round(Number(recue.price));
         // En salle 05, la date affichée reste effacée.
         recopier(cible, recue, souvenirs ? FICHE.filter((champ) => champ !== 'year') : FICHE);
         if (souvenirs) {
@@ -111,16 +113,16 @@ const Contenu = (() => {
   // restent, on peut jouer. Rien n'est mis en cache : une énigme de la base sans serveur pour la
   // vérifier bloquerait le joueur.
   async function lire(url) {
-    const reponse = await fetch(url, { headers: Suivi.entetes(), cache: 'no-store', signal: AbortSignal.timeout?.(ATTENTE) });
-    if (reponse.status === 404) return null;
-    if (!reponse.ok) throw new Error(`${reponse.status} sur ${url}`);
-    return reponse.json();
+    const res = await Api.requete(url, { delai: ATTENTE });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`${res.status} sur ${url}`);
+    return res.donnees;
   }
 
   // Renvoie d'où viennent les textes : 'serveur' ou 'local'.
   async function charger() {
     const adresses = SALLES
-      .map((s) => Suivi.adresse('salle', { id: Number(s.number), numero: s.number }))
+      .map((s) => Api.adresse('salle', { id: Number(s.number), numero: s.number }))
       .filter(Boolean);
     const recues = await Promise.all(adresses.map((url) => lire(url).catch((erreur) => {
       console.warn('Textes du serveur indisponibles', erreur);
@@ -128,7 +130,8 @@ const Contenu = (() => {
     })));
     const salles = recues.filter(Boolean);
     if (!salles.length) return 'local';
-    appliquer(await (config.adapterContenu ?? adapter)({ salles }));
+    const adaptateur = Api.config().adapterContenu ?? adapter;
+    appliquer(await adaptateur({ salles }));
     return 'serveur';
   }
 

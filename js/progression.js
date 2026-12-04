@@ -1,11 +1,10 @@
 /**
- * Progression du joueur, partagée par l'accueil et les salles (localStorage).
- * Chargé après salles.js. Chaque étape est signalée par l'évènement « musee:suivi »,
+ * Progression du joueur, partagée par l'accueil et les salles (localStorage via Stockage).
+ * Chargé après salles.js et stockage.js. Chaque étape est signalée par l'évènement « musee:suivi »,
  * que suivi.js transmet au back end : les salles n'ont rien à savoir du serveur.
  */
 const Progression = (() => {
   const CLE = 'museum_2046_progression_v1';
-  let memoire = {};
 
   const vide = () => ({
     commencee: false,
@@ -27,27 +26,15 @@ const Progression = (() => {
     resolueLe: null,
   });
 
-  function tout() {
-    try {
-      memoire = JSON.parse(localStorage.getItem(CLE)) ?? {};
-    } catch (_err) {
-      // Stockage indisponible : la partie reste en mémoire.
-    }
-    return memoire;
-  }
-
+  const tout = () => Stockage.lire(CLE, {});
   const lire = (id) => ({ ...vide(), ...tout()[id] });
 
   function modifier(id, changer) {
-    const donnees = tout();
+    const donnees = { ...tout() };
     const salle = { ...vide(), ...donnees[id] };
     changer(salle);
     donnees[id] = salle;
-    try {
-      localStorage.setItem(CLE, JSON.stringify(donnees));
-    } catch (_err) {
-      // Idem.
-    }
+    Stockage.ecrire(CLE, donnees);
     return salle;
   }
 
@@ -127,12 +114,7 @@ const Progression = (() => {
       signaler('salle_rejouee', id, { essai: s.essai });
     },
     reinitialiser() {
-      memoire = {};
-      try {
-        localStorage.removeItem(CLE);
-      } catch (_err) {
-        // Idem.
-      }
+      Stockage.supprimer(CLE);
       signaler('partie_reinitialisee', null);
     },
     // L'énigme d'une salle est accessible dès que la précédente est résolue…

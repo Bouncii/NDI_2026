@@ -1,0 +1,338 @@
+.boutique-intro {
+  border: 2px solid var(--encre);
+  background: #f4efe4;
+  box-shadow: 7px 7px 0 var(--encre);
+  padding: 1.15rem 1.4rem;
+  margin-bottom: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.boutique-intro p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--encre);
+  max-width: 68ch;
+}
+
+.boutique-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-archive {
+  border: 2px solid var(--encre);
+  background: var(--ocre);
+  padding: 0.35rem 0.65rem;
+}
+
+.retour-jeu,
+.lien-classeur,
+.lien-boutique-retour {
+  color: var(--encre);
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.retour-jeu:hover,
+.lien-classeur:hover,
+.lien-boutique-retour:hover { color: var(--vermillon); }
+
+.prix-boutique {
+  color: var(--papier);
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: right;
+}
+
+.bandeau-message {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--encre);
+  font-family: "Space Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 4px 4px 0 var(--encre);
+}
+
+.bandeau-message.ok { background: #bbf7d0; color: var(--encre); }
+.bandeau-message.erreur { background: var(--vermillon); color: #fff8f5; }
+.est-cache { display: none !important; }
+
+.rayons-pile {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.rayon-bloc {
+  border: 2px solid var(--encre);
+  background: var(--papier);
+  box-shadow: 7px 7px 0 var(--encre);
+  padding: 1.25rem;
+}
+
+.rayon-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 2px solid var(--encre);
+  padding-bottom: 0.65rem;
+  margin-bottom: 1rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.rayon-entete h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.grille-cartes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.carte-article {
+  border: 2px solid var(--encre);
+  background: #f4efe4;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.carte-haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--encre);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.7rem;
+}
+
+.carte-ref {
+  font-family: "Space Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--encre);
+  color: var(--papier);
+  padding: 0.2rem 0.45rem;
+}
+
+.carte-categorie {
+  font-family: "Space Mono", monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--encre-douce);
+}
+
+.carte-titre-etal {
+  margin: 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.45rem;
+  line-height: 1.1;
+  font-weight: 400;
+}
+
+.carte-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.btn-boutique {
+  background: var(--vermillon);
+  color: #fff8f5;
+}
+
+.carte-manque {
+  margin: 0;
+  text-align: center;
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--encre-douce);
+}
+
+.lien-dans-classeur {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--encre);
+  background: #15803d;
+  color: #ffffff;
+  font-family: "Space Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.lien-dans-classeur:hover { background: #166534; }
+
+.rayon-ferme {
+  border: 2px dashed rgba(17, 17, 17, 0.45);
+  background: #f4efe4;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.rayon-ferme p {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--encre-douce);
+}
+
+.encart-jeux {
+  border: 2px solid var(--encre);
+  background: var(--ocre);
+  box-shadow: 7px 7px 0 var(--encre);
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.encart-jeux h2 {
+  margin: 0 0 0.35rem;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.encart-jeux p {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+/* Classeur */
+.carte-pochette {
+  border: 2px solid var(--encre);
+  background: #f4efe4;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+  box-shadow: 4px 4px 0 var(--encre);
+}
+
+.pochette-annee {
+  align-self: flex-start;
+  border: 2px solid var(--encre);
+  background: var(--ocre);
+  padding: 0.15rem 0.55rem;
+  font-family: "Space Mono", monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+.pochette-description {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--encre-douce);
+}
+
+.pochette-meta {
+  margin: auto 0 0;
+  font-family: "Space Mono", monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--vermillon);
+}
+
+.pochette-vide {
+  min-height: 165px;
+  border: 2px dashed rgba(17, 17, 17, 0.45);
+  background: var(--papier-fonce);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  color: var(--encre-douce);
+}
+
+.pochette-vide-symbole {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.pochette-vide-label {
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.pochette-vide-lien {
+  color: var(--encre);
+  font-family: "Space Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-underline-offset: 0.2em;
+}
+
+.pochette-vide-lien:hover { color: var(--vermillon); }
+
+.note-persistance {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  color: var(--encre-douce);
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 820px) {
+  .grille-cartes { grid-template-columns: 1fr; }
+}

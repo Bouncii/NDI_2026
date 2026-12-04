@@ -15,10 +15,32 @@ de `js/salles.js`, rien n'est demandé ni envoyé, et les évènements attendent
 | `routes.deverrouiller` | `GET`, vérification d'un code |
 | `routes.evenements` | `POST`, les évènements de la partie |
 | `routes.wrapped` | `GET`, récapitulatif de fin |
+| `routes.inscription`, `solde`, `cartes`, `acheter`, `finirSalle`, `gambling` | Routes optionnelles (`null` par défaut) prêtes à être activées |
 | `methodeVerification` | `'GET'`, ou `'POST'` avec `{ code, joueur, id_enigma }` |
+| `delaiRequeteMs` | Délai maximal d'une requête `Api` (5000 ms par défaut) |
 | `entetes` | En-têtes ajoutés à chaque requête. Ce fichier est public : pas de secret |
 | `corps` | Fonction qui transforme le lot d'évènements, si le serveur attend un autre format |
 | `adapterContenu` | Fonction `({ salles }) => salles` au format de `js/salles.js`, si les réponses changent de forme |
+
+## Architecture découpée pour le back end
+
+Les appels serveur, le stockage navigateur et les vues sont séparés afin de brancher les routes dans `js/config.js` sans toucher aux composants visuels :
+
+| Couche / Fichier | Rôle |
+| --- | --- |
+| `js/services/stockage.js` (`Stockage`) | Accès unifié à `localStorage` et `sessionStorage` avec repli mémoire |
+| `js/services/api.js` (`Api`) | Client HTTP unique (`adresse`, `requete`, `get`, `post`, en-têtes, timeout) |
+| `js/services/joueur.js` (`Joueur`) | Identité UUID (`museum_2046_joueur`), `identifier()`, hook `enregistrer()` (`routes.inscription`) |
+| `js/services/enigme.js` (`EnigmeService`) | Vérification de code (`routes.deverrouiller`) et des souvenirs de la salle 05 |
+| `js/services/wrapped.js` (`Wrapped`) | Calcul local + fusion serveur (`routes.wrapped`) |
+| `js/services/navigation.js` (`Navigation`) | Mémoire des retours vers le jeu (`index.html`) et la salle d'énigme (`salle.html`) |
+| `js/suivi.js` (`Suivi`) | File d'évènements par lots (`routes.evenements`) |
+| `js/contenu.js` (`Contenu`) | Chargement des salles depuis `routes.salle` |
+| `js/magasin.js` (`Magasin`) | Solde (`ndi-bons`), classeur (`ndi-carnet`), achats et synchro (`routes.solde`, `cartes`, `acheter`) |
+| `js/gambling/service.js` (`GamblingService`) | Logique des tirages, partage du solde via `Magasin`, et hooks `routes.gambling` (`/games/slot`, `/games/wheel`, `/games/roulette`) |
+| `js/gambling/presse.js`, `roue.js`, `cylindre.js` | Interface et rendu canvas des 3 mini-jeux (découpés de `gambling.js`) |
+| `js/salle/chrono.js`, `clavier.js` | Chronomètre et digicode extraits de `js/main.js` |
+| `js/accueil/tableau.js`, `galerie.js` | Tableau de bord et vue 3D extraits de `js/accueil.js` |
 
 Les routes se renomment librement. `{id}` vaut 1 à 5 pour la route des salles ; la route du code
 accepte `{enigme}`, `{code}`, `{salle}` (`room-01`), `{numero}` (`01`) et `{joueur}`.
@@ -95,9 +117,8 @@ Réponse attendue : `{ "valid": true }` (`unlocked` est aussi accepté, `message
 - La route des salles n'envoie pas le code : si le serveur tombe entre l'affichage et la validation, le
   joueur voit « Le serveur ne répond pas », sans erreur comptée. Au rechargement, il retrouve l'énigme
   locale.
-- `user_id` n'est pas envoyé : les joueurs sont anonymes (UUID) et la route attend un entier. **Ne pas
-  ajouter `&user_id={joueur}` tant que chaque joueur n'a pas un identifiant entier** : le serveur
-  répondrait `400` et plus aucun code de la base ne passerait.
+- `user_id` n'est pas envoyé : les joueurs sont anonymes (UUID) et le serveur attend un entier. Au commit
+  `9c56b31`, la route le lit mais ne s'en sert pas.
 
 ## 3. Les évènements : `POST /jeu/evenements`
 
@@ -138,6 +159,7 @@ garde 500 évènements au plus ; au-delà, les plus anciens sont perdus.
 | `indice_lu` | `room-0N` | `essai`, `tempsMs` | première lecture de l'indice, par essai |
 | `souvenir_retabli` | `room-05` | `essai`, `numero` (0 à 3), `tempsMs` | un souvenir sauvé |
 | `salle_resolue` | `room-0N` | `essai`, `dureeMs`, `erreurs`, `indiceVu`, `meilleurMs` | salle terminée |
+| `carte_achetee` | `room-0N` | `carte`, `prix` | achat à la boutique |
 | `salle_rejouee` | `room-0N` | `essai` (le nouveau) | bouton « Rejouer » |
 | `partie_reinitialisee` | `null` | vide | tout est effacé, `essai` repart à 1 |
 | `joueur_identifie` | `null` | `pseudo` | appel à `Suivi.identifier` |
@@ -181,20 +203,72 @@ Suivi.noter('captcha_reussi', null, { essais: 2 }); // ajoute un évènement à 
 
 **L'écran du wrapped n'existe pas encore** : seules les données sont prêtes.
 
+## 6. La boutique et le classeur
+
+**Un seul fichier à changer : `js/magasin.js`.** Les pages (`js/boutique.js`, `js/classeur.js`, les
+pupitres en 3D et `js/gambling/service.js`) ne lisent les bons et les cartes qu'à travers lui.
+Tant que les routes optionnelles (`solde`, `cartes`, `acheter`) valent `null` dans `js/config.js`,
+tout reste géré dans le navigateur.
+
+| Fichier | Rôle |
+| --- | --- |
+| `js/magasin.js` | Les données : bons, cartes en vente, achats, gains, synchro serveur |
+| `boutique.html` + `boutique.css` + `js/boutique.js` | La page boutique (habillage `gambling_dev`, cartes du musée) |
+| `classeur.html` + `boutique.css` + `js/classeur.js` | La page classeur (habillage `gambling_dev`, cartes rangées par étage) |
+| `gambling.html`, `gambling.css`, `gambling.js` + `js/gambling/*` | La salle des jeux découpée en service + 3 modules, avec boutons de retour et solde partagé |
+
+Réglages dans `js/config.js` : `boutique.primeEnigme` (300), `boutique.prixCarte` (250), `pages.jeux`.
+Un `price` supérieur à 0 sur une invention de la base remplace le prix par défaut.
+
+### Dans le navigateur
+
+| Clé | Contenu |
+| --- | --- |
+| `ndi-bons` | Le solde, partagé avec la page de jeux (50 au départ) |
+| `ndi-carnet` | `{ "carnet": [{ id, titre, annee, description, quantite }] }` |
+| `museum_2046_primes` | Salles déjà récompensées |
+
+### Correspondance avec `dev_backend` (lue au commit `9c56b31`)
+
+| `js/magasin.js` | Route |
+| --- | --- |
+| cartes possédées | `GET /api/users/{id}/cards` |
+| `acheter(id)` | `POST /api/users/{id}/buy` avec `{ "invention_id": 11 }` |
+| gain d'une énigme | `POST /api/room/{n}/finish` avec `{ "user_id", "code" }` |
+| `solde()` | **Pas de route** pour un joueur : ajouter `GET /api/users/{id}` |
+
+**Ce qui bloque avant de brancher :**
+
+1. Le serveur attend un identifiant de joueur **entier**. Le musée n'a qu'un UUID, et `POST /api/users`
+   demande un e-mail et un pseudo : il faut un écran d'inscription, ou que le serveur accepte l'UUID.
+2. `inventions.price` vaut 0 par défaut : à renseigner.
+3. `room/{n}/finish` refuse la salle 05, qui n'a pas d'énigme en base.
+4. Les cartes sont identifiées par leur référence (`INV-06-A`) tant que la base ne fournit pas les
+   inventions, puis par leur `id` : des cartes achetées avant ne seront plus reconnues.
+
+### La salle des jeux
+
+- En mode local, la page passe désormais par `GamblingService` (`js/gambling/service.js`) et `Magasin`
+  (`ndi-bons`), ce qui garantit un solde partagé avec la boutique. Côté serveur, les routes écrites à
+  côté (`routes/gamblingRoutes.js`) utilisent un en-tête `x-player-id` et un stock en mémoire,
+  **séparé de `users.sold`** : il faudra un seul solde.
+- Deux boutiques existent côté serveur : `POST /api/store/buy` (une carte au hasard, 250) et
+  `POST /api/users/{id}/buy` (une carte choisie). Le musée suit la seconde.
+- Le rechargement sur retour arrière navigateur (`pageshow`) et la synchronisation entre onglets
+  (`storage`) sont désormais gérés dans `gambling.js`.
+- Pour brancher `routes/gamblingRoutes.js`, renseigner `routes.gambling` dans `js/config.js` (ex. `'/gambling'`).
+
 ## État de la branche `dev_backend`
 
-Lue au commit `12813f5` (04/12, 01:57), non modifiée et non lancée.
+Relue au commit `9c56b31`, non modifiée et non lancée.
 
-1. `user.controller.js` appelle `userService.listAll`, mais la fonction s'appelle `listUsers` :
-   `GET /api/users` échoue.
-2. `errors.middleware.js` : une erreur sans `statusCode` (base de données, par exemple) donne
+1. `errors.middleware.js` : une erreur sans `statusCode` (base de données, par exemple) donne
    `res.status(undefined)`. Utiliser `err.statusCode ?? 500`.
-3. **Accès ouvert à tous** : `GET /api/enigmas` donne les codes, `GET /api/users` les e-mails, et
-   n'importe qui peut créer, modifier ou supprimer énigmes et inventions. Le musée n'utilise pas ces
-   routes : elles peuvent être fermées avant la mise en ligne.
-4. Les scripts de `db/init` ne tournent que sur un volume MySQL neuf. Pour créer les nouvelles tables
+2. **Accès ouvert à tous** : aucune route ne demande d'authentification. `GET /api/users` donne les
+   e-mails, et `PATCH /api/users/{id}/sold` permet à n'importe qui de changer n'importe quel solde.
+3. Les scripts de `db/init` ne tournent que sur un volume MySQL neuf. Pour créer les nouvelles tables
    sur un volume existant, les exécuter à la main (`docker compose down -v` marche aussi, mais **efface
    les données**).
-5. Aucune route ne reçoit encore les évènements ni le temps de jeu.
-6. `package.json` contient `cord`, qui n'est importé nulle part (sans doute une faute de frappe pour
+4. Aucune route ne reçoit encore les évènements ni le temps de jeu.
+5. `package.json` contient `cord`, qui n'est importé nulle part (sans doute une faute de frappe pour
    `cors`, déjà présent) : `npm uninstall cord`.

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MON CLASSEUR // MUSÉE DES RÉUSSITES 2046</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="gambling.css" />
+  <link rel="stylesheet" href="boutique.css" />
+</head>
+<body data-page="classeur">
+  <div class="cadre-general">
+    <nav class="barre-navigation" aria-label="Navigation du musée">
+      <div class="barre-nav-groupe">
+        <a id="lien-retour-jeu" class="btn-nav-retour" href="index.html">← RETOUR AU JEU</a>
+        <a id="lien-retour-enigme" class="btn-nav-retour btn-nav-enigme" href="salle.html?salle=01">← SALLE D'ÉNIGME</a>
+      </div>
+      <div class="barre-nav-groupe">
+        <a class="btn-nav-retour" href="boutique.html">BOUTIQUE ↗</a>
+        <span class="btn-nav-retour btn-nav-actif" aria-current="page">MON CLASSEUR</span>
+        <a id="onglet-jeux" class="btn-nav-retour btn-nav-boutique" href="gambling.html">TIRAGES ↗</a>
+      </div>
+    </nav>
+
+    <header class="bandeau-titre">
+      <div class="col-cote">
+        <span>NDI // ARCHIVE 09</span>
+        <span>ARCH. 2006–2046</span>
+      </div>
+      <h1>MON<br><em>CLASSEUR</em></h1>
+      <div class="compteur-brut">
+        <span class="etiquette">BON(S) EN CAISSE</span>
+        <span class="chiffre" id="solde">—</span>
+        <span class="prix-boutique" id="compteur-cartes">CARTES : —</span>
+      </div>
+    </header>
+
+    <section class="boutique-intro" aria-label="Présentation du classeur">
+      <p>Vos cartes, rangées étage par étage, avec leur année et leur histoire. Utile pour retrouver les dates effacées en salle 05.</p>
+      <div class="boutique-badges">
+        <span class="badge-archive">COLLECTION DU MUSÉE</span>
+      </div>
+    </section>
+
+    <main id="vue-classeur" class="rayons-pile" aria-live="polite"></main>
+
+    <p class="note-persistance">Votre collection est mémorisée et synchronisée avec la boutique du musée.</p>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/salles.js"></script>
+  <script src="js/services/stockage.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/services/joueur.js"></script>
+  <script src="js/progression.js"></script>
+  <script src="js/services/navigation.js"></script>
+  <script src="js/services/wrapped.js"></script>
+  <script src="js/suivi.js"></script>
+  <script src="js/contenu.js"></script>
+  <script src="js/magasin.js"></script>
+  <script src="js/classeur.js"></script>
+</body>
+</html>

@@ -14,3 +14,5 @@ CREATE TABLE IF NOT EXISTS user_cards(id_user INT PRIMARY KEY, id_card INT);
 CREATE TABLE IF NOT EXISTS enigma(id INT AUTO_INCREMENT PRIMARY KEY, description TEXT, code VARCHAR(4));
 
 CREATE TABLE IF NOT EXISTS room(id INT AUTO_INCREMENT PRIMARY KEY, enigma_id INT);
+
+CREATE TABLE IF NOT EXISTS checked_rooms(id_room INT, user_id INT, PRIMARY KEY (id_room, user_id));

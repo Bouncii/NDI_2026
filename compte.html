@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COMPTE // MUSÉE DES RÉUSSITES 2046</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/gambling.css" />
+  <link rel="stylesheet" href="css/boutique.css" />
+  <link rel="stylesheet" href="css/compte.css" />
+</head>
+<body>
+  <div class="cadre-general">
+    <header class="bandeau-titre">
+      <div class="col-cote">
+        <span>NDI // ARCHIVE 09</span>
+        <span>ARCH. 2006–2046</span>
+      </div>
+      <h1>REGISTRE<br><em>DES VISITEURS</em></h1>
+      <div class="compteur-brut">
+        <span class="etiquette">ENTRÉE DU MUSÉE</span>
+        <span class="chiffre">2046</span>
+        <span class="prix-boutique">SALLES, BONS, CARTES</span>
+      </div>
+    </header>
+
+    <section class="boutique-intro" aria-label="À quoi sert le compte">
+      <p>Votre compte garde vos salles terminées, vos bons et les cartes de votre classeur, sur n'importe quel navigateur. Bons fictifs : aucun argent réel.</p>
+    </section>
+
+    <p id="message" role="status" aria-live="polite" class="bandeau-message est-cache"></p>
+
+    <section id="deja-connecte" class="rayon-bloc compte-statut" hidden>
+      <p>Connecté en tant que <strong data-pseudo></strong>.</p>
+      <div class="compte-actions">
+        <a id="lien-entrer" class="btn-action btn-cylindre compte-lien" href="index.html">ENTRER DANS LE MUSÉE →</a>
+        <button type="button" class="btn-nav-retour" data-deconnexion>SE DÉCONNECTER</button>
+      </div>
+    </section>
+
+    <section id="hors-ligne" class="rayon-bloc compte-statut" hidden>
+      <p>Le musée fonctionne hors ligne (aucun serveur configuré dans <code>js/config.js</code>) : pas besoin de compte.</p>
+      <div class="compte-actions">
+        <a class="btn-action btn-cylindre compte-lien" href="index.html">ENTRER DANS LE MUSÉE →</a>
+      </div>
+    </section>
+
+    <main id="formulaires" class="compte-grille" hidden>
+      <form id="form-connexion" class="rayon-bloc compte-form" novalidate>
+        <div class="rayon-entete"><h2>Connexion</h2><span>Déjà inscrit</span></div>
+        <label for="connexion-email">E-mail</label>
+        <input id="connexion-email" name="email" type="email" autocomplete="email" required maxlength="255" />
+        <label for="connexion-mdp">Mot de passe</label>
+        <input id="connexion-mdp" name="motDePasse" type="password" autocomplete="current-password" required maxlength="128" />
+        <button type="submit" class="btn-action btn-cylindre">SE CONNECTER →</button>
+      </form>
+
+      <form id="form-inscription" class="rayon-bloc compte-form" novalidate>
+        <div class="rayon-entete"><h2>Inscription</h2><span>Nouveau visiteur</span></div>
+        <label for="inscription-pseudo">Pseudo</label>
+        <input id="inscription-pseudo" name="pseudo" type="text" autocomplete="nickname" required minlength="2" maxlength="100" />
+        <label for="inscription-email">E-mail</label>
+        <input id="inscription-email" name="email" type="email" autocomplete="email" required maxlength="255" />
+        <label for="inscription-mdp">Mot de passe <span class="compte-aide">(6 caractères minimum)</span></label>
+        <input id="inscription-mdp" name="motDePasse" type="password" autocomplete="new-password" required minlength="6" maxlength="128" />
+        <label for="inscription-mdp2">Confirmer le mot de passe</label>
+        <input id="inscription-mdp2" name="confirmation" type="password" autocomplete="new-password" required minlength="6" maxlength="128" />
+        <button type="submit" class="btn-action btn-presse">CRÉER MON COMPTE →</button>
+        <p class="compte-aide">50 bons offerts à l'inscription, 300 par énigme résolue.</p>
+      </form>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/services/stockage.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/services/joueur.js"></script>
+  <script src="js/services/compte.js"></script>
+  <script src="js/compte.js"></script>
+</body>
+</html>

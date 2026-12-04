@@ -1,0 +1,6 @@
+{
+  "name": "@ndi/gambling-engine",
+  "private": true,
+  "description": "Moteur des tirages (gameEngine.js), utilisé par mon-backend/src/routes/gambling.route.js.",
+  "type": "module"
+}

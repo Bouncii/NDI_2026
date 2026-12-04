@@ -6,6 +6,12 @@ function httpError(statusCode, message) {
   return err;
 }
 
+function validateId(id, label = 'ID') {
+  if (!Number.isInteger(id) || id <= 0) {
+    throw httpError(400, `${label} invalide.`);
+  }
+}
+
 export const userService = {
   async listUsers() {
     return userRepository.findAll();
@@ -21,7 +27,7 @@ export const userService = {
         email: email.trim().toLowerCase(),
         pseudo: pseudo.trim(),
         time_total: Number(time_total) || 0,
-        sold: sold !== null && sold !== undefined ? Number(sold) : null,
+        sold: sold !== null && sold !== undefined ? Number(sold) : 0,
       });
     } catch (err) {
       if (err.code === 'ER_DUP_ENTRY') {
@@ -29,5 +35,38 @@ export const userService = {
       }
       throw err;
     }
+  },
+
+  async getUserCards(userId) {
+    validateId(userId, 'ID utilisateur');
+    const user = await userRepository.findById(userId);
+    if (!user) {
+      throw httpError(404, 'Utilisateur introuvable.');
+    }
+    return userRepository.findCardsByUserId(userId);
+  },
+
+  async buyInvention(userId, inventionId) {
+    validateId(userId, 'ID utilisateur');
+    const parsedInventionId = Number(inventionId);
+    validateId(parsedInventionId, 'ID invention');
+
+    return userRepository.buyInvention(userId, parsedInventionId);
+  },
+
+  async adjustSold(userId, amount) {
+    validateId(userId, 'ID utilisateur');
+
+    if (
+      amount === undefined ||
+      amount === null ||
+      typeof amount === 'boolean' ||
+      String(amount).trim() === '' ||
+      !Number.isFinite(Number(amount))
+    ) {
+      throw httpError(400, 'Le champ amount doit être un nombre valide (ex: 20 ou -15).');
+    }
+
+    return userRepository.updateSoldByDelta(userId, Number(amount));
   },
 };

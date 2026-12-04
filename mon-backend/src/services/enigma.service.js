@@ -56,18 +56,10 @@ export const enigmaService = {
     if (!deleted) throw httpError(404, 'Énigme introuvable.');
   },
 
-  async checkCode(idEnigma, code, userId = null) {
+  async checkCode(idEnigma, code) {
     const parsedId = Number(idEnigma);
     if (!Number.isInteger(parsedId) || parsedId <= 0 || !code) {
       throw httpError(400, 'Les paramètres query id_enigma et code sont obligatoires.');
-    }
-
-    const parsedUserId = userId !== null && userId !== undefined && userId !== ''
-      ? Number(userId)
-      : null;
-
-    if (parsedUserId !== null && (!Number.isInteger(parsedUserId) || parsedUserId <= 0)) {
-      throw httpError(400, 'Le paramètre user_id est invalide.');
     }
 
     const enigma = await enigmaRepository.findById(parsedId);
@@ -75,21 +67,9 @@ export const enigmaService = {
       throw httpError(404, 'Énigme introuvable.');
     }
 
-    const valid = String(enigma.code).trim() === String(code).trim();
-    let roomId = null;
-
-    if (valid && parsedUserId !== null) {
-      const rooms = await roomRepository.findByEnigmaId(enigma.id);
-      for (const room of rooms) {
-        await roomRepository.markRoomAsChecked(room.id, parsedUserId);
-      }
-      roomId = rooms[0]?.id ?? null;
-    }
-
     return {
-      valid,
+      valid: String(enigma.code).trim() === String(code).trim(),
       id_enigma: enigma.id,
-      room_id: roomId,
     };
-  },
+  }
 };

@@ -18,4 +18,13 @@ export const roomController = {
       next(err);
     }
   },
+
+  async finish(req, res, next) {
+    try {
+      const result = await roomService.finishRoom(Number(req.params.id), req.body);
+      res.json(result);
+    } catch (err) {
+      next(err);
+    }
+  },
 };

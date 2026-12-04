@@ -27,4 +27,21 @@ export const roomService = {
 
     return roomRepository.findCheckedRoomsByUserId(userId);
   },
+
+  async finishRoom(roomId, { user_id, code } = {}) {
+    if (!Number.isInteger(roomId) || roomId <= 0) {
+      throw httpError(400, 'ID de room invalide.');
+    }
+
+    const parsedUserId = Number(user_id);
+    if (!Number.isInteger(parsedUserId) || parsedUserId <= 0) {
+      throw httpError(400, 'Le champ user_id est obligatoire et doit être valide.');
+    }
+
+    if (code === undefined || code === null || String(code).trim() === '') {
+      throw httpError(400, 'Le champ code est obligatoire.');
+    }
+
+    return roomRepository.finishRoom(roomId, parsedUserId, String(code).trim(), 300);
+  },
 };

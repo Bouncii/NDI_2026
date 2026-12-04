@@ -4,15 +4,38 @@ CREATE TABLE IF NOT EXISTS users (
   pseudo VARCHAR(100) NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   time_total INT DEFAULT 0,
-  sold INT
+  sold FLOAT DEFAULT 0
 );
 
-CREATE TABLE IF NOT EXISTS inventions(id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100), description TEXT, annee DATE, image VARCHAR(255), room_id INT);
+CREATE TABLE IF NOT EXISTS inventions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  description TEXT,
+  annee DATE,
+  image VARCHAR(255),
+  room_id INT,
+  price FLOAT DEFAULT 0
+);
 
-CREATE TABLE IF NOT EXISTS user_cards(id_user INT PRIMARY KEY, id_card INT);
+CREATE TABLE IF NOT EXISTS user_cards (
+  id_user INT NOT NULL,
+  id_card INT NOT NULL,
+  PRIMARY KEY (id_user, id_card)
+);
 
-CREATE TABLE IF NOT EXISTS enigma(id INT AUTO_INCREMENT PRIMARY KEY, description TEXT, code VARCHAR(4));
+CREATE TABLE IF NOT EXISTS enigma (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  description TEXT,
+  code VARCHAR(4)
+);
 
-CREATE TABLE IF NOT EXISTS room(id INT AUTO_INCREMENT PRIMARY KEY, enigma_id INT);
+CREATE TABLE IF NOT EXISTS room (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  enigma_id INT
+);
 
-CREATE TABLE IF NOT EXISTS checked_rooms(id_room INT, user_id INT, PRIMARY KEY (id_room, user_id));
+CREATE TABLE IF NOT EXISTS checked_rooms (
+  id_room INT NOT NULL,
+  user_id INT NOT NULL,
+  PRIMARY KEY (id_room, user_id)
+);

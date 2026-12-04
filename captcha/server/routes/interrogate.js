@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { parseInterrogate } from '../validate.js';
-import { countSuspectTurns, verdictPhase, labelFor, MOODS, MAX_TURNS } from '../rules.js';
+import { countSuspectTurns, verdictPhase, labelFor, adjustHumanity, MOODS, MAX_TURNS } from '../rules.js';
 import { telemetryBrief } from '../telemetry.js';
 import { stylometryBrief } from '../stylometry.js';
 import { toGeminiContents } from '../conversation.js';
@@ -18,13 +18,15 @@ interrogateRouter.post('/interrogate', async (req, res) => {
   const turn = countSuspectTurns(input.history);
   const phase = verdictPhase(turn, input.forceVerdict);
 
-  const telemetryText = input.mode === 'lawyer' ? null : telemetryBrief(input.telemetry, input.difficulty);
+  const answers = input.history.filter((m) => m.role === 'suspect').map((m) => m.text);
+  const telemetryText = input.mode === 'lawyer' ? null : telemetryBrief(input.telemetry, input.difficulty, answers);
   const system = buildInspectorSystem({
     mode: input.mode,
     turn,
     phase,
     telemetryText,
     styleText: stylometryBrief(input.history),
+    previousReplies: input.history.filter((m) => m.role === 'inspector').map((m) => m.text),
     forceVerdict: input.forceVerdict,
   });
   const contents = toGeminiContents(input.history, {
@@ -45,7 +47,21 @@ interrogateRouter.post('/interrogate', async (req, res) => {
     // L'inspecteur veut conclure : le verdict est rédigé par un appel dédié, plus réfléchi.
   }
 
-  res.json(toVerdict(await ask(VERDICT_SCHEMA, 'verdict', 'low')));
+  const out = await ask(VERDICT_SCHEMA, 'verdict', 'low');
+  // Score hybride : le code corrige le score du LLM d'après la télémétrie, puis le label est recalculé.
+  const llmScore = Number(out.humanity);
+  const scored = adjustHumanity({
+    humanity: Number.isFinite(llmScore) ? llmScore : 50,
+    difficulty: input.difficulty,
+    mode: input.mode,
+    telemetry: input.telemetry,
+    answers,
+  });
+  if (scored.adjustments.length) {
+    const detail = scored.adjustments.map((a) => `${a.delta > 0 ? '+' : ''}${a.delta} (${a.rule})`).join(', ');
+    console.log(`[verdict] ${input.difficulty} : LLM ${scored.base} → ${scored.humanity} : ${detail}`);
+  }
+  res.json(toVerdict({ ...out, humanity: scored.humanity }));
 });
 
 function toQuestion(out, turn) {
@@ -59,7 +75,9 @@ function toQuestion(out, turn) {
 }
 
 function toVerdict(out) {
-  const humanity = Math.round(Math.min(100, Math.max(0, Number(out.humanity) || 50)));
+  const raw = Number(out.humanity);
+  // (Number.isFinite et non `|| 50` : un score de 0 est valide)
+  const humanity = Math.round(Math.min(100, Math.max(0, Number.isFinite(raw) ? raw : 50)));
   const evidence = (Array.isArray(out.evidence) ? out.evidence : [])
     .filter((e) => e && typeof e.text === 'string' && e.text.trim())
     .slice(0, 5)

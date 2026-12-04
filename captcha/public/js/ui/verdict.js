@@ -160,6 +160,8 @@ export function createVerdictModal({ roomUI, onReplay }) {
 
     unlockBanner.hidden = !justUnlockedHard;
     btnSite.href = state.config.mainSiteUrl || '/';
+    // Détecté comme IA : pas d'accès au site, seul "Rejouer" reste proposé.
+    btnSite.hidden = labelKey === 'AI';
 
     // Prépare le tampon caché jusqu'à la fin de la barre de progression
     stamp.className = `verdict-stamp ${stampCfg.className}`;
@@ -173,7 +175,7 @@ export function createVerdictModal({ roomUI, onReplay }) {
     // 3. Barre de % animée puis chute du tampon
     await animateMeter(verdict.humanity);
     stamp.classList.add('is-stamped');
-    btnSite.focus();
+    (btnSite.hidden ? btnReplay : btnSite).focus();
   }
 
   function close() {

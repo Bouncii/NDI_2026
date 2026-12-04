@@ -417,6 +417,11 @@ Magasin.pret.then(() => {
     $('inventions-cards-grid').children[pieceVisee]?.scrollIntoView({ block: 'nearest' });
   }
 
+  const cafe3d = MuseeLoader.ouvrir3D({
+    titre: parSouvenirs ? 'ARCHIVE 2046 · SOUVENIRS 3D' : `SALLE ${salle.number} · ÉNIGME 3D`,
+  });
+  cafe3d.setProgress(35);
+
   SceneEnigme.creer($('scene-3d'), salle, {
     calme: mouvementReduit,
     angles: Progression.lire(salle.id).angles,
@@ -429,8 +434,10 @@ Magasin.pret.then(() => {
     .then((vue) => {
       scene = vue;
       afficherScene();
+      cafe3d.finish();
     })
     .catch((erreur) => {
+      cafe3d.close();
       console.warn('Vue 3D indisponible', erreur);
       sans3d = true;
       $('scene-3d').className = 'p-4 font-mono text-xs';

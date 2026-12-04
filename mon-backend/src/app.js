@@ -30,6 +30,8 @@ app.use('/api', routes);
 const site = express.Router();
 site.use('/css', express.static(path.join(SITE_DIR, 'css'), { index: false }));
 site.use('/js', express.static(path.join(SITE_DIR, 'js'), { index: false }));
+site.use('/loader-2d', express.static(path.join(SITE_DIR, 'loader-2d'), { index: false }));
+site.use('/loader-3d', express.static(path.join(SITE_DIR, 'loader-3d'), { index: false }));
 site.get('/', (req, res) => res.sendFile(path.join(SITE_DIR, 'index.html')));
 for (const page of PAGES) {
   site.get(`/${page}.html`, (req, res) => res.sendFile(path.join(SITE_DIR, `${page}.html`)));

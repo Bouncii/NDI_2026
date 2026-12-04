@@ -145,7 +145,9 @@ const GalerieAccueil = (() => {
       voiler(true);
       setTimeout(() => {
         if (!Progression.estVisitable(i)) {
-          window.location.href = `salle.html?salle=${SALLES[i].number}`;
+          MuseeLoader.naviguer3D(`salle.html?salle=${SALLES[i].number}`, {
+            titre: `ÉNIGME · SALLE ${SALLES[i].number}`,
+          });
           return;
         }
         location.hash = `#etage-${SALLES[i].number}`;
@@ -203,11 +205,16 @@ const GalerieAccueil = (() => {
         const { number, inventions } = SALLES[courant];
         if (i > inventions.length) {
           Navigation.memoriserJeu(`index.html#etage-${number}`);
-          window.location.href = i === inventions.length + 1 ? 'boutique.html' : JEUX;
+          const dest = i === inventions.length + 1 ? 'boutique.html' : JEUX;
+          MuseeLoader.naviguer2D(dest, {
+            titre: i === inventions.length + 1 ? 'BOUTIQUE DU MUSÉE' : 'SALLE DES TIRAGES',
+          });
           return;
         }
         const piece = i < inventions.length ? `#piece-${i + 1}` : '';
-        window.location.href = `salle.html?salle=${number}${piece}`;
+        MuseeLoader.naviguer3D(`salle.html?salle=${number}${piece}`, {
+          titre: `SALLE ${number} · ARCHIVE 3D`,
+        });
       },
       onSortir: versTour,
     });
@@ -242,21 +249,31 @@ const GalerieAccueil = (() => {
       voiler(true);
       entete();
       if (mode === 'etage') boutonsPieces();
+      const cafe3d = MuseeLoader.ouvrir3D({
+        titre: mode === 'tour' ? 'LA TOUR DU TEMPS' : `ÉTAGE ${SALLES[courant].number} · ${SALLES[courant].era}`,
+        boisson: mode === 'tour' ? 'cappuccino' : 'espresso',
+      });
+      cafe3d.setProgress(30);
+
       try {
         const nouvelle = await (mode === 'tour' ? creerTour(salles) : creerEtage(salles));
         if (moi !== jeton) {
           nouvelle.detruire();
+          cafe3d.close();
           return;
         }
+        cafe3d.setProgress(85);
         conteneur.replaceChildren(nouvelle.element, rideau);
         vue = nouvelle;
         vue.demarrer(conteneur);
         fiche();
         vue.cadrer();
         if (mode === 'etage') conteneur.focus({ preventScroll: true });
+        cafe3d.finish();
         requestAnimationFrame(() => voiler(false));
         setTimeout(() => voiler(false), 100);
       } catch (erreur) {
+        cafe3d.close();
         console.warn('Musée 3D indisponible', erreur);
         sans3d = true;
         $('galerie').classList.remove('immersion');

@@ -13,6 +13,8 @@ COPY server ./server
 COPY *.html ./
 COPY css ./css
 COPY js ./js
+COPY loader-2d ./loader-2d
+COPY loader-3d ./loader-3d
 
 RUN mkdir -p /app/mon-backend/uploads && chown -R node:node /app
 
